@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+    <title>Poultrix - Poultry Farm Management System</title>
+    <link rel="stylesheet" href="globals.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="login-page">
+      <section class="auth-screen">
+        <header class="container">
+          <h1 class="heading"><span class="text-wrapper">Poultrix</span></h1>
+          <p class="paragraph"><span class="div">Poultry Farm Management System</span></p>
+        </header>
+
+        <div class="container-2">
+          <!-- Tabs -->
+          <nav class="container-3" role="tablist" aria-label="Authentication mode">
+            <button
+              class="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="login-panel"
+              id="login-tab"
+              type="button"
+            >
+              <span class="text-wrapper-2">Login</span>
+            </button>
+            <button
+              class="div-wrapper"
+              role="tab"
+              aria-selected="false"
+              aria-controls="signup-panel"
+              id="signup-tab"
+              type="button"
+            >
+              <span class="text-wrapper-3">Sign Up</span>
+            </button>
+          </nav>
+
+          <!-- Login Form -->
+          <form class="form" role="tabpanel" id="login-panel" aria-labelledby="login-tab" novalidate>
+            <!-- Email Field -->
+            <div class="container-4">
+              <div class="div-2"><label class="text-wrapper-4" for="email-input">Email</label></div>
+              <input
+                class="input"
+                placeholder="Enter your email"
+                type="email"
+                id="email-input"
+                name="email"
+                required
+                aria-required="true"
+                autocomplete="email"
+              />
+            </div>
+
+            <!-- Password Field -->
+            <div class="container-5">
+              <div class="div-2"><label class="text-wrapper-4" for="password-input">Password</label></div>
+              <div class="container-10">
+                <input
+                  class="input-3"
+                  placeholder="Enter your password"
+                  type="password"
+                  id="password-input"
+                  name="password"
+                  required
+                  aria-required="true"
+                  autocomplete="current-password"
+                  aria-describedby="password-toggle"
+                />
+                <button class="icon-wrapper" type="button" aria-label="Toggle password visibility" id="password-toggle">
+                  <span class="div-2" aria-hidden="true">
+                    <img class="img" src="img/vector-3.svg" alt="" />
+                    <img class="vector-2" src="img/vector.svg" alt="" />
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Forgot Password -->
+            <div class="container-6">
+              <a href="#" class="forgot-password text-wrapper-6">Forgot your password?</a>
+            </div>
+
+            <!-- Submit Button -->
+            <button class="button-2" type="submit">
+              <span class="text-wrapper-7">Login</span>
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

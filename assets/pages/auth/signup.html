@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+    <title>Poultrix - Poultry Farm Management System</title>
+    <link rel="stylesheet" href="globals.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="login-page">
+      <section class="auth-screen">
+        <header class="container">
+          <h1 class="heading"><span class="text-wrapper">Poultrix</span></h1>
+          <p class="paragraph"><span class="div">Poultry Farm Management System</span></p>
+        </header>
+        <div class="container-2">
+          <nav class="container-3" role="tablist" aria-label="Authentication mode">
+            <button
+              class="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="login-panel"
+              id="login-tab"
+              type="button"
+            >
+              <span class="text-wrapper-2">Login</span>
+            </button>
+            <button
+              class="div-wrapper"
+              role="tab"
+              aria-selected="true"
+              aria-controls="signup-panel"
+              id="signup-tab"
+              type="button"
+            >
+              <span class="text-wrapper-3">Sign Up</span>
+            </button>
+          </nav>
+          <form class="form" role="tabpanel" id="signup-panel" aria-labelledby="signup-tab" novalidate>
+            <div class="container-4">
+              <div class="div-2"><label class="text-wrapper-4" for="input-1">Full Name</label></div>
+              <input
+                class="input"
+                placeholder="Enter your full name"
+                type="text"
+                id="input-1"
+                name="fullname"
+                required
+                aria-required="true"
+                autocomplete="name"
+              />
+            </div>
+            <div class="container-5">
+              <div class="div-2"><label class="text-wrapper-4" for="input-2">Email</label></div>
+              <input
+                class="input"
+                placeholder="Enter your email"
+                type="email"
+                id="input-2"
+                name="email"
+                required
+                aria-required="true"
+                autocomplete="email"
+              />
+            </div>
+            <div class="container-6">
+              <div class="div-2"><label class="text-wrapper-4" for="gender-select">Gender</label></div>
+              <div class="primitive-button-wrapper">
+                <select class="primitive-button" id="gender-select" name="gender" required aria-required="true">
+                  <option value="" disabled selected>Select gender</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                  <option value="other">Other</option>
+                  <option value="prefer-not-to-say">Prefer not to say</option>
+                </select>
+                <span class="icon" aria-hidden="true"><img class="vector" src="img/vector-2.svg" alt="" /></span>
+              </div>
+            </div>
+            <div class="container-7">
+              <div class="div-2"><label class="text-wrapper-4" for="address-input">Address</label></div>
+              <textarea
+                class="input-2"
+                placeholder="Enter your address"
+                id="address-input"
+                name="address"
+                rows="2"
+                required
+                aria-required="true"
+                autocomplete="street-address"
+              ></textarea>
+            </div>
+            <div class="container-8">
+              <div class="div-2"><label class="text-wrapper-4" for="role-select">Role</label></div>
+              <div class="primitive-button-wrapper">
+                <select
+                  class="primitive-button primitive-button-role"
+                  id="role-select"
+                  name="role"
+                  required
+                  aria-required="true"
+                >
+                  <option value="" disabled selected>Select your role</option>
+                  <option value="farm-owner">Farm Owner</option>
+                  <option value="manager">Manager</option>
+                  <option value="worker">Worker</option>
+                  <option value="veterinarian">Veterinarian</option>
+                </select>
+                <span class="icon" aria-hidden="true"><img class="vector" src="img/image.svg" alt="" /></span>
+              </div>
+            </div>
+            <div class="container-9">
+              <div class="div-2"><label class="text-wrapper-4" for="password-input">Password</label></div>
+              <div class="container-10">
+                <input
+                  class="input-3"
+                  placeholder="Create a password"
+                  type="password"
+                  id="password-input"
+                  name="password"
+                  required
+                  aria-required="true"
+                  autocomplete="new-password"
+                  aria-describedby="password-toggle"
+                />
+                <button class="icon-wrapper" type="button" aria-label="Toggle password visibility" id="password-toggle">
+                  <span class="div-2" aria-hidden="true">
+                    <img class="img" src="img/vector-3.svg" alt="" />
+                    <img class="vector-2" src="img/vector.svg" alt="" />
+                  </span>
+                </button>
+              </div>
+            </div>
+            <button class="button-2" type="submit"><span class="text-wrapper-7">Create Account</span></button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
