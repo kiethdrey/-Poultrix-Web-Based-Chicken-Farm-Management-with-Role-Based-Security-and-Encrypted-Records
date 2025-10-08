@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Poultrix - Inventory Management</title>
+    <link rel="stylesheet" href="globals.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="dashboard-page">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="logo-section">
+          <img src="img/logo.svg" alt="Poultrix Logo" class="logo" />
+          <div class="brand-info">
+            <h2 class="brand-name">Poultrix</h2>
+            <p class="brand-sub">Farm Operations Suite</p>
+          </div>
+        </div>
+
+        <nav class="nav-menu">
+          <ul>
+            <li><a href="dashboard.html"><i class="icon"></i>Dashboard</a></li>
+            <li><a href="flock-management.html"><i class="icon"></i>Flock Management</a></li>
+            <li class="active"><a href="inventory-management.html"><i class="icon"></i>Inventory</a></li>
+            <li><a href="financial.html"><i class="icon"></i>Financial</a></li>
+            <li><a href="reports.html"><i class="icon"></i>Reports</a></li>
+            <li><a href="user-management.html"><i class="icon"></i>User Management</a></li>
+            <li><a href="audit-log.html"><i class="icon"></i>Audit Log</a></li>
+            <li><a href="profile.html"><i class="icon"></i>My Profile</a></li>
+          </ul>
+        </nav>
+
+        <div class="quick-status">
+          <h4>Quick Status</h4>
+          <div class="status-item">
+            <span>Layer Feed</span>
+            <span class="value">520 kg</span>
+          </div>
+          <div class="status-item">
+            <span>Med Supplies</span>
+            <span class="value">120 u</span>
+          </div>
+        </div>
+
+        <button class="logout-btn">Logout</button>
+      </aside>
+
+      <!-- Main Content -->
+      <section class="main-content">
+        <!-- Top Bar -->
+        <header class="topbar">
+          <button class="menu-toggle">☰ Hide menu</button>
+          <h1 class="section-title">Inventory Management</h1>
+          <div class="role-badge">Role: Farm Worker</div>
+          <button class="logout-btn top">Logout</button>
+        </header>
+
+        <!-- Page Header -->
+        <div class="page-header">
+          <h2>Inventory Management</h2>
+          <p>Monitor stock levels and manage farm supplies</p>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="summary-cards">
+          <div class="summary-card">
+            <div class="icon">📦</div>
+            <div>
+              <h3>Total Items</h3>
+              <p>5</p>
+            </div>
+          </div>
+          <div class="summary-card">
+            <div class="icon">📈</div>
+            <div>
+              <h3>Good Stock</h3>
+              <p>3</p>
+            </div>
+          </div>
+          <div class="summary-card">
+            <div class="icon">⚠️</div>
+            <div>
+              <h3>Low Stock</h3>
+              <p>1</p>
+            </div>
+          </div>
+          <div class="summary-card">
+            <div class="icon">❗</div>
+            <div>
+              <h3>Critical</h3>
+              <p>1</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Bar -->
+        <div class="tab-bar">
+          <button class="tab active">Current Stock</button>
+          <button class="tab">Stock Transactions</button>
+          <button class="tab">Stock Alerts</button>
+        </div>
+
+        <!-- Add Button -->
+        <div class="actions">
+          <button class="add-item-btn">+ Add New Item</button>
+        </div>
+
+        <!-- Inventory List -->
+        <section class="inventory-list">
+          <!-- Item 1 -->
+          <div class="inventory-card">
+            <div class="item-info">
+              <div class="item-icon">📦</div>
+              <div class="item-details">
+                <div class="item-title">Layer Feed - Protein 16%</div>
+                <div class="item-sub">Feed • Farm Supply Co.</div>
+              </div>
+            </div>
+            <div class="item-stock">
+              <span class="stock-value">520</span>
+              <span class="unit">kg</span>
+              <div class="progress good"></div>
+              <div class="range">Min: 200 | Max: 1000</div>
+            </div>
+            <div class="item-status">
+              <span class="status good">Good</span>
+              <div class="updated">Updated: 2024-01-16</div>
+            </div>
+            <button class="update-btn">Update Stock</button>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="inventory-card">
+            <div class="item-info">
+              <div class="item-icon">📦</div>
+              <div class="item-details">
+                <div class="item-title">Broiler Starter Feed</div>
+                <div class="item-sub">Feed • Feed Masters Inc.</div>
+              </div>
+            </div>
+            <div class="item-stock">
+              <span class="stock-value">150</span>
+              <span class="unit">kg</span>
+              <div class="progress low"></div>
+              <div class="range">Min: 200 | Max: 800</div>
+            </div>
+            <div class="item-status">
+              <span class="status low">Low</span>
+              <div class="updated">Updated: 2024-01-15</div>
+            </div>
+            <button class="update-btn">Update Stock</button>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="inventory-card">
+            <div class="item-info">
+              <div class="item-icon">📦</div>
+              <div class="item-details">
+                <div class="item-title">Antibiotics - Amoxicillin</div>
+                <div class="item-sub">Medicine • Vet Supplies Ltd.</div>
+              </div>
+            </div>
+            <div class="item-stock">
+              <span class="stock-value">120</span>
+              <span class="unit">units</span>
+              <div class="progress good"></div>
+              <div class="range">Min: 50 | Max: 200</div>
+            </div>
+            <div class="item-status">
+              <span class="status good">Good</span>
+              <div class="updated">Updated: 2024-01-14</div>
+            </div>
+            <button class="update-btn">Update Stock</button>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="inventory-card">
+            <div class="item-info">
+              <div class="item-icon">📦</div>
+              <div class="item-details">
+                <div class="item-title">Vitamins & Minerals</div>
+                <div class="item-sub">Supplements • Health Plus Co.</div>
+              </div>
+            </div>
+            <div class="item-stock">
+              <span class="stock-value">45</span>
+              <span class="unit">bottles</span>
+              <div class="progress good"></div>
+              <div class="range">Min: 20 | Max: 100</div>
+            </div>
+            <div class="item-status">
+              <span class="status good">Good</span>
+              <div class="updated">Updated: 2024-01-16</div>
+            </div>
+            <button class="update-btn">Update Stock</button>
+          </div>
+
+          <!-- Item 5 -->
+          <div class="inventory-card">
+            <div class="item-info">
+              <div class="item-icon">📦</div>
+              <div class="item-details">
+                <div class="item-title">Disinfectant</div>
+                <div class="item-sub">Cleaning • Clean Farm Ltd.</div>
+              </div>
+            </div>
+            <div class="item-stock">
+              <span class="stock-value">8</span>
+              <span class="unit">liters</span>
+              <div class="progress critical"></div>
+              <div class="range">Min: 10 | Max: 50</div>
+            </div>
+            <div class="item-status">
+              <span class="status critical">Critical</span>
+              <div class="updated">Updated: 2024-01-12</div>
+            </div>
+            <button class="update-btn">Update Stock</button>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

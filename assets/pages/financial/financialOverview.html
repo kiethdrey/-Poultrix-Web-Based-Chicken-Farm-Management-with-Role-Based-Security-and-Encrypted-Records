@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Poultrix - Financial Management</title>
+
+    <!-- External Styles -->
+    <link rel="stylesheet" href="globals.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body class="app-body">
+    <div class="layout">
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <div class="logo-section">
+            <img src="logo.png" alt="Poultrix" class="logo" />
+            <div>
+              <h1 class="app-name">Poultrix</h1>
+              <p class="app-subtitle">Farm Operations Suite</p>
+            </div>
+          </div>
+
+          <nav class="nav-menu">
+            <p class="nav-item">• Dashboard</p>
+            <p class="nav-item">• Flock Management</p>
+            <p class="nav-item">• Inventory</p>
+            <p class="nav-item active">• Financial</p>
+            <p class="nav-item">• Reports</p>
+            <p class="nav-item">• User Management</p>
+            <p class="nav-item">• Audit Log</p>
+            <p class="nav-item">• My Profile</p>
+          </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+          <div class="quick-status">
+            <p class="status-title">Quick Status</p>
+            <div class="status-item">
+              <span>Layer Feed</span>
+              <span class="status-value warning">520 kg</span>
+            </div>
+            <div class="status-item">
+              <span>Med Supplies</span>
+              <span class="status-value success">120 u</span>
+            </div>
+          </div>
+          <button class="logout-btn">Logout</button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+
+        <!-- Header -->
+        <div class="header">
+          <div class="header-left">
+            <button class="menu-btn">☰ Hide menu</button>
+            <h2 class="page-title">Financial Management</h2>
+          </div>
+
+          <div class="header-right">
+            <span class="user-role">Role: Farm Worker</span>
+            <button class="logout-btn primary">Logout</button>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-bar right">
+          <button class="btn-outline small">⬇ Export Report</button>
+          <button class="btn-primary small">+ Add Transaction</button>
+        </div>
+
+        <!-- Overview Cards -->
+        <div class="overview-cards">
+          <div class="card">
+            <div class="card-icon green">📈</div>
+            <p class="card-label">Total Sales</p>
+            <p class="card-value green">₱24,425</p>
+          </div>
+          <div class="card">
+            <div class="card-icon red">💸</div>
+            <p class="card-label">Total Expenses</p>
+            <p class="card-value red">₱8,250</p>
+          </div>
+          <div class="card">
+            <div class="card-icon blue">💰</div>
+            <p class="card-label">Net Profit</p>
+            <p class="card-value blue">₱16,175</p>
+          </div>
+          <div class="card">
+            <div class="card-icon purple">📊</div>
+            <p class="card-label">Profit Margin</p>
+            <p class="card-value purple">66.2%</p>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+          <button class="tab active">Overview</button>
+          <button class="tab">Sales Records</button>
+          <button class="tab">Expense Records</button>
+        </div>
+
+        <!-- Forms Section -->
+        <div class="form-section">
+          <!-- Quick Add Sale -->
+          <div class="form-card">
+            <h3 class="form-title">Quick Add Sale</h3>
+
+            <div class="form-group">
+              <label>Customer</label>
+              <input type="text" placeholder="Customer name" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group half">
+                <label>Product Type</label>
+                <select>
+                  <option>Select product</option>
+                </select>
+              </div>
+              <div class="form-group half">
+                <label>Quantity</label>
+                <input type="text" placeholder="e.g., 1000 pieces" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group half">
+                <label>Amount (₱)</label>
+                <input type="number" placeholder="0.00" />
+              </div>
+              <div class="form-group half">
+                <label>Payment Method</label>
+                <select>
+                  <option>Payment method</option>
+                </select>
+              </div>
+            </div>
+
+            <button class="btn-primary wide">Record Sale</button>
+          </div>
+
+          <!-- Quick Add Expense -->
+          <div class="form-card">
+            <h3 class="form-title">Quick Add Expense</h3>
+
+            <div class="form-group">
+              <label>Description</label>
+              <input type="text" placeholder="Expense description" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group half">
+                <label>Category</label>
+                <select>
+                  <option>Select category</option>
+                </select>
+              </div>
+              <div class="form-group half">
+                <label>Amount (₱)</label>
+                <input type="number" placeholder="0.00" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Vendor/Supplier</label>
+              <input type="text" placeholder="Vendor name" />
+            </div>
+
+            <button class="btn-danger wide">Record Expense</button>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </body>
+</html>

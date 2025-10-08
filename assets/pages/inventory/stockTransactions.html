@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Poultrix - Stock Transactions</title>
+
+    <!-- External Styles -->
+    <link rel="stylesheet" href="globals.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body class="app-body">
+    <div class="layout">
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <div class="logo-section">
+            <img src="logo.png" alt="Poultrix" class="logo" />
+            <div>
+              <h1 class="app-name">Poultrix</h1>
+              <p class="app-subtitle">Farm Operations Suite</p>
+            </div>
+          </div>
+
+          <nav class="nav-menu">
+            <p class="nav-item">• Dashboard</p>
+            <p class="nav-item">• Flock Management</p>
+            <p class="nav-item active">• Inventory</p>
+            <p class="nav-item">• Financial</p>
+            <p class="nav-item">• Reports</p>
+            <p class="nav-item">• User Management</p>
+            <p class="nav-item">• Audit Log</p>
+            <p class="nav-item">• My Profile</p>
+          </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+          <div class="quick-status">
+            <p class="status-title">Quick Status</p>
+            <div class="status-item">
+              <span>Layer Feed</span>
+              <span class="status-value warning">520 kg</span>
+            </div>
+            <div class="status-item">
+              <span>Med Supplies</span>
+              <span class="status-value success">120 u</span>
+            </div>
+          </div>
+          <button class="logout-btn">Logout</button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Header -->
+        <div class="header">
+          <div class="header-left">
+            <button class="menu-btn">☰ Hide menu</button>
+            <h2 class="page-title">Inventory Management</h2>
+          </div>
+
+          <div class="header-right">
+            <span class="user-role">Role: Farm Worker</span>
+            <button class="logout-btn primary">Logout</button>
+          </div>
+        </div>
+
+        <!-- Overview Cards -->
+        <div class="overview-cards">
+          <div class="card">
+            <div class="card-icon green">📦</div>
+            <p class="card-label">Total Items</p>
+            <p class="card-value">5</p>
+          </div>
+          <div class="card">
+            <div class="card-icon green">📈</div>
+            <p class="card-label">Good Stock</p>
+            <p class="card-value">3</p>
+          </div>
+          <div class="card">
+            <div class="card-icon yellow">📉</div>
+            <p class="card-label">Low Stock</p>
+            <p class="card-value">1</p>
+          </div>
+          <div class="card">
+            <div class="card-icon red">⚠️</div>
+            <p class="card-label">Critical</p>
+            <p class="card-value">1</p>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+          <button class="tab">Current Stock</button>
+          <button class="tab active">Stock Transactions</button>
+          <button class="tab">Stock Alerts</button>
+        </div>
+
+        <!-- Transactions List -->
+        <div class="transactions-list">
+          <div class="transaction">
+            <div class="transaction-info">
+              <p class="transaction-name">Layer Feed - Protein 16%</p>
+              <p class="transaction-date">2024-01-16</p>
+            </div>
+            <div class="transaction-status">
+              <span class="tag used">Used</span>
+              <span class="amount negative">-45</span>
+              <span class="remaining">Remaining: <span class="bold">520</span></span>
+            </div>
+          </div>
+
+          <div class="transaction">
+            <div class="transaction-info">
+              <p class="transaction-name">Vitamins &amp; Minerals</p>
+              <p class="transaction-date">2024-01-16</p>
+            </div>
+            <div class="transaction-status">
+              <span class="tag restocked">Restocked</span>
+              <span class="amount positive">+20</span>
+              <span class="remaining">Remaining: <span class="bold">45</span></span>
+            </div>
+          </div>
+
+          <div class="transaction">
+            <div class="transaction-info">
+              <p class="transaction-name">Broiler Starter Feed</p>
+              <p class="transaction-date">2024-01-15</p>
+            </div>
+            <div class="transaction-status">
+              <span class="tag used">Used</span>
+              <span class="amount negative">-32</span>
+              <span class="remaining">Remaining: <span class="bold">150</span></span>
+            </div>
+          </div>
+
+          <div class="transaction">
+            <div class="transaction-info">
+              <p class="transaction-name">Antibiotics - Amoxicillin</p>
+              <p class="transaction-date">2024-01-15</p>
+            </div>
+            <div class="transaction-status">
+              <span class="tag used">Used</span>
+              <span class="amount negative">-5</span>
+              <span class="remaining">Remaining: <span class="bold">120</span></span>
+            </div>
+          </div>
+
+          <div class="transaction">
+            <div class="transaction-info">
+              <p class="transaction-name">Disinfectant</p>
+              <p class="transaction-date">2024-01-14</p>
+            </div>
+            <div class="transaction-status">
+              <span class="tag used">Used</span>
+              <span class="amount negative">-2</span>
+              <span class="remaining">Remaining: <span class="bold">8</span></span>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

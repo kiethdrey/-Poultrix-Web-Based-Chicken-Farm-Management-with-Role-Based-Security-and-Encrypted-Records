@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+    <title>Poultrix - Flock Management (Daily Logs)</title>
+    <link rel="stylesheet" href="globals.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <main class="dashboard-page">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="logo-section">
+          <img src="img/logo.svg" alt="Poultrix Logo" class="logo" />
+          <div class="brand-info">
+            <h2 class="brand-name">Poultrix</h2>
+            <p class="brand-sub">Farm Operations Suite</p>
+          </div>
+        </div>
+
+        <nav class="nav-menu">
+          <ul>
+            <li><a href="dashboard.html"><i class="icon"></i>Dashboard</a></li>
+            <li class="active"><a href="flock-management.html"><i class="icon"></i>Flock Management</a></li>
+            <li><a href="inventory.html"><i class="icon"></i>Inventory</a></li>
+            <li><a href="financial.html"><i class="icon"></i>Financial</a></li>
+            <li><a href="reports.html"><i class="icon"></i>Reports</a></li>
+            <li><a href="user-management.html"><i class="icon"></i>User Management</a></li>
+            <li><a href="audit-log.html"><i class="icon"></i>Audit Log</a></li>
+            <li><a href="profile.html"><i class="icon"></i>My Profile</a></li>
+          </ul>
+        </nav>
+
+        <div class="quick-status">
+          <h4>Quick Status</h4>
+          <div class="status-item">
+            <span>Layer Feed</span>
+            <span class="value">520 kg</span>
+          </div>
+          <div class="status-item">
+            <span>Med Supplies</span>
+            <span class="value">120 u</span>
+          </div>
+        </div>
+
+        <button class="logout-btn">Logout</button>
+      </aside>
+
+      <!-- Main Content -->
+      <section class="main-content">
+        <!-- Top bar -->
+        <header class="topbar">
+          <button class="menu-toggle">☰ Hide menu</button>
+          <h1 class="section-title">Flock Management</h1>
+          <div class="role-badge">Role: Farm Worker</div>
+          <button class="logout-btn top">Logout</button>
+        </header>
+
+        <!-- Page Title -->
+        <div class="page-header">
+          <h2>Flock Management</h2>
+          <p>Monitor and manage your poultry flocks</p>
+        </div>
+
+        <!-- Tab bar -->
+        <div class="tab-bar">
+          <button class="tab">Flock Overview</button>
+          <button class="tab active">Daily Logs</button>
+          <button class="tab">Health Records</button>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="actions">
+          <button class="add-flock-btn">+ Add New Flock</button>
+          <button class="add-log-btn">+ Add Log Entry</button>
+        </div>
+
+        <!-- Daily Logs Section -->
+        <section class="daily-logs">
+          <h3>Daily Production Logs</h3>
+
+          <!-- Log Card 1 -->
+          <div class="log-card">
+            <div class="log-info">
+              <div class="flock-name">Flock A</div>
+              <div class="date">2024-01-16</div>
+            </div>
+            <div class="log-stats">
+              <div><strong>Eggs:</strong> 782</div>
+              <div><strong>Feed:</strong> 45kg</div>
+              <div><strong>Mortality:</strong> 0</div>
+              <div><strong>Notes:</strong> Normal behavior, good appetite</div>
+            </div>
+          </div>
+
+          <!-- Log Card 2 -->
+          <div class="log-card">
+            <div class="log-info">
+              <div class="flock-name">Flock B</div>
+              <div class="date">2024-01-16</div>
+            </div>
+            <div class="log-stats">
+              <div><strong>Eggs:</strong> 612</div>
+              <div><strong>Feed:</strong> 38kg</div>
+              <div><strong>Mortality:</strong> 1</div>
+              <div><strong>Notes:</strong> One sick bird isolated</div>
+            </div>
+          </div>
+
+          <!-- Log Card 3 -->
+          <div class="log-card">
+            <div class="log-info">
+              <div class="flock-name">Flock A</div>
+              <div class="date">2024-01-15</div>
+            </div>
+            <div class="log-stats">
+              <div><strong>Eggs:</strong> 798</div>
+              <div><strong>Feed:</strong> 44kg</div>
+              <div><strong>Mortality:</strong> 0</div>
+              <div><strong>Notes:</strong> Excellent production day</div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

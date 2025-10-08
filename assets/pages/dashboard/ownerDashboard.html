@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Poultrix - Dashboard</title>
+    <link rel="stylesheet" href="globals.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="dashboard-page">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <div class="logo-section">
+            <img src="logo.png" alt="Poultrix" class="logo" />
+            <div>
+              <h1 class="app-name">Poultrix</h1>
+              <p class="app-subtitle">Farm Operations Suite</p>
+            </div>
+          </div>
+
+          <nav class="nav-menu">
+            <p class="nav-item">• Dashboard</p>
+            <p class="nav-item">• Flock Management</p>
+            <p class="nav-item">• Inventory</p>
+            <p class="nav-item active">• Financial</p>
+            <p class="nav-item">• Reports</p>
+            <p class="nav-item">• User Management</p>
+            <p class="nav-item">• Audit Log</p>
+            <p class="nav-item">• My Profile</p>
+          </nav>
+        </div>
+
+      <!-- Main Dashboard -->
+      <section class="dashboard-content">
+        <header class="dashboard-header container">
+          <button class="menu-toggle">
+            <img src="img/icon-menu.svg" alt="Show menu" />
+          </button>
+          <h1 class="heading">Dashboard</h1>
+          <div class="header-right">
+            <span class="role-badge">Role: <strong>Farm Worker</strong></span>
+            <button class="logout-btn">Logout</button>
+          </div>
+        </header>
+
+        <div class="container-2">
+          <h2 class="text-wrapper-2">Overview of your farm operations</h2>
+
+          <!-- Overview Cards -->
+          <div class="overview-grid">
+            <div class="card flock-status">
+              <h3 class="card-title">Flock Status</h3>
+              <p class="card-value">3 Active</p>
+              <p class="card-subtext">2,456 total birds</p>
+              <span class="card-change text-green">+12 this week</span>
+            </div>
+
+            <div class="card inventory">
+              <h3 class="card-title">Inventory Levels</h3>
+              <p class="card-value">78%</p>
+              <p class="card-subtext">Stock capacity</p>
+              <span class="card-warning text-orange">Low: Medicine stock</span>
+            </div>
+
+            <div class="card finance">
+              <h3 class="card-title">Financial Overview</h3>
+              <p class="card-value">₱12.05k</p>
+              <p class="card-subtext">Monthly revenue</p>
+              <span class="card-change text-green">+15.2% vs last month</span>
+            </div>
+
+            <div class="card alerts">
+              <h3 class="card-title">Alerts & Issues</h3>
+              <p class="card-value">2</p>
+              <p class="card-subtext">Require attention</p>
+              <span class="card-warning text-red">Feed low, Health check due</span>
+            </div>
+          </div>
+
+          <!-- Production Trend -->
+          <div class="container-3">
+            <div class="trend-card">
+              <div class="trend-header">
+                <h3 class="trend-title">Production Trend</h3>
+                <p class="trend-subtitle">Eggs (last 14 days)</p>
+                <div class="trend-filters">
+                  <button class="filter-btn">7d</button>
+                  <button class="filter-btn active">14d</button>
+                </div>
+              </div>
+              <div class="trend-graph">
+                <img src="img/chart-eggs.svg" alt="Egg production chart" />
+              </div>
+            </div>
+
+            <!-- Inventory & Finance Summary -->
+            <div class="summary-card">
+              <h3 class="summary-title">Inventory & Finance</h3>
+
+              <div class="summary-section">
+                <p>Layer Feed</p>
+                <strong>520 kg</strong>
+                <span class="status good">Status: Good</span>
+              </div>
+
+              <div class="summary-section">
+                <p>Medicine</p>
+                <strong>120 units</strong>
+                <span class="status ok">Status: OK</span>
+              </div>
+
+              <div class="summary-finance">
+                <p>This Month</p>
+                <div class="finance-item">
+                  <span>Sales</span><strong>₱5,450.00</strong>
+                </div>
+                <div class="finance-item">
+                  <span>Expenses</span><strong>₱2,180.00</strong>
+                </div>
+                <div class="finance-item net">
+                  <span>Net</span><strong>₱3,270.00</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

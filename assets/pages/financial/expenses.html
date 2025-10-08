@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Poultrix - Financial Management (Expense Records)</title>
+    <link rel="stylesheet" href="globals.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body class="app-body">
+    <div class="layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <div class="logo-section">
+            <img src="logo.png" alt="Poultrix" class="logo" />
+            <div>
+              <h1 class="app-name">Poultrix</h1>
+              <p class="app-subtitle">Farm Operations Suite</p>
+            </div>
+          </div>
+
+          <nav class="nav-menu">
+            <p class="nav-item">• Dashboard</p>
+            <p class="nav-item">• Flock Management</p>
+            <p class="nav-item">• Inventory</p>
+            <p class="nav-item active">• Financial</p>
+            <p class="nav-item">• Reports</p>
+            <p class="nav-item">• User Management</p>
+            <p class="nav-item">• Audit Log</p>
+            <p class="nav-item">• My Profile</p>
+          </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+          <div class="quick-status">
+            <p class="status-title">Quick Status</p>
+            <div class="status-item">
+              <span>Layer Feed</span>
+              <span class="status-value warning">520 kg</span>
+            </div>
+            <div class="status-item">
+              <span>Med Supplies</span>
+              <span class="status-value success">120 u</span>
+            </div>
+          </div>
+          <button class="logout-btn">Logout</button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Header -->
+        <div class="header">
+          <div class="header-left">
+            <button class="menu-btn">☰ Hide menu</button>
+            <h2 class="page-title">Financial Management</h2>
+          </div>
+
+          <div class="header-right">
+            <span class="user-role">Role: Farm Worker</span>
+            <button class="logout-btn primary">Logout</button>
+          </div>
+        </div>
+
+        <!-- Overview -->
+        <div class="overview-section">
+          <h3 class="section-title">Financial Management</h3>
+          <p class="section-desc">
+            Track sales, expenses, and financial performance
+          </p>
+
+          <div class="overview-cards">
+            <div class="card">
+              <div class="card-icon green">📈</div>
+              <p class="card-label">Total Sales</p>
+              <p class="card-value green">₱24,425</p>
+            </div>
+            <div class="card">
+              <div class="card-icon red">💸</div>
+              <p class="card-label">Total Expenses</p>
+              <p class="card-value red">₱8,250</p>
+            </div>
+            <div class="card">
+              <div class="card-icon blue">💰</div>
+              <p class="card-label">Net Profit</p>
+              <p class="card-value blue">₱16,175</p>
+            </div>
+            <div class="card">
+              <div class="card-icon purple">📊</div>
+              <p class="card-label">Profit Margin</p>
+              <p class="card-value purple">66.2%</p>
+            </div>
+          </div>
+
+          <div class="action-bar right">
+            <button class="btn-outline small">⬇ Export Report</button>
+            <button class="btn-primary small">+ Add Transaction</button>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+          <button class="tab">Overview</button>
+          <button class="tab">Sales Records</button>
+          <button class="tab active">Expense Records</button>
+        </div>
+
+        <!-- Expense Records -->
+        <div class="records-section">
+          <div class="records-header">
+            <h3 class="records-title">Expense Records</h3>
+            <button class="btn-primary small">+ Add Expense</button>
+          </div>
+
+          <div class="record-card">
+            <div class="record-icon red">💸</div>
+            <div class="record-details">
+              <p class="record-name">Layer Feed Purchase</p>
+              <p class="record-sub">2024-01-16 • Farm Supply Co.</p>
+            </div>
+            <div class="record-amount">
+              <p class="record-price red">₱2,250</p>
+              <p class="record-item">Feed</p>
+            </div>
+            <button class="icon-btn">✏️</button>
+            <button class="icon-btn">🗑️</button>
+          </div>
+
+          <div class="record-card">
+            <div class="record-icon red">💸</div>
+            <div class="record-details">
+              <p class="record-name">Electricity Bill</p>
+              <p class="record-sub">2024-01-15 • Power Company</p>
+            </div>
+            <div class="record-amount">
+              <p class="record-price red">₱850</p>
+              <p class="record-item">Utilities</p>
+            </div>
+            <button class="icon-btn">✏️</button>
+            <button class="icon-btn">🗑️</button>
+          </div>
+
+          <div class="record-card">
+            <div class="record-icon red">💸</div>
+            <div class="record-details">
+              <p class="record-name">Antibiotics & Vitamins</p>
+              <p class="record-sub">2024-01-14 • Vet Supplies Ltd.</p>
+            </div>
+            <div class="record-amount">
+              <p class="record-price red">₱1,200</p>
+              <p class="record-item">Medical</p>
+            </div>
+            <button class="icon-btn">✏️</button>
+            <button class="icon-btn">🗑️</button>
+          </div>
+
+          <div class="record-card">
+            <div class="record-icon red">💸</div>
+            <div class="record-details">
+              <p class="record-name">Coop Repairs</p>
+              <p class="record-sub">2024-01-13 • Repair Services Inc.</p>
+            </div>
+            <div class="record-amount">
+              <p class="record-price red">₱750</p>
+              <p class="record-item">Maintenance</p>
+            </div>
+            <button class="icon-btn">✏️</button>
+            <button class="icon-btn">🗑️</button>
+          </div>
+
+          <div class="record-card">
+            <div class="record-icon red">💸</div>
+            <div class="record-details">
+              <p class="record-name">Staff Wages</p>
+              <p class="record-sub">2024-01-12 • N/A</p>
+            </div>
+            <div class="record-amount">
+              <p class="record-price red">₱3,200</p>
+              <p class="record-item">Labor</p>
+            </div>
+            <button class="icon-btn">✏️</button>
+            <button class="icon-btn">🗑️</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poultrix | Flock Management</title>
+  <link rel="stylesheet" href="css/flock-management.css" />
+  <link rel="icon" href="assets/logo.png" type="image/png" />
+</head>
+
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <img src="assets/logo.png" alt="Poultrix Logo" class="logo" />
+      <h2 class="app-name">Poultrix</h2>
+      <p class="tagline">Farm Operations Suite</p>
+    </div>
+
+    <nav class="menu">
+      <ul>
+        <li><a href="dashboard.html"><i class="icon">&#128202;</i> Dashboard</a></li>
+        <li class="active"><a href="flock-management.html"><i class="icon">&#128020;</i> Flock Management</a></li>
+        <li><a href="inventory.html"><i class="icon">&#128230;</i> Inventory</a></li>
+        <li><a href="financial.html"><i class="icon">&#128178;</i> Financial</a></li>
+        <li><a href="reports.html"><i class="icon">&#128196;</i> Reports</a></li>
+        <li><a href="user-management.html"><i class="icon">&#128101;</i> User Management</a></li>
+        <li><a href="audit-log.html"><i class="icon">&#128221;</i> Audit Log</a></li>
+        <li><a href="profile.html"><i class="icon">&#128100;</i> My Profile</a></li>
+      </ul>
+    </nav>
+
+    <div class="quick-status">
+      <h4>Quick Status</h4>
+      <div class="status-item">
+        <span>Layer Feed</span>
+        <span class="value highlight">520 kg</span>
+      </div>
+      <div class="status-item">
+        <span>Med Supplies</span>
+        <span class="value highlight">120 u</span>
+      </div>
+    </div>
+
+    <button class="logout-btn">&#128682; Logout</button>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="topbar">
+      <button class="menu-toggle">☰ Hide menu</button>
+      <h1>Flock Management</h1>
+      <div class="role-badge">Role: <span>Farm Worker</span></div>
+      <button class="logout-top">⎋ Logout</button>
+    </header>
+
+    <section class="content">
+      <div class="content-header">
+        <div>
+          <h2>Flock Management</h2>
+          <p>Monitor and manage your poultry flocks</p>
+        </div>
+        <button class="add-flock-btn">＋ Add New Flock</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active">Flock Overview</button>
+        <button class="tab">Daily Logs</button>
+        <button class="tab">Health Records</button>
+      </div>
+
+      <div class="filters">
+        <input type="text" placeholder="Search flocks..." class="search-input" />
+        <select class="filter health-filter">
+          <option>All Health</option>
+          <option>Excellent</option>
+          <option>Good</option>
+          <option>Needs Attention</option>
+        </select>
+        <select class="filter age-filter">
+          <option>All Ages</option>
+          <option>0–6 weeks</option>
+          <option>7–12 weeks</option>
+          <option>13+ weeks</option>
+        </select>
+      </div>
+
+      <div class="flock-list">
+        <!-- Flock A -->
+        <div class="flock-card">
+          <div class="flock-info">
+            <h3>Flock A - Layer Hens</h3>
+            <div class="details">
+              <p><strong>Count:</strong> 850 birds</p>
+              <p><strong>Age:</strong> 18 weeks</p>
+              <p><strong>Breed:</strong> Rhode Island Red</p>
+              <p><strong>Production:</strong> 92%</p>
+            </div>
+          </div>
+          <div class="flock-status">
+            <span class="status excellent">Excellent</span>
+            <p class="checkup">Last checkup: 2024-01-15</p>
+          </div>
+          <div class="flock-actions">
+            <button class="view-btn">View Details</button>
+            <button class="log-btn">＋ Add Log Entry</button>
+            <button class="health-btn">♡ Health Record</button>
+          </div>
+        </div>
+
+        <!-- Flock B -->
+        <div class="flock-card">
+          <div class="flock-info">
+            <h3>Flock B - Young Layers</h3>
+            <div class="details">
+              <p><strong>Count:</strong> 720 birds</p>
+              <p><strong>Age:</strong> 12 weeks</p>
+              <p><strong>Breed:</strong> Leghorn</p>
+              <p><strong>Production:</strong> 85%</p>
+            </div>
+          </div>
+          <div class="flock-status">
+            <span class="status good">Good</span>
+            <p class="checkup">Last checkup: 2024-01-14</p>
+          </div>
+          <div class="flock-actions">
+            <button class="view-btn">View Details</button>
+            <button class="log-btn">＋ Add Log Entry</button>
+            <button class="health-btn">♡ Health Record</button>
+          </div>
+        </div>
+
+        <!-- Flock C -->
+        <div class="flock-card">
+          <div class="flock-info">
+            <h3>Flock C - Broilers</h3>
+            <div class="details">
+              <p><strong>Count:</strong> 500 birds</p>
+              <p><strong>Age:</strong> 6 weeks</p>
+              <p><strong>Breed:</strong> Cornish Cross</p>
+              <p><strong>Production:</strong> N/A</p>
+            </div>
+          </div>
+          <div class="flock-status">
+            <span class="status good">Good</span>
+            <p class="checkup">Last checkup: 2024-01-16</p>
+          </div>
+          <div class="flock-actions">
+            <button class="view-btn">View Details</button>
+            <button class="log-btn">＋ Add Log Entry</button>
+            <button class="health-btn">♡ Health Record</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
