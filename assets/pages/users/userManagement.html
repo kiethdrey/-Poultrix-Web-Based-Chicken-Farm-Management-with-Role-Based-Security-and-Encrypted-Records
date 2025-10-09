@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Poultrix - User Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.4.13/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="layout.css">
+  </head>
+
+  <body class="app-body">
+    <div class="layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <div class="logo-section">
+            <img src="logo.png" alt="Poultrix" class="logo" />
+            <div>
+              <h1 class="app-name">Poultrix</h1>
+              <p class="app-subtitle">Farm Operations Suite</p>
+            </div>
+          </div>
+
+          <nav class="nav-menu">
+            <p class="nav-item">• Dashboard</p>
+            <p class="nav-item">• Flock Management</p>
+            <p class="nav-item">• Inventory</p>
+            <p class="nav-item">• Financial</p>
+            <p class="nav-item">• Reports</p>
+            <p class="nav-item active">• User Management</p>
+            <p class="nav-item">• Audit Log</p>
+            <p class="nav-item">• My Profile</p>
+          </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+          <div class="quick-status">
+            <p class="status-title">Quick Status</p>
+            <div class="status-item">
+              <span>Layer Feed</span>
+              <span class="status-value warning">520 kg</span>
+            </div>
+            <div class="status-item">
+              <span>Med Supplies</span>
+              <span class="status-value success">120 u</span>
+            </div>
+          </div>
+          <button class="logout-btn">Logout</button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Header -->
+        <div class="header">
+          <div class="header-left">
+            <button class="menu-btn">☰ Hide menu</button>
+            <h2 class="page-title">User Management</h2>
+          </div>
+
+          <div class="header-right">
+            <span class="user-role">Role: Farm Worker</span>
+            <button class="logout-btn primary">Logout</button>
+          </div>
+        </div>
+
+        <!-- Overview -->
+        <div class="overview-section">
+          <div class="section-header">
+            <div>
+              <h3 class="section-title">User Management</h3>
+              <p class="section-desc">
+                Manage farm staff and access permissions
+              </p>
+            </div>
+            <button class="btn-primary small">+ Add New User</button>
+          </div>
+
+          <div class="user-stats-cards">
+            <div class="stat-card">
+              <div class="stat-icon green">👥</div>
+              <p class="stat-label">Total Users</p>
+              <p class="stat-value">4</p>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon blue">✓</div>
+              <p class="stat-label">Active Users</p>
+              <p class="stat-value">3</p>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon red">✗</div>
+              <p class="stat-label">Inactive Users</p>
+              <p class="stat-value">1</p>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon orange">👑</div>
+              <p class="stat-label">Administrators</p>
+              <p class="stat-value">1</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- All Users Section -->
+        <div class="users-section">
+          <div class="users-header">
+            <h3 class="users-title">All Users</h3>
+            <div class="users-filters">
+              <select class="select-input small">
+                <option>All Roles</option>
+                <option>Owner</option>
+                <option>Farm Manager</option>
+                <option>Farm Worker</option>
+                <option>Veterinarian</option>
+              </select>
+              <select class="select-input small">
+                <option>Active</option>
+                <option>Inactive</option>
+                <option>All</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="user-item">
+            <div class="user-avatar">👤</div>
+            <div class="user-details">
+              <div class="user-name-row">
+                <span class="user-name">John Smith</span>
+                <span class="user-role-icon">👑</span>
+                <span class="badge success">Active</span>
+              </div>
+              <p class="user-email">john.smith@poultrix.com</p>
+              <p class="user-meta">Owner • Joined 2023-06-15 • Last login: 2024-01-16 09:30</p>
+            </div>
+            <div class="user-actions">
+              <button class="icon-btn" title="Edit">✏️</button>
+              <button class="icon-btn" title="Permissions">🔑</button>
+              <button class="icon-btn" title="Delete">🗑️</button>
+            </div>
+          </div>
+
+          <div class="user-item">
+            <div class="user-avatar">👤</div>
+            <div class="user-details">
+              <div class="user-name-row">
+                <span class="user-name">Sarah Johnson</span>
+                <span class="user-role-icon">👨‍💼</span>
+                <span class="badge success">Active</span>
+              </div>
+              <p class="user-email">sarah.johnson@poultrix.com</p>
+              <p class="user-meta">Farm Manager • Joined 2023-08-20 • Last login: 2024-01-15 08:15</p>
+            </div>
+            <div class="user-actions">
+              <button class="icon-btn" title="Edit">✏️</button>
+              <button class="icon-btn" title="Permissions">🔑</button>
+              <button class="icon-btn" title="Delete">🗑️</button>
+            </div>
+          </div>
+
+          <div class="user-item">
+            <div class="user-avatar">👤</div>
+            <div class="user-details">
+              <div class="user-name-row">
+                <span class="user-name">Mike Davis</span>
+                <span class="user-role-icon">👷</span>
+                <span class="badge success">Active</span>
+              </div>
+              <p class="user-email">mike.davis@poultrix.com</p>
+              <p class="user-meta">Farm Worker • Joined 2023-11-10 • Last login: 2024-01-15 16:45</p>
+            </div>
+            <div class="user-actions">
+              <button class="icon-btn" title="Edit">✏️</button>
+              <button class="icon-btn" title="Permissions">🔑</button>
+              <button class="icon-btn" title="Delete">🗑️</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Role Permissions Section -->
+        <div class="permissions-section">
+          <h3 class="permissions-title">Role Permissions</h3>
+
+          <div class="roles-grid">
+            <div class="role-card">
+              <div class="role-header">
+                <span class="role-icon">👑</span>
+                <h4 class="role-name">Owner</h4>
+              </div>
+              <p class="role-desc">Full system access and control</p>
+              <ul class="role-permissions">
+                <li>• All modules access</li>
+                <li>• User management</li>
+                <li>• Financial reports</li>
+                <li>• System settings</li>
+              </ul>
+            </div>
+
+            <div class="role-card">
+              <div class="role-header">
+                <span class="role-icon">👨‍💼</span>
+                <h4 class="role-name">Farm Manager</h4>
+              </div>
+              <p class="role-desc">Daily operations management</p>
+              <ul class="role-permissions">
+                <li>• Flock management</li>
+                <li>• Inventory control</li>
+                <li>• Production reports</li>
+                <li>• Staff coordination</li>
+              </ul>
+            </div>
+
+            <div class="role-card">
+              <div class="role-header">
+                <span class="role-icon">👷</span>
+                <h4 class="role-name">Farm Worker</h4>
+              </div>
+              <p class="role-desc">Basic operational tasks</p>
+              <ul class="role-permissions">
+                <li>• Daily log entries</li>
+                <li>• Basic reporting</li>
+                <li>• View assignments</li>
+                <li>• Limited access</li>
+              </ul>
+            </div>
+
+            <div class="role-card">
+              <div class="role-header">
+                <span class="role-icon">🏥</span>
+                <h4 class="role-name">Veterinarian</h4>
+              </div>
+              <p class="role-desc">Health and medical focus</p>
+              <ul class="role-permissions">
+                <li>• Health records</li>
+                <li>• Medical treatments</li>
+                <li>• Vaccination logs</li>
+                <li>• Health reports</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
