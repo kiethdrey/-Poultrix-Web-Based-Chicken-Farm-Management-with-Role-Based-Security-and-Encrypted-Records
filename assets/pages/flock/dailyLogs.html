@@ -9,45 +9,9 @@
   </head>
 
   <body>
+    <div id="sidebar-placeholder"></div>
     <main class="dashboard-page">
-      <!-- Sidebar -->
-      <aside class="sidebar">
-        <div class="logo-section">
-          <img src="img/logo.svg" alt="Poultrix Logo" class="logo" />
-          <div class="brand-info">
-            <h2 class="brand-name">Poultrix</h2>
-            <p class="brand-sub">Farm Operations Suite</p>
-          </div>
-        </div>
-
-        <nav class="nav-menu">
-          <ul>
-            <li><a href="dashboard.html"><i class="icon"></i>Dashboard</a></li>
-            <li class="active"><a href="flock-management.html"><i class="icon"></i>Flock Management</a></li>
-            <li><a href="inventory.html"><i class="icon"></i>Inventory</a></li>
-            <li><a href="financial.html"><i class="icon"></i>Financial</a></li>
-            <li><a href="reports.html"><i class="icon"></i>Reports</a></li>
-            <li><a href="user-management.html"><i class="icon"></i>User Management</a></li>
-            <li><a href="audit-log.html"><i class="icon"></i>Audit Log</a></li>
-            <li><a href="profile.html"><i class="icon"></i>My Profile</a></li>
-          </ul>
-        </nav>
-
-        <div class="quick-status">
-          <h4>Quick Status</h4>
-          <div class="status-item">
-            <span>Layer Feed</span>
-            <span class="value">520 kg</span>
-          </div>
-          <div class="status-item">
-            <span>Med Supplies</span>
-            <span class="value">120 u</span>
-          </div>
-        </div>
-
-        <button class="logout-btn">Logout</button>
-      </aside>
-
+      
       <!-- Main Content -->
       <section class="main-content">
         <!-- Top bar -->
@@ -125,5 +89,16 @@
         </section>
       </section>
     </main>
+    <script>
+      // Load sidebar on page load
+      window.addEventListener('DOMContentLoaded', function() {
+        fetch('/assets/templates/components/sidebar.html')
+          .then(response => response.text())
+          .then(html => {
+            document.getElementById('sidebar-placeholder').innerHTML = html;
+          })
+          .catch(error => console.error('Error loading sidebar:', error));
+      });
+    </script>
   </body>
 </html>

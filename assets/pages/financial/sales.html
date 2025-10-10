@@ -9,6 +9,8 @@
   </head>
 
   <body class="app-body">
+
+    <div id="sidebar-placeholder"></div>
     <div class="layout">
       <!-- Sidebar -->
       <aside class="sidebar">
@@ -168,5 +170,16 @@
         </div>
       </main>
     </div>
+    <script>
+      // Load sidebar on page load
+      window.addEventListener('DOMContentLoaded', function() {
+        fetch('/assets/templates/components/sidebar.html')
+          .then(response => response.text())
+          .then(html => {
+            document.getElementById('sidebar-placeholder').innerHTML = html;
+          })
+          .catch(error => console.error('Error loading sidebar:', error));
+      });
+    </script>
   </body>
 </html>

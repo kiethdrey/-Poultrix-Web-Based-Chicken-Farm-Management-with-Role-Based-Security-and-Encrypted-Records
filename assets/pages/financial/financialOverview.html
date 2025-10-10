@@ -11,46 +11,9 @@
   </head>
 
   <body class="app-body">
+    <div id="sidebar-placeholder"></div>
     <div class="layout">
 
-      <!-- Sidebar -->
-      <aside class="sidebar">
-        <div class="sidebar-top">
-          <div class="logo-section">
-            <img src="logo.png" alt="Poultrix" class="logo" />
-            <div>
-              <h1 class="app-name">Poultrix</h1>
-              <p class="app-subtitle">Farm Operations Suite</p>
-            </div>
-          </div>
-
-          <nav class="nav-menu">
-            <p class="nav-item">• Dashboard</p>
-            <p class="nav-item">• Flock Management</p>
-            <p class="nav-item">• Inventory</p>
-            <p class="nav-item active">• Financial</p>
-            <p class="nav-item">• Reports</p>
-            <p class="nav-item">• User Management</p>
-            <p class="nav-item">• Audit Log</p>
-            <p class="nav-item">• My Profile</p>
-          </nav>
-        </div>
-
-        <div class="sidebar-bottom">
-          <div class="quick-status">
-            <p class="status-title">Quick Status</p>
-            <div class="status-item">
-              <span>Layer Feed</span>
-              <span class="status-value warning">520 kg</span>
-            </div>
-            <div class="status-item">
-              <span>Med Supplies</span>
-              <span class="status-value success">120 u</span>
-            </div>
-          </div>
-          <button class="logout-btn">Logout</button>
-        </div>
-      </aside>
 
       <!-- Main Content -->
       <main class="main-content">
@@ -178,5 +141,18 @@
 
       </main>
     </div>
+    
+    <script>
+      // Load sidebar on page load
+      window.addEventListener('DOMContentLoaded', function() {
+        fetch('/assets/templates/components/sidebar.html')
+          .then(response => response.text())
+          .then(html => {
+            document.getElementById('sidebar-placeholder').innerHTML = html;
+          })
+          .catch(error => console.error('Error loading sidebar:', error));
+      });
+    </script>
+  
   </body>
 </html>
