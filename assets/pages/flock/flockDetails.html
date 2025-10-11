@@ -11,14 +11,9 @@
 <body>
 
   <div id="sidebar-placeholder"></div>
-  <!-- Main Content -->
+  <div id="navbar-container"></div>
+
   <main class="main-content">
-    <header class="topbar">
-      <button class="menu-toggle">☰ Hide menu</button>
-      <h1>Flock Management</h1>
-      <div class="role-badge">Role: <span>Farm Worker</span></div>
-      <button class="logout-top">⎋ Logout</button>
-    </header>
 
     <section class="content">
       <div class="content-header">
@@ -52,7 +47,7 @@
       </div>
 
       <div class="flock-list">
-        <!-- Flock A -->
+
         <div class="flock-card">
           <div class="flock-info">
             <h3>Flock A - Layer Hens</h3>
@@ -74,7 +69,6 @@
           </div>
         </div>
 
-        <!-- Flock B -->
         <div class="flock-card">
           <div class="flock-info">
             <h3>Flock B - Young Layers</h3>
@@ -96,7 +90,6 @@
           </div>
         </div>
 
-        <!-- Flock C -->
         <div class="flock-card">
           <div class="flock-info">
             <h3>Flock C - Broilers</h3>
@@ -121,7 +114,6 @@
     </section>
   </main>
   <script>
-      // Load sidebar on page load
       window.addEventListener('DOMContentLoaded', function() {
         fetch('/assets/templates/components/sidebar.html')
           .then(response => response.text())
@@ -130,6 +122,20 @@
           })
           .catch(error => console.error('Error loading sidebar:', error));
       });
+
+      function loadNavbar(title, role) {
+      fetch("/assets/templates/components/navbar.html")
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById("navbar-container").innerHTML = data;
+        document.getElementById("page-title").textContent = title;
+        document.getElementById("user-role").textContent = `Role: ${role}`;
+      })
+      .catch(err => console.error("Failed to load navbar:", err));
+    }
+
+      const userRole = sessionStorage.getItem("userRole") || "Farm Worker";
+      loadNavbar("Flock Management", userRole);
     </script>
 </body>
 </html>

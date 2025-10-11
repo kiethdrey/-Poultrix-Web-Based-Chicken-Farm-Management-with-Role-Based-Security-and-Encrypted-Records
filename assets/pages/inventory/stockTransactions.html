@@ -5,31 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Poultrix - Stock Transactions</title>
 
-    <!-- External Styles -->
     <link rel="stylesheet" href="globals.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
 
   <body class="app-body">
     <div id="sidebar-placeholder"></div>
+    <div id="navbar-container"></div>
     <div class="layout">
 
-      <!-- Main Content -->
       <main class="main-content">
-        <!-- Header -->
-        <div class="header">
-          <div class="header-left">
-            <button class="menu-btn">☰ Hide menu</button>
-            <h2 class="page-title">Inventory Management</h2>
-          </div>
 
-          <div class="header-right">
-            <span class="user-role">Role: Farm Worker</span>
-            <button class="logout-btn primary">Logout</button>
-          </div>
+        <div class="page-header">
+          <h2>Inventory Management</h2>
+          <p>Monitor stock levels and manage farm supplies</p>
         </div>
 
-        <!-- Overview Cards -->
         <div class="overview-cards">
           <div class="card">
             <div class="card-icon green">📦</div>
@@ -53,14 +44,12 @@
           </div>
         </div>
 
-        <!-- Tabs -->
         <div class="tabs">
           <button class="tab">Current Stock</button>
           <button class="tab active">Stock Transactions</button>
           <button class="tab">Stock Alerts</button>
         </div>
 
-        <!-- Transactions List -->
         <div class="transactions-list">
           <div class="transaction">
             <div class="transaction-info">
@@ -125,7 +114,6 @@
       </main>
     </div>
     <script>
-      // Load sidebar on page load
       window.addEventListener('DOMContentLoaded', function() {
         fetch('/assets/templates/components/sidebar.html')
           .then(response => response.text())
@@ -134,6 +122,20 @@
           })
           .catch(error => console.error('Error loading sidebar:', error));
       });
+      
+      function loadNavbar(title, role) {
+      fetch("/assets/templates/components/navbar.html")
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById("navbar-container").innerHTML = data;
+        document.getElementById("page-title").textContent = title;
+        document.getElementById("user-role").textContent = `Role: ${role}`;
+      })
+      .catch(err => console.error("Failed to load navbar:", err));
+    }
+
+      const userRole = sessionStorage.getItem("userRole") || "Farm Worker";
+      loadNavbar("Inventory Management", userRole);
     </script>
   </body>
 </html>

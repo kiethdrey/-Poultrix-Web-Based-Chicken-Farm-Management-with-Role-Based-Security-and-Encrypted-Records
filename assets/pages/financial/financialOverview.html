@@ -12,32 +12,22 @@
 
   <body class="app-body">
     <div id="sidebar-placeholder"></div>
+    <div id="navbar-container"></div>
     <div class="layout">
 
-
-      <!-- Main Content -->
       <main class="main-content">
 
-        <!-- Header -->
-        <div class="header">
-          <div class="header-left">
-            <button class="menu-btn">☰ Hide menu</button>
-            <h2 class="page-title">Financial Management</h2>
-          </div>
+         <div class="overview-section">
+          <h3 class="section-title">Financial Management</h3>
+          <p class="section-desc">
+            Track sales, expenses, and financial performance
+          </p>
 
-          <div class="header-right">
-            <span class="user-role">Role: Farm Worker</span>
-            <button class="logout-btn primary">Logout</button>
-          </div>
-        </div>
-
-        <!-- Action Buttons -->
         <div class="action-bar right">
           <button class="btn-outline small">⬇ Export Report</button>
           <button class="btn-primary small">+ Add Transaction</button>
         </div>
 
-        <!-- Overview Cards -->
         <div class="overview-cards">
           <div class="card">
             <div class="card-icon green">📈</div>
@@ -61,16 +51,13 @@
           </div>
         </div>
 
-        <!-- Tabs -->
         <div class="tabs">
           <button class="tab active">Overview</button>
           <button class="tab">Sales Records</button>
           <button class="tab">Expense Records</button>
         </div>
 
-        <!-- Forms Section -->
         <div class="form-section">
-          <!-- Quick Add Sale -->
           <div class="form-card">
             <h3 class="form-title">Quick Add Sale</h3>
 
@@ -108,7 +95,6 @@
             <button class="btn-primary wide">Record Sale</button>
           </div>
 
-          <!-- Quick Add Expense -->
           <div class="form-card">
             <h3 class="form-title">Quick Add Expense</h3>
 
@@ -143,7 +129,6 @@
     </div>
     
     <script>
-      // Load sidebar on page load
       window.addEventListener('DOMContentLoaded', function() {
         fetch('/assets/templates/components/sidebar.html')
           .then(response => response.text())
@@ -152,6 +137,20 @@
           })
           .catch(error => console.error('Error loading sidebar:', error));
       });
+
+      function loadNavbar(title, role) {
+      fetch("/assets/templates/components/navbar.html")
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById("navbar-container").innerHTML = data;
+        document.getElementById("page-title").textContent = title;
+        document.getElementById("user-role").textContent = `Role: ${role}`;
+      })
+      .catch(err => console.error("Failed to load navbar:", err));
+    }
+
+      const userRole = sessionStorage.getItem("userRole") || "Farm Worker";
+      loadNavbar("Financial Management", userRole);
     </script>
   
   </body>

@@ -11,24 +11,11 @@
   <body class="app-body">
 
     <div id="sidebar-placeholder"></div>
+    <div id="navbar-container"></div>
     <div class="layout">
 
-      <!-- Main Content -->
       <main class="main-content">
-        <!-- Header -->
-        <div class="header">
-          <div class="header-left">
-            <button class="menu-btn">☰ Hide menu</button>
-            <h2 class="page-title">Financial Management</h2>
-          </div>
 
-          <div class="header-right">
-            <span class="user-role">Role: Farm Worker</span>
-            <button class="logout-btn primary">Logout</button>
-          </div>
-        </div>
-
-        <!-- Overview -->
         <div class="overview-section">
           <h3 class="section-title">Financial Management</h3>
           <p class="section-desc">
@@ -64,14 +51,12 @@
           </div>
         </div>
 
-        <!-- Tabs -->
         <div class="tabs">
           <button class="tab">Overview</button>
           <button class="tab">Sales Records</button>
           <button class="tab active">Expense Records</button>
         </div>
 
-        <!-- Expense Records -->
         <div class="records-section">
           <div class="records-header">
             <h3 class="records-title">Expense Records</h3>
@@ -151,7 +136,6 @@
       </main>
     </div>
      <script>
-      // Load sidebar on page load
       window.addEventListener('DOMContentLoaded', function() {
         fetch('/assets/templates/components/sidebar.html')
           .then(response => response.text())
@@ -160,6 +144,20 @@
           })
           .catch(error => console.error('Error loading sidebar:', error));
       });
+
+      function loadNavbar(title, role) {
+      fetch("/assets/templates/components/navbar.html")
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById("navbar-container").innerHTML = data;
+        document.getElementById("page-title").textContent = title;
+        document.getElementById("user-role").textContent = `Role: ${role}`;
+      })
+      .catch(err => console.error("Failed to load navbar:", err));
+    }
+
+      const userRole = sessionStorage.getItem("userRole") || "Farm Worker";
+      loadNavbar("Financial Management", userRole);
     </script>
   </body>
 </html>

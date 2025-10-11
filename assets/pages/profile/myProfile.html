@@ -9,30 +9,14 @@
 
   <body class="flex bg-gray-50 text-gray-800 font-inter">
     <div id="sidebar-placeholder"></div>
-
-    <!-- Main Content -->
+    <div id="navbar-container"></div>
+    
     <main class="flex-1 p-6 overflow-y-auto">
 
-      <!-- Header -->
-      <header class="flex justify-between items-center mb-6 border-b border-gray-200 pb-3">
-        <div class="flex items-center gap-3">
-          <button class="border border-gray-300 bg-white px-3 py-1 rounded-md text-gray-600 hover:bg-gray-100">☰ Hide menu</button>
-          <h1 class="text-xl font-semibold text-gray-800">My Profile</h1>
-        </div>
-
-        <div class="flex items-center gap-3">
-          <span class="bg-green-100 text-green-700 px-3 py-1 rounded-lg text-sm">Role: Farm Worker</span>
-          <button class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded-lg text-sm">Logout</button>
-        </div>
-      </header>
-
-      <!-- Page Subtitle -->
       <p class="text-gray-500 text-sm mb-6">Manage your personal information and settings</p>
 
-      <!-- Profile Layout -->
       <div class="grid grid-cols-3 gap-6">
         
-        <!-- Left Column -->
         <div class="bg-white border border-gray-200 rounded-lg p-6 text-center">
           <div class="flex flex-col items-center">
             <div class="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mb-4">
@@ -47,17 +31,14 @@
           </div>
         </div>
 
-        <!-- Right Column -->
         <div class="col-span-2 bg-white border border-gray-200 rounded-lg p-6">
           
-          <!-- Tabs -->
           <div class="flex border-b border-gray-200 mb-4">
             <button class="px-4 py-2 border-b-2 border-green-600 font-semibold text-green-700">Personal Info</button>
             <button class="px-4 py-2 text-gray-500 hover:text-green-700">Security</button>
             <button class="px-4 py-2 text-gray-500 hover:text-green-700">Notifications</button>
           </div>
 
-          <!-- Form Section -->
           <h3 class="text-lg font-semibold text-gray-800 mb-4">Personal Information</h3>
 
           <form class="space-y-4">
@@ -108,7 +89,6 @@ Experienced farm owner with over 15 years in poultry management. Passionate abou
 
     </main>
     <script>
-      // Load sidebar on page load
       window.addEventListener('DOMContentLoaded', function() {
         fetch('/assets/templates/components/sidebar.html')
           .then(response => response.text())
@@ -117,6 +97,20 @@ Experienced farm owner with over 15 years in poultry management. Passionate abou
           })
           .catch(error => console.error('Error loading sidebar:', error));
       });
+
+      function loadNavbar(title, role) {
+      fetch("/assets/templates/components/navbar.html")
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById("navbar-container").innerHTML = data;
+        document.getElementById("page-title").textContent = title;
+        document.getElementById("user-role").textContent = `Role: ${role}`;
+      })
+      .catch(err => console.error("Failed to load navbar:", err));
+    }
+
+      const userRole = sessionStorage.getItem("userRole") || "Farm Worker";
+      loadNavbar("My Profile", userRole);
     </script>
   </body>
 </html>

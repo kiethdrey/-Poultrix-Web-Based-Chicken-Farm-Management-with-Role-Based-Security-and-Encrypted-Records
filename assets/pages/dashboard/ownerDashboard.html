@@ -10,26 +10,15 @@
   <body>
 
     <div id="sidebar-placeholder"></div>
-   
+    <div id="navbar-container"></div>
+    
     <main class="dashboard-page">
     
-      <!-- Main Dashboard -->
       <section class="dashboard-content">
-        <header class="dashboard-header container">
-          <button class="menu-toggle">
-            <img src="img/icon-menu.svg" alt="Show menu" />
-          </button>
-          <h1 class="heading">Dashboard</h1>
-          <div class="header-right">
-            <span class="role-badge">Role: <strong>Farm Worker</strong></span>
-            <button class="logout-btn">Logout</button>
-          </div>
-        </header>
 
         <div class="container-2">
           <h2 class="text-wrapper-2">Overview of your farm operations</h2>
 
-          <!-- Overview Cards -->
           <div class="overview-grid">
             <div class="card flock-status">
               <h3 class="card-title">Flock Status</h3>
@@ -60,7 +49,6 @@
             </div>
           </div>
 
-          <!-- Production Trend -->
           <div class="container-3">
             <div class="trend-card">
               <div class="trend-header">
@@ -76,7 +64,6 @@
               </div>
             </div>
 
-            <!-- Inventory & Finance Summary -->
             <div class="summary-card">
               <h3 class="summary-title">Inventory & Finance</h3>
 
@@ -110,7 +97,6 @@
       </section>
     </main>
     <script>
-      // Load sidebar on page load
       window.addEventListener('DOMContentLoaded', function() {
         fetch('/assets/templates/components/sidebar.html')
           .then(response => response.text())
@@ -119,6 +105,20 @@
           })
           .catch(error => console.error('Error loading sidebar:', error));
       });
+
+      function loadNavbar(title, role) {
+      fetch("/assets/templates/components/navbar.html")
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById("navbar-container").innerHTML = data;
+        document.getElementById("page-title").textContent = title;
+        document.getElementById("user-role").textContent = `Role: ${role}`;
+      })
+      .catch(err => console.error("Failed to load navbar:", err));
+    }
+
+      const userRole = sessionStorage.getItem("userRole") || "Farm Worker";
+      loadNavbar("Dashboard", userRole);
     </script>
   </body>
 </html>

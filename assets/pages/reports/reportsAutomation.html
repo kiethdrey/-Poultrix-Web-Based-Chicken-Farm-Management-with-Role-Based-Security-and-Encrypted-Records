@@ -11,23 +11,10 @@
   <body class="app-body">
     <div class="layout">
       <div id="sidebar-placeholder"></div>
+      <div id="navbar-container"></div>
 
-      <!-- Main Content -->
       <main class="main-content">
-        <!-- Header -->
-        <div class="header">
-          <div class="header-left">
-            <button class="menu-btn">☰ Hide menu</button>
-            <h2 class="page-title">Reports & Analytics</h2>
-          </div>
 
-          <div class="header-right">
-            <span class="user-role">Role: Farm Worker</span>
-            <button class="logout-btn primary">Logout</button>
-          </div>
-        </div>
-
-        <!-- Overview -->
         <div class="overview-section">
           <div class="section-header">
             <div>
@@ -48,7 +35,6 @@
           </div>
         </div>
 
-        <!-- Tabs -->
         <div class="tabs">
           <button class="tab">Overview</button>
           <button class="tab">Production</button>
@@ -58,7 +44,6 @@
           <button class="tab active">Automation</button>
         </div>
 
-        <!-- Automation Status -->
         <div class="automation-status">
           <div class="status-header">
             <div>
@@ -90,9 +75,8 @@
           </div>
         </div>
 
-        <!-- Settings Grid -->
         <div class="settings-grid">
-          <!-- Archive Settings -->
+
           <div class="settings-panel">
             <h4 class="settings-title">Archive Settings</h4>
             
@@ -117,7 +101,6 @@
             </div>
           </div>
 
-          <!-- Deletion Settings -->
           <div class="settings-panel">
             <h4 class="settings-title">Deletion Settings</h4>
             
@@ -143,7 +126,6 @@
           </div>
         </div>
 
-        <!-- Scheduled Cleanup -->
         <div class="settings-panel full">
           <h4 class="settings-title">Scheduled Cleanup</h4>
           
@@ -168,7 +150,6 @@
           </div>
         </div>
 
-        <!-- Recent Activity -->
         <div class="activity-section">
           <h4 class="activity-title">Recent Automation Activity</h4>
           
@@ -202,7 +183,6 @@
       </main>
     </div>
     <script>
-      // Load sidebar on page load
       window.addEventListener('DOMContentLoaded', function() {
         fetch('/assets/templates/components/sidebar.html')
           .then(response => response.text())
@@ -211,6 +191,20 @@
           })
           .catch(error => console.error('Error loading sidebar:', error));
       });
+
+      function loadNavbar(title, role) {
+      fetch("/assets/templates/components/navbar.html")
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById("navbar-container").innerHTML = data;
+        document.getElementById("page-title").textContent = title;
+        document.getElementById("user-role").textContent = `Role: ${role}`;
+      })
+      .catch(err => console.error("Failed to load navbar:", err));
+      }
+
+      const userRole = sessionStorage.getItem("userRole") || "Farm Worker";
+      loadNavbar("Reports & Analytics", userRole);
     </script>
   </body>
 </html>

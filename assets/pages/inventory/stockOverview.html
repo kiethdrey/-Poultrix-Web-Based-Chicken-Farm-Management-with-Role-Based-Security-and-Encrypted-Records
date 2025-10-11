@@ -11,24 +11,15 @@
     <main class="dashboard-page">
       
       <div id="sidebar-placeholder"></div>
+      <div id="navbar-container"></div>
 
-      <!-- Main Content -->
       <section class="main-content">
-        <!-- Top Bar -->
-        <header class="topbar">
-          <button class="menu-toggle">☰ Hide menu</button>
-          <h1 class="section-title">Inventory Management</h1>
-          <div class="role-badge">Role: Farm Worker</div>
-          <button class="logout-btn top">Logout</button>
-        </header>
 
-        <!-- Page Header -->
         <div class="page-header">
           <h2>Inventory Management</h2>
           <p>Monitor stock levels and manage farm supplies</p>
         </div>
 
-        <!-- Summary Cards -->
         <div class="summary-cards">
           <div class="summary-card">
             <div class="icon">📦</div>
@@ -60,21 +51,18 @@
           </div>
         </div>
 
-        <!-- Tab Bar -->
         <div class="tab-bar">
           <button class="tab active">Current Stock</button>
           <button class="tab">Stock Transactions</button>
           <button class="tab">Stock Alerts</button>
         </div>
 
-        <!-- Add Button -->
         <div class="actions">
           <button class="add-item-btn">+ Add New Item</button>
         </div>
 
-        <!-- Inventory List -->
         <section class="inventory-list">
-          <!-- Item 1 -->
+
           <div class="inventory-card">
             <div class="item-info">
               <div class="item-icon">📦</div>
@@ -96,7 +84,6 @@
             <button class="update-btn">Update Stock</button>
           </div>
 
-          <!-- Item 2 -->
           <div class="inventory-card">
             <div class="item-info">
               <div class="item-icon">📦</div>
@@ -118,7 +105,6 @@
             <button class="update-btn">Update Stock</button>
           </div>
 
-          <!-- Item 3 -->
           <div class="inventory-card">
             <div class="item-info">
               <div class="item-icon">📦</div>
@@ -140,7 +126,6 @@
             <button class="update-btn">Update Stock</button>
           </div>
 
-          <!-- Item 4 -->
           <div class="inventory-card">
             <div class="item-info">
               <div class="item-icon">📦</div>
@@ -162,7 +147,6 @@
             <button class="update-btn">Update Stock</button>
           </div>
 
-          <!-- Item 5 -->
           <div class="inventory-card">
             <div class="item-info">
               <div class="item-icon">📦</div>
@@ -187,7 +171,6 @@
       </section>
     </main>
     <script>
-      // Load sidebar on page load
       window.addEventListener('DOMContentLoaded', function() {
         fetch('/assets/templates/components/sidebar.html')
           .then(response => response.text())
@@ -196,6 +179,20 @@
           })
           .catch(error => console.error('Error loading sidebar:', error));
       });
+
+      function loadNavbar(title, role) {
+      fetch("/assets/templates/components/navbar.html")
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById("navbar-container").innerHTML = data;
+        document.getElementById("page-title").textContent = title;
+        document.getElementById("user-role").textContent = `Role: ${role}`;
+      })
+      .catch(err => console.error("Failed to load navbar:", err));
+    }
+
+      const userRole = sessionStorage.getItem("userRole") || "Farm Worker";
+      loadNavbar("Inventory Management", userRole);
     </script>
   </body>
 </html>

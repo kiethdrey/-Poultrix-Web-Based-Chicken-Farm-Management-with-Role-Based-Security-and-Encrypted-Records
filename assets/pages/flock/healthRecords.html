@@ -11,10 +11,10 @@
     <main class="dashboard-page">
       
       <div id="sidebar-placeholder"></div>
+      <div id="navbar-container"></div>
 
-      <!-- Main Content -->
       <section class="main-content">
-        <!-- Top Bar -->
+
         <header class="topbar">
           <button class="menu-toggle">☰ Hide menu</button>
           <h1 class="section-title">Flock Management</h1>
@@ -22,30 +22,25 @@
           <button class="logout-btn top">Logout</button>
         </header>
 
-        <!-- Page Header -->
         <div class="page-header">
           <h2>Flock Management</h2>
           <p>Monitor and manage your poultry flocks</p>
         </div>
 
-        <!-- Tab Bar -->
         <div class="tab-bar">
           <button class="tab">Flock Overview</button>
           <button class="tab">Daily Logs</button>
           <button class="tab active">Health Records</button>
         </div>
 
-        <!-- Action Buttons -->
         <div class="actions">
           <button class="add-flock-btn">+ Add New Flock</button>
           <button class="add-record-btn">+ Add Health Record</button>
         </div>
 
-        <!-- Health Records Section -->
         <section class="health-records">
           <h3>Health Records</h3>
 
-          <!-- Record 1 -->
           <div class="record-card">
             <div class="record-info">
               <div class="record-icon">❤️</div>
@@ -60,7 +55,6 @@
             </div>
           </div>
 
-          <!-- Record 2 -->
           <div class="record-card">
             <div class="record-info">
               <div class="record-icon">❤️</div>
@@ -75,7 +69,6 @@
             </div>
           </div>
 
-          <!-- Record 3 -->
           <div class="record-card">
             <div class="record-info">
               <div class="record-icon">❤️</div>
@@ -93,7 +86,6 @@
       </section>
     </main>
     <script>
-      // Load sidebar on page load
       window.addEventListener('DOMContentLoaded', function() {
         fetch('/assets/templates/components/sidebar.html')
           .then(response => response.text())
@@ -102,6 +94,20 @@
           })
           .catch(error => console.error('Error loading sidebar:', error));
       });
+
+      function loadNavbar(title, role) {
+      fetch("/assets/templates/components/navbar.html")
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById("navbar-container").innerHTML = data;
+        document.getElementById("page-title").textContent = title;
+        document.getElementById("user-role").textContent = `Role: ${role}`;
+      })
+      .catch(err => console.error("Failed to load navbar:", err));
+    }
+
+      const userRole = sessionStorage.getItem("userRole") || "Farm Worker";
+      loadNavbar("Flock Management", userRole);
     </script>
   </body>
 </html>
