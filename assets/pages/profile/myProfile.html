@@ -27,7 +27,8 @@
 <body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
     <div id="sidebar-placeholder"></div>
     
-    <div class="flex-1 flex flex-col h-screen">
+    <!-- Added id="main-content" here -->
+    <div id="main-content" class="flex-1 flex flex-col h-screen">
         <div id="navbar-container"></div>
         
         <main class="flex-1 p-6 overflow-y-auto">
@@ -52,10 +53,12 @@
 
                 <div class="lg:col-span-2 flex flex-col gap-6">
                     
-                    <div class="bg-white border border-gray-200 rounded-xl p-1 flex">
-                        <a href="myProfile.html" class="flex-1 py-2 bg-gray-100 font-semibold text-gray-800 rounded-lg text-sm font-medium text-center">Personal Info</a>
-                        <a href="securitySettings.html" class="flex-1 py-2 text-gray-500 hover:text-poultrix-green rounded-lg text-sm font-medium text-center">Security</a>
-                        <a href="notifSettings.html" class="flex-1 py-2 text-gray-500 hover:text-poultrix-green rounded-lg text-sm font-medium text-center">Notifications</a>
+                    <div class="bg-gray-100 p-1 rounded-lg w-full max-w-md">
+                        <nav class="flex gap-1">
+                            <a href="myProfile.html" class="w-full text-center py-2 px-4 bg-white shadow rounded-md text-sm font-semibold text-gray-800">Personal Info</a>
+                            <a href="securitySettings.html" class="w-full text-center py-2 px-4 rounded-md text-sm text-gray-500 hover:text-gray-700 transition-colors">Security</a>
+                            <a href="notifSettings.html" class="w-full text-center py-2 px-4 rounded-md text-sm text-gray-500 hover:text-gray-700 transition-colors">Notifications</a>
+                        </nav>
                     </div>
 
                     <div class="bg-white border border-gray-200 rounded-xl p-6">
@@ -112,11 +115,11 @@ Experienced farm owner with over 15 years in poultry management. Passionate abou
         </main>
     </div>
     
-    <script src="../dashboard/app.js"></script>
+    <script src="/assets/main js/app.js"></script>
     <script>
         function toggleEditMode() {
             const btn = document.getElementById('edit-save-btn');
-            const formInputs = document.querySelectorAll('.space-y-4 input:not([readonly]), .space-y-4 textarea');
+            const formInputs = document.querySelectorAll('form input:not([type="email"]), form textarea');
             const isEditing = btn.textContent === 'Save Changes';
 
             formInputs.forEach(input => {

@@ -31,7 +31,7 @@
 <body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
     <div id="sidebar-placeholder"></div>
     
-    <div class="flex-1 flex flex-col h-screen">
+    <div id="main-content" class="flex-1 flex flex-col h-screen">
         <div id="navbar-container"></div>
         
         <main class="flex-1 p-6 overflow-y-auto">
@@ -76,70 +76,75 @@
 
             <div class="mt-6 space-y-3">
                 
+                <!-- Transaction Item 1 -->
                 <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex justify-between items-center">
-                    <div class="flex-1">
+                    <div>
                         <p class="font-semibold text-gray-800">Layer Feed - Protein 16%</p>
                         <p class="text-xs text-gray-500">2024-01-16</p>
                     </div>
-                    <div class="flex items-center gap-4 text-sm font-medium">
-                        <span class="px-3 py-1 text-xs font-semibold rounded-full bg-transaction-used text-text-used">Used</span>
-                        <span class="font-bold text-text-used">-45 kg</span>
-                        <span class="text-gray-500">Remaining: <span class="font-bold text-gray-800">520</span></span>
+                    <div class="flex items-center gap-6 text-sm text-right">
+                        <span class="px-3 py-1 text-xs font-semibold rounded-full bg-transaction-used text-text-used w-20 text-center">Used</span>
+                        <span class="font-bold text-text-used w-24">-45 kg</span>
+                        <div class="text-gray-500 w-32">Remaining: <span class="font-bold text-gray-800">520</span></div>
                     </div>
                 </div>
 
+                <!-- Transaction Item 2 -->
                 <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex justify-between items-center">
-                    <div class="flex-1">
-                        <p class="font-semibold text-gray-800">Vitamins &amp; Minerals</p>
+                    <div>
+                        <p class="font-semibold text-gray-800">Vitamins & Minerals</p>
                         <p class="text-xs text-gray-500">2024-01-16</p>
                     </div>
-                    <div class="flex items-center gap-4 text-sm font-medium">
-                        <span class="px-3 py-1 text-xs font-semibold rounded-full bg-transaction-restocked text-text-restocked">Restocked</span>
-                        <span class="font-bold text-text-restocked">+20 bottles</span>
-                        <span class="text-gray-500">Remaining: <span class="font-bold text-gray-800">45</span></span>
+                    <div class="flex items-center gap-6 text-sm text-right">
+                        <span class="px-3 py-1 text-xs font-semibold rounded-full bg-transaction-restocked text-text-restocked w-20 text-center">Restocked</span>
+                        <span class="font-bold text-text-restocked w-24">+20 bottles</span>
+                        <div class="text-gray-500 w-32">Remaining: <span class="font-bold text-gray-800">45</span></div>
                     </div>
                 </div>
 
+                <!-- Transaction Item 3 -->
                 <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex justify-between items-center">
-                    <div class="flex-1">
+                    <div>
                         <p class="font-semibold text-gray-800">Broiler Starter Feed</p>
                         <p class="text-xs text-gray-500">2024-01-15</p>
                     </div>
-                    <div class="flex items-center gap-4 text-sm font-medium">
-                        <span class="px-3 py-1 text-xs font-semibold rounded-full bg-transaction-used text-text-used">Used</span>
-                        <span class="font-bold text-text-used">-32 kg</span>
-                        <span class="text-gray-500">Remaining: <span class="font-bold text-gray-800">150</span></span>
+                    <div class="flex items-center gap-6 text-sm text-right">
+                        <span class="px-3 py-1 text-xs font-semibold rounded-full bg-transaction-used text-text-used w-20 text-center">Used</span>
+                        <span class="font-bold text-text-used w-24">-32 kg</span>
+                        <div class="text-gray-500 w-32">Remaining: <span class="font-bold text-gray-800">150</span></div>
                     </div>
                 </div>
                 
+                <!-- Transaction Item 4 -->
                 <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex justify-between items-center">
-                    <div class="flex-1">
+                    <div>
                         <p class="font-semibold text-gray-800">Antibiotics - Amoxicillin</p>
                         <p class="text-xs text-gray-500">2024-01-15</p>
                     </div>
-                    <div class="flex items-center gap-4 text-sm font-medium">
-                        <span class="px-3 py-1 text-xs font-semibold rounded-full bg-transaction-used text-text-used">Used</span>
-                        <span class="font-bold text-text-used">-5 units</span>
-                        <span class="text-gray-500">Remaining: <span class="font-bold text-gray-800">120</span></span>
+                    <div class="flex items-center gap-6 text-sm text-right">
+                        <span class="px-3 py-1 text-xs font-semibold rounded-full bg-transaction-used text-text-used w-20 text-center">Used</span>
+                        <span class="font-bold text-text-used w-24">-5 units</span>
+                        <div class="text-gray-500 w-32">Remaining: <span class="font-bold text-gray-800">120</span></div>
                     </div>
                 </div>
 
+                <!-- Transaction Item 5 -->
                 <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex justify-between items-center">
-                    <div class="flex-1">
+                    <div>
                         <p class="font-semibold text-gray-800">Disinfectant</p>
                         <p class="text-xs text-gray-500">2024-01-14</p>
                     </div>
-                    <div class="flex items-center gap-4 text-sm font-medium">
-                        <span class="px-3 py-1 text-xs font-semibold rounded-full bg-transaction-used text-text-used">Used</span>
-                        <span class="font-bold text-text-used">-2 liters</span>
-                        <span class="text-gray-500">Remaining: <span class="font-bold text-gray-800">8</span></span>
+                    <div class="flex items-center gap-6 text-sm text-right">
+                        <span class="px-3 py-1 text-xs font-semibold rounded-full bg-transaction-used text-text-used w-20 text-center">Used</span>
+                        <span class="font-bold text-text-used w-24">-2 liters</span>
+                        <div class="text-gray-500 w-32">Remaining: <span class="font-bold text-gray-800">8</span></div>
                     </div>
                 </div>
             </div>
 
         </main>
     </div>
-    
-    <script src="../dashboard/app.js"></script>
+    <script src="/assets/main js/app.js"></script>
 </body>
 </html>
+
