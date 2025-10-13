@@ -38,18 +38,18 @@
             </a>
           </nav>
 
-          <form class="space-y-4" novalidate>
+          <form id="signup-form" class="space-y-4" novalidate>
             <div>
               <label class="block text-sm font-medium text-gray-700 mb-1" for="fullname">Full Name</label>
-              <input class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" placeholder="Enter your full name" type="text" id="fullname"/>
+              <input class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" placeholder="Enter your full name" type="text" id="fullname" required/>
             </div>
             <div>
               <label class="block text-sm font-medium text-gray-700 mb-1" for="email">Email</label>
-              <input class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" placeholder="Enter your email" type="email" id="email"/>
+              <input class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" placeholder="Enter your email" type="email" id="email" required/>
             </div>
             <div class="relative">
               <label class="block text-sm font-medium text-gray-700 mb-1" for="gender">Gender</label>
-              <select class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 appearance-none focus:outline-none focus:ring-2 focus:ring-poultrix-green" id="gender">
+              <select class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 appearance-none focus:outline-none focus:ring-2 focus:ring-poultrix-green" id="gender" required>
                 <option value="" disabled selected>Select gender</option>
                 <option value="male">Male</option>
                 <option value="female">Female</option>
@@ -62,16 +62,16 @@
             </div>
              <div>
               <label class="block text-sm font-medium text-gray-700 mb-1" for="address">Address</label>
-              <input class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" placeholder="Enter your address" type="text" id="address"/>
+              <input class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" placeholder="Enter your address" type="text" id="address" required/>
             </div>
             <div class="relative">
               <label class="block text-sm font-medium text-gray-700 mb-1" for="role">Role</label>
-              <select class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 appearance-none focus:outline-none focus:ring-2 focus:ring-poultrix-green" id="role">
+              <select class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 appearance-none focus:outline-none focus:ring-2 focus:ring-poultrix-green" id="role" required>
                 <option value="" disabled selected>Select your role</option>
-                <option value="owner">Farm Owner</option>
-                <option value="manager">Farm Manager</option>
-                <option value="worker">Farm Worker</option>
-                <option value="vet">Veterinarian</option>
+                <option value="Farm Owner">Farm Owner</option>
+                <option value="Farm Manager">Farm Manager</option>
+                <option value="Farm Worker">Farm Worker</option>
+                <option value="Veterinarian">Veterinarian</option>
               </select>
               <div class="pointer-events-none absolute inset-y-0 right-0 top-6 flex items-center px-2 text-gray-700">
                 <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
@@ -80,7 +80,7 @@
             <div>
               <label class="block text-sm font-medium text-gray-700 mb-1" for="password">Password</label>
               <div class="relative">
-                <input class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 pr-10 focus:outline-none focus:ring-2 focus:ring-poultrix-green" placeholder="Create a password" type="password" id="password"/>
+                <input class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 pr-10 focus:outline-none focus:ring-2 focus:ring-poultrix-green" placeholder="Create a password" type="password" id="password" required/>
                 <div class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500">
                   <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
                 </div>
@@ -93,5 +93,56 @@
         </div>
       </section>
     </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const signupForm = document.getElementById('signup-form');
+            const inputs = signupForm.querySelectorAll('input, select');
+
+            // Clear validation messages on input
+            inputs.forEach(input => {
+                input.addEventListener('input', () => {
+                    input.setCustomValidity('');
+                });
+            });
+
+            signupForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+
+                let isValid = true;
+
+                // Check all fields for validity
+                inputs.forEach(input => {
+                    if (!input.value.trim()) {
+                        input.setCustomValidity('Please fill out this field.');
+                        input.reportValidity();
+                        isValid = false;
+                        return;
+                    }
+                });
+
+                if (!isValid) return;
+
+                // Specifically check email format
+                const emailInput = document.getElementById('email');
+                if (!emailInput.value.includes('@')) {
+                    emailInput.setCustomValidity("Please include an '@' in the email address.");
+                    emailInput.reportValidity();
+                    return;
+                }
+
+                // If all validation passes
+                console.log('Sign up successful');
+                
+                const roleSelect = document.getElementById('role');
+                const selectedRole = roleSelect.options[roleSelect.selectedIndex].text;
+                
+                sessionStorage.setItem('userRole', selectedRole);
+
+                // Redirect to the dashboard
+                window.location.href = '/assets/pages/dashboard/ownerDashboard.html';
+            });
+        });
+    </script>
 </body>
 </html>

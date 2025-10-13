@@ -38,15 +38,16 @@
             </a>
           </nav>
 
-          <form class="space-y-5" novalidate>
+          <!-- Add 'novalidate' to disable default browser validation and allow custom script to run -->
+          <form id="login-form" class="space-y-5" novalidate>
             <div>
               <label class="block text-sm font-medium text-gray-700 mb-1" for="login-email">Email</label>
-              <input class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" placeholder="Enter your email" type="email" id="login-email"/>
+              <input class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" placeholder="Enter your email" type="email" id="login-email" required/>
             </div>
             <div>
               <label class="block text-sm font-medium text-gray-700 mb-1" for="login-password">Password</label>
               <div class="relative">
-                <input class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 pr-10 focus:outline-none focus:ring-2 focus:ring-poultrix-green" placeholder="Enter your password" type="password" id="login-password"/>
+                <input class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 pr-10 focus:outline-none focus:ring-2 focus:ring-poultrix-green" placeholder="Enter your password" type="password" id="login-password" required/>
                 <div class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500">
                   <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
                 </div>
@@ -62,5 +63,64 @@
         </div>
       </section>
     </main>
+
+    <!-- Script updated to handle custom validation messages -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginForm = document.getElementById('login-form');
+            const emailInput = document.getElementById('login-email');
+            const passwordInput = document.getElementById('login-password');
+
+            // Clear custom validation message when the user starts typing
+            emailInput.addEventListener('input', () => {
+                emailInput.setCustomValidity('');
+            });
+            passwordInput.addEventListener('input', () => {
+                passwordInput.setCustomValidity('');
+            });
+
+            loginForm.addEventListener('submit', function(event) {
+                event.preventDefault(); // Always prevent default submission first
+
+                const email = emailInput.value;
+                const password = passwordInput.value;
+                
+                // --- Custom Validation ---
+
+                // 1. Check if fields are empty
+                if (email.trim() === '') {
+                    emailInput.setCustomValidity('Please fill out this field.');
+                    emailInput.reportValidity();
+                    return; // Stop the function
+                }
+                if (password.trim() === '') {
+                    passwordInput.setCustomValidity('Please fill out this field.');
+                    passwordInput.reportValidity();
+                    return; // Stop the function
+                }
+
+                // 2. Check for valid email format (@ symbol)
+                if (!email.includes('@')) {
+                    emailInput.setCustomValidity("Please include an '@' in the email address.");
+                    emailInput.reportValidity();
+                    return; // Stop the function
+                }
+
+                // If all validations pass, clear any lingering custom messages
+                emailInput.setCustomValidity('');
+                passwordInput.setCustomValidity('');
+                
+                // --- Proceed with login ---
+                console.log('Login successful');
+
+                // Store user role in session storage to be used by other pages
+                sessionStorage.setItem('userRole', 'Farm Owner');
+
+                // Redirect to the dashboard
+                window.location.href = '/assets/pages/dashboard/ownerDashboard.html';
+            });
+        });
+    </script>
 </body>
 </html>
+
