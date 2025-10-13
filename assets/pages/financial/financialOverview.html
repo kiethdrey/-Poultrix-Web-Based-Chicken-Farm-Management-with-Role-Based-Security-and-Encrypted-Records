@@ -6,6 +6,8 @@
     <title>Poultrix - Financial Management</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <script>
@@ -27,7 +29,7 @@
 <body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
     <div id="sidebar-placeholder"></div>
 
-    <div class="flex-1 flex flex-col h-screen">
+    <div id="main-content" class="flex-1 flex flex-col h-screen">
         <div id="navbar-container"></div>
         
         <main class="flex-1 p-6 overflow-y-auto">
@@ -37,10 +39,8 @@
                     <p class="text-gray-500 mt-1">Track sales, expenses, and financial performance</p>
                 </div>
                 <div class="flex gap-2">
-                    <button onclick="console.log('Action: Export Financial Report')" class="text-sm font-semibold text-gray-700 bg-white border border-gray-300 px-4 py-2 rounded-lg hover:bg-gray-50">
-                        <span class="inline-flex items-center gap-1">⬇ Export Report</span>
-                    </button>
-                    <button onclick="window.location.href='addTransaction.html'" class="text-sm font-semibold text-white bg-poultrix-green px-4 py-2 rounded-lg hover:bg-green-700">+ Add Transaction</button>
+                    <button class="text-sm font-semibold text-gray-700 bg-white border border-gray-300 px-4 py-2 rounded-lg hover:bg-gray-50">⬇ Export Report</button>
+                    <button class="text-sm font-semibold text-white bg-poultrix-green px-4 py-2 rounded-lg hover:bg-green-700">+ Add Transaction</button>
                 </div>
             </div>
 
@@ -48,22 +48,22 @@
                 <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
                     <div class="p-3 inline-block bg-green-100 rounded-full text-xl">📈</div>
                     <p class="text-sm text-gray-500 mt-4">Total Sales</p>
-                    <p class="text-2xl font-bold text-green-600" id="total-sales">₱24,425</p>
+                    <p class="text-2xl font-bold text-green-600">₱24,425</p>
                 </div>
                 <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
                     <div class="p-3 inline-block bg-red-100 rounded-full text-xl">💸</div>
                     <p class="text-sm text-gray-500 mt-4">Total Expenses</p>
-                    <p class="text-2xl font-bold text-red-600" id="total-expenses">₱8,250</p>
+                    <p class="text-2xl font-bold text-red-600">₱8,250</p>
                 </div>
                 <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
                     <div class="p-3 inline-block bg-blue-100 rounded-full text-xl">💰</div>
                     <p class="text-sm text-gray-500 mt-4">Net Profit</p>
-                    <p class="text-2xl font-bold text-blue-600" id="net-profit">₱16,175</p>
+                    <p class="text-2xl font-bold text-blue-600">₱16,175</p>
                 </div>
                 <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
                     <div class="p-3 inline-block bg-purple-100 rounded-full text-xl">📊</div>
                     <p class="text-sm text-gray-500 mt-4">Profit Margin</p>
-                    <p class="text-2xl font-bold text-purple-600" id="profit-margin">66.2%</p>
+                    <p class="text-2xl font-bold text-purple-600">66.2%</p>
                 </div>
             </div>
 
@@ -78,7 +78,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
                 <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
                     <h3 class="font-semibold text-lg text-gray-800 mb-4">Quick Add Sale</h3>
-                    <form onsubmit="event.preventDefault(); console.log('Backend Action: Record Sale'); alert('Sale Recorded (Simulated)');" class="space-y-4 text-sm">
+                    <form class="space-y-4 text-sm">
                         <div>
                             <label class="font-medium text-gray-700">Customer</label>
                             <input type="text" placeholder="Customer name" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green"/>
@@ -119,7 +119,7 @@
 
                 <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
                     <h3 class="font-semibold text-lg text-gray-800 mb-4">Quick Add Expense</h3>
-                    <form onsubmit="event.preventDefault(); console.log('Backend Action: Record Expense'); alert('Expense Recorded (Simulated)');" class="space-y-4 text-sm">
+                    <form class="space-y-4 text-sm">
                         <div>
                             <label class="font-medium text-gray-700">Description</label>
                             <input type="text" placeholder="Expense description" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green"/>
@@ -153,6 +153,36 @@
         </main>
     </div>
     
-    <script src="../dashboard/app.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        fetch('/assets/templates/components/sidebar.html')
+            .then(response => response.ok ? response.text() : Promise.reject('Sidebar not found'))
+            .then(html => {
+                document.getElementById('sidebar-placeholder').innerHTML = html;
+                
+                const financialLink = document.getElementById('nav-financial');
+                if (financialLink) {
+                    financialLink.classList.add('bg-green-100', 'text-green-700', 'font-semibold');
+                    financialLink.classList.remove('text-gray-600');
+                }
+            })
+            .catch(error => console.error('Error loading sidebar:', error));
+
+        function loadNavbar(title, role) {
+            fetch("/assets/templates/components/navbar.html")
+                .then(response => response.ok ? response.text() : Promise.reject('Navbar not found'))
+                .then(data => {
+                    document.getElementById("navbar-container").innerHTML = data;
+                    document.getElementById("page-title").textContent = title;
+                    document.getElementById("user-role").textContent = `Role: ${role}`;
+                })
+                .catch(err => console.error("Failed to load navbar:", err));
+        }
+
+        const userRole = sessionStorage.getItem("userRole") || "Farm Worker";
+        loadNavbar("Financial", userRole);
+    });
+    </script>
+    <script src="/assets/main js/app.js"></script>
 </body>
 </html>

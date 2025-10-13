@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<header class="flex items-center justify-between h-16 px-6 bg-green-50 border-b border-green-200 shadow-sm">
+     <div class="flex items-center gap-4">
+        <!-- The button ID is critical for app.js to find it -->
+        <button id="toggle-menu-btn" class="flex items-center gap-2 p-2 rounded-md text-gray-600 border border-gray-300 hover:bg-gray-100 transition-colors">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            <span class="text-sm font-medium">Hide menu</span>
+        </button>
+        <!-- The page title ID allows app.js to update the title dynamically -->
+        <h2 id="page-title" class="font-semibold text-gray-900"></h2>
+    </div>
+    <div class="flex items-center gap-3">
+        <div class="px-3 py-1.5 text-sm font-semibold text-green-800 bg-green-100 rounded-md">Role: Farm Owner</div>
+        <button class="px-4 py-2 text-sm font-semibold text-white bg-red-600 rounded-lg hover:bg-red-700 transition-colors">
+            <span class="text-base mr-1">[➜</span> Logout
+        </button>
+    </div>
+</header>
+<body></body>
+</html>
+
