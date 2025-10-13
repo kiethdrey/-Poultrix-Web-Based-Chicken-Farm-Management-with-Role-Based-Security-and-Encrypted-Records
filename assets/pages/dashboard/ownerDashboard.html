@@ -1,124 +1,144 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Poultrix - Dashboard</title>
-    <link rel="stylesheet" href="globals.css" />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+             colors: {
+                'poultrix-green': '#10B981', // A fallback for the custom green
+                'poultrix-content-bg': '#F9FAFB', // Light gray background
+             }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-[#F9FAFB] text-gray-800 font-sans flex antialiased">
 
     <div id="sidebar-placeholder"></div>
-    <div id="navbar-container"></div>
+
+    <div class="flex-1 flex flex-col h-screen">
+        <div id="navbar-container"></div>
+        
+        <main class="flex-1 p-6 overflow-y-auto">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">Dashboard</h1>
+                <p class="text-gray-500 mt-1">Overview of your farm operations</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
+                <div class="bg-white p-5 rounded-xl border">
+                    <h3 class="font-semibold text-gray-600">Flock Status</h3>
+                    <p class="text-3xl font-bold mt-2"><span id="flock-count">--</span> Active</p>
+                    <p class="text-sm text-gray-500"><span id="total-birds">--</span> total birds</p>
+                    <p class="text-sm text-green-600 font-medium mt-1" id="birds-change"></p>
+                </div>
+                <div class="bg-white p-5 rounded-xl border">
+                    <h3 class="font-semibold text-gray-600">Inventory Levels</h3>
+                    <p class="text-3xl font-bold mt-2"><span id="inventory-level">--</span>%</p>
+                    <p class="text-sm text-gray-500">Stock capacity</p>
+                    <p class="text-sm text-yellow-600 font-medium mt-1" id="low-stock-alert"></p>
+                </div>
+                <div class="bg-white p-5 rounded-xl border">
+                    <h3 class="font-semibold text-gray-600">Financial Overview</h3>
+                    <p class="text-3xl font-bold mt-2" id="monthly-revenue">₱--</p>
+                    <p class="text-sm text-gray-500">Monthly revenue</p>
+                    <p class="text-sm text-green-600 font-medium mt-1" id="revenue-change"></p>
+                </div>
+                <div class="bg-white p-5 rounded-xl border">
+                    <h3 class="font-semibold text-gray-600">Alerts & Issues</h3>
+                    <p class="text-3xl font-bold mt-2" id="alert-count">--</p>
+                    <p class="text-sm text-gray-500">Require attention</p>
+                    <p class="text-sm text-red-600 font-medium mt-1" id="alert-details"></p>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
+                <div class="lg:col-span-2 bg-white p-6 rounded-xl border">
+                    <div class="flex justify-between">
+                        <div>
+                            <h3 class="font-semibold">Production Trend</h3>
+                            <p class="text-sm text-gray-500">Eggs (last 14 days)</p>
+                        </div>
+                        <div class="flex gap-1 bg-gray-100 p-1 rounded-lg">
+                            <button class="px-2 py-0.5 rounded-md text-sm text-gray-600 hover:bg-gray-200">7d</button>
+                            <button class="bg-white shadow-sm rounded-md px-2 py-0.5 text-sm font-semibold">14d</button>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <img src="https://i.imgur.com/n6tY5nZ.png" alt="Eggs production chart" class="w-full h-auto"/>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl border">
+                    <h3 class="font-semibold">Inventory & Finance</h3>
+                    <div class="mt-4 space-y-4">
+                        <div class="flex justify-between p-3 bg-green-50 rounded-lg">
+                            <div><p class="text-sm">Layer Feed</p><p class="font-bold"><span id="layer-feed-kg">--</span> kg</p></div>
+                            <span class="text-xs font-bold text-green-800 bg-green-200 px-2 py-1 rounded-md">Status: Good</span>
+                        </div>
+                        <div class="flex justify-between p-3 bg-green-50 rounded-lg">
+                            <div><p class="text-sm">Medicine</p><p class="font-bold"><span id="medicine-units">--</span> units</p></div>
+                            <span class="text-xs font-bold text-green-800 bg-green-200 px-2 py-1 rounded-md">Status: OK</span>
+                        </div>
+                        <div class="pt-4 border-t">
+                            <p class="text-sm font-medium mb-2">This Month</p>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between"><span>Sales</span><strong id="monthly-sales">₱--</strong></div>
+                                <div class="flex justify-between"><span>Expenses</span><strong id="monthly-expenses">₱--</strong></div>
+                                <div class="flex justify-between border-t pt-2 mt-2"><span class="font-semibold">Net</span><strong class="text-green-600" id="monthly-net">₱--</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
     
-    <main class="dashboard-page">
-    
-      <section class="dashboard-content">
+    <script src="./app.js">
+        document.addEventListener('DOMContentLoaded', function() {
+            // This function runs after app.js has loaded the layout
+            
+            // 1. Simulate fetching data from your backend
+            const dashboardData = {
+                flockCount: 3,
+                totalBirds: '2,456',
+                birdsChange: '+12 this week',
+                inventoryLevel: 78,
+                lowStockAlert: 'Low: Medicine stock',
+                monthlyRevenue: '₱12.05k',
+                revenueChange: '+15.2% vs last month',
+                alertCount: 2,
+                alertDetails: 'Feed low, Health check due',
+                layerFeedKg: 520,
+                medicineUnits: 120,
+                monthlySales: '₱5,450.00',
+                monthlyExpenses: '₱2,180.00',
+                monthlyNet: '₱3,270.00',
+            };
 
-        <div class="container-2">
-          <h2 class="text-wrapper-2">Overview of your farm operations</h2>
+            // 2. Function to populate the placeholders
+            function populateDashboard(data) {
+                const setText = (id, value) => {
+                    const element = document.getElementById(id);
+                    if (element) element.textContent = value;
+                };
 
-          <div class="overview-grid">
-            <div class="card flock-status">
-              <h3 class="card-title">Flock Status</h3>
-              <p class="card-value">3 Active</p>
-              <p class="card-subtext">2,456 total birds</p>
-              <span class="card-change text-green">+12 this week</span>
-            </div>
+                for (const key in data) {
+                    // Converts camelCase (e.g., flockCount) to kebab-case (flock-count) for element IDs
+                    const elementId = key.replace(/([A-Z])/g, "-$1").toLowerCase();
+                    setText(elementId, data[key]);
+                }
+            }
 
-            <div class="card inventory">
-              <h3 class="card-title">Inventory Levels</h3>
-              <p class="card-value">78%</p>
-              <p class="card-subtext">Stock capacity</p>
-              <span class="card-warning text-orange">Low: Medicine stock</span>
-            </div>
-
-            <div class="card finance">
-              <h3 class="card-title">Financial Overview</h3>
-              <p class="card-value">₱12.05k</p>
-              <p class="card-subtext">Monthly revenue</p>
-              <span class="card-change text-green">+15.2% vs last month</span>
-            </div>
-
-            <div class="card alerts">
-              <h3 class="card-title">Alerts & Issues</h3>
-              <p class="card-value">2</p>
-              <p class="card-subtext">Require attention</p>
-              <span class="card-warning text-red">Feed low, Health check due</span>
-            </div>
-          </div>
-
-          <div class="container-3">
-            <div class="trend-card">
-              <div class="trend-header">
-                <h3 class="trend-title">Production Trend</h3>
-                <p class="trend-subtitle">Eggs (last 14 days)</p>
-                <div class="trend-filters">
-                  <button class="filter-btn">7d</button>
-                  <button class="filter-btn active">14d</button>
-                </div>
-              </div>
-              <div class="trend-graph">
-                <img src="img/chart-eggs.svg" alt="Egg production chart" />
-              </div>
-            </div>
-
-            <div class="summary-card">
-              <h3 class="summary-title">Inventory & Finance</h3>
-
-              <div class="summary-section">
-                <p>Layer Feed</p>
-                <strong>520 kg</strong>
-                <span class="status good">Status: Good</span>
-              </div>
-
-              <div class="summary-section">
-                <p>Medicine</p>
-                <strong>120 units</strong>
-                <span class="status ok">Status: OK</span>
-              </div>
-
-              <div class="summary-finance">
-                <p>This Month</p>
-                <div class="finance-item">
-                  <span>Sales</span><strong>₱5,450.00</strong>
-                </div>
-                <div class="finance-item">
-                  <span>Expenses</span><strong>₱2,180.00</strong>
-                </div>
-                <div class="finance-item net">
-                  <span>Net</span><strong>₱3,270.00</strong>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-    <script>
-      window.addEventListener('DOMContentLoaded', function() {
-        fetch('/assets/templates/components/sidebar.html')
-          .then(response => response.text())
-          .then(html => {
-            document.getElementById('sidebar-placeholder').innerHTML = html;
-          })
-          .catch(error => console.error('Error loading sidebar:', error));
-      });
-
-      function loadNavbar(title, role) {
-      fetch("/assets/templates/components/navbar.html")
-      .then(response => response.text())
-      .then(data => {
-        document.getElementById("navbar-container").innerHTML = data;
-        document.getElementById("page-title").textContent = title;
-        document.getElementById("user-role").textContent = `Role: ${role}`;
-      })
-      .catch(err => console.error("Failed to load navbar:", err));
-    }
-
-      const userRole = sessionStorage.getItem("userRole") || "Farm Worker";
-      loadNavbar("Dashboard", userRole);
+            // 3. Run the function
+            populateDashboard(dashboardData);
+        });
     </script>
-  </body>
+</body>
 </html>

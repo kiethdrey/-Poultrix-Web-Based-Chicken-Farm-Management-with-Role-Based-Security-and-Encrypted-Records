@@ -1,218 +1,226 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Poultrix - User Management</title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.4.13/dist/tailwind.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="layout.css">
-  </head>
-
-  <body class="app-body">
-    <div class="layout">
-      <div id="sidebar-placeholder"></div>
-      <div id="navbar-container"></div>
-
-      <main class="main-content">
-
-        <div class="overview-section">
-          <div class="section-header">
-            <div>
-              <h3 class="section-title">User Management</h3>
-              <p class="section-desc">
-                Manage farm staff and access permissions
-              </p>
-            </div>
-            <button class="btn-primary small">+ Add New User</button>
-          </div>
-
-          <div class="user-stats-cards">
-            <div class="stat-card">
-              <div class="stat-icon green">👥</div>
-              <p class="stat-label">Total Users</p>
-              <p class="stat-value">4</p>
-            </div>
-
-            <div class="stat-card">
-              <div class="stat-icon blue">✓</div>
-              <p class="stat-label">Active Users</p>
-              <p class="stat-value">3</p>
-            </div>
-
-            <div class="stat-card">
-              <div class="stat-icon red">✗</div>
-              <p class="stat-label">Inactive Users</p>
-              <p class="stat-value">1</p>
-            </div>
-
-            <div class="stat-card">
-              <div class="stat-icon orange">👑</div>
-              <p class="stat-label">Administrators</p>
-              <p class="stat-value">1</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="users-section">
-          <div class="users-header">
-            <h3 class="users-title">All Users</h3>
-            <div class="users-filters">
-              <select class="select-input small">
-                <option>All Roles</option>
-                <option>Owner</option>
-                <option>Farm Manager</option>
-                <option>Farm Worker</option>
-                <option>Veterinarian</option>
-              </select>
-              <select class="select-input small">
-                <option>Active</option>
-                <option>Inactive</option>
-                <option>All</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="user-item">
-            <div class="user-avatar">👤</div>
-            <div class="user-details">
-              <div class="user-name-row">
-                <span class="user-name">John Smith</span>
-                <span class="user-role-icon">👑</span>
-                <span class="badge success">Active</span>
-              </div>
-              <p class="user-email">john.smith@poultrix.com</p>
-              <p class="user-meta">Owner • Joined 2023-06-15 • Last login: 2024-01-16 09:30</p>
-            </div>
-            <div class="user-actions">
-              <button class="icon-btn" title="Edit">✏️</button>
-              <button class="icon-btn" title="Permissions">🔑</button>
-              <button class="icon-btn" title="Delete">🗑️</button>
-            </div>
-          </div>
-
-          <div class="user-item">
-            <div class="user-avatar">👤</div>
-            <div class="user-details">
-              <div class="user-name-row">
-                <span class="user-name">Sarah Johnson</span>
-                <span class="user-role-icon">👨‍💼</span>
-                <span class="badge success">Active</span>
-              </div>
-              <p class="user-email">sarah.johnson@poultrix.com</p>
-              <p class="user-meta">Farm Manager • Joined 2023-08-20 • Last login: 2024-01-15 08:15</p>
-            </div>
-            <div class="user-actions">
-              <button class="icon-btn" title="Edit">✏️</button>
-              <button class="icon-btn" title="Permissions">🔑</button>
-              <button class="icon-btn" title="Delete">🗑️</button>
-            </div>
-          </div>
-
-          <div class="user-item">
-            <div class="user-avatar">👤</div>
-            <div class="user-details">
-              <div class="user-name-row">
-                <span class="user-name">Mike Davis</span>
-                <span class="user-role-icon">👷</span>
-                <span class="badge success">Active</span>
-              </div>
-              <p class="user-email">mike.davis@poultrix.com</p>
-              <p class="user-meta">Farm Worker • Joined 2023-11-10 • Last login: 2024-01-15 16:45</p>
-            </div>
-            <div class="user-actions">
-              <button class="icon-btn" title="Edit">✏️</button>
-              <button class="icon-btn" title="Permissions">🔑</button>
-              <button class="icon-btn" title="Delete">🗑️</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="permissions-section">
-          <h3 class="permissions-title">Role Permissions</h3>
-
-          <div class="roles-grid">
-            <div class="role-card">
-              <div class="role-header">
-                <span class="role-icon">👑</span>
-                <h4 class="role-name">Owner</h4>
-              </div>
-              <p class="role-desc">Full system access and control</p>
-              <ul class="role-permissions">
-                <li>• All modules access</li>
-                <li>• User management</li>
-                <li>• Financial reports</li>
-                <li>• System settings</li>
-              </ul>
-            </div>
-
-            <div class="role-card">
-              <div class="role-header">
-                <span class="role-icon">👨‍💼</span>
-                <h4 class="role-name">Farm Manager</h4>
-              </div>
-              <p class="role-desc">Daily operations management</p>
-              <ul class="role-permissions">
-                <li>• Flock management</li>
-                <li>• Inventory control</li>
-                <li>• Production reports</li>
-                <li>• Staff coordination</li>
-              </ul>
-            </div>
-
-            <div class="role-card">
-              <div class="role-header">
-                <span class="role-icon">👷</span>
-                <h4 class="role-name">Farm Worker</h4>
-              </div>
-              <p class="role-desc">Basic operational tasks</p>
-              <ul class="role-permissions">
-                <li>• Daily log entries</li>
-                <li>• Basic reporting</li>
-                <li>• View assignments</li>
-                <li>• Limited access</li>
-              </ul>
-            </div>
-
-            <div class="role-card">
-              <div class="role-header">
-                <span class="role-icon">🏥</span>
-                <h4 class="role-name">Veterinarian</h4>
-              </div>
-              <p class="role-desc">Health and medical focus</p>
-              <ul class="role-permissions">
-                <li>• Health records</li>
-                <li>• Medical treatments</li>
-                <li>• Vaccination logs</li>
-                <li>• Health reports</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </main>
-    </div>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
     <script>
-      window.addEventListener('DOMContentLoaded', function() {
-        fetch('/assets/templates/components/sidebar.html')
-          .then(response => response.text())
-          .then(html => {
-            document.getElementById('sidebar-placeholder').innerHTML = html;
-          })
-          .catch(error => console.error('Error loading sidebar:', error));
-      });
-
-      function loadNavbar(title, role) {
-      fetch("/assets/templates/components/navbar.html")
-      .then(response => response.text())
-      .then(data => {
-        document.getElementById("navbar-container").innerHTML = data;
-        document.getElementById("page-title").textContent = title;
-        document.getElementById("user-role").textContent = `Role: ${role}`;
-      })
-      .catch(err => console.error("Failed to load navbar:", err));
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { 'sans': ['Inter', 'sans-serif'] },
+            colors: {
+              'poultrix-green': '#10B981',
+              'poultrix-sidebar': '#F0FDF4',
+              'poultrix-content-bg': '#F9FAFB',
+            }
+          }
+        }
       }
-
-      const userRole = sessionStorage.getItem("userRole") || "Farm Worker";
-      loadNavbar("User Management", userRole);
     </script>
-  </body>
+</head>
+
+<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
+    <div id="sidebar-placeholder"></div>
+    
+    <div class="flex-1 flex flex-col h-screen">
+        <div id="navbar-container"></div>
+        
+        <main class="flex-1 p-6 overflow-y-auto">
+
+            <div class="flex justify-between items-start mb-6">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900">User Management</h1>
+                    <p class="text-gray-500 mt-1">Manage farm staff and access permissions</p>
+                </div>
+                <button onclick="console.log('Action: Open Add New User Modal')" class="text-sm font-semibold text-white bg-poultrix-green px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                    + Add New User
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-green-100 rounded-full text-xl text-green-700">👥</div>
+                    <div>
+                        <p class="text-sm text-gray-500 font-medium">Total Users</p>
+                        <p class="text-2xl font-bold text-gray-900" id="total-users">4</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-blue-100 rounded-full text-xl text-blue-700">✓</div>
+                    <div>
+                        <p class="text-sm text-gray-500 font-medium">Active Users</p>
+                        <p class="text-2xl font-bold text-blue-600" id="active-users">3</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-red-100 rounded-full text-xl text-red-700">✗</div>
+                    <div>
+                        <p class="text-sm text-gray-500 font-medium">Inactive Users</p>
+                        <p class="text-2xl font-bold text-red-600" id="inactive-users">1</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-yellow-100 rounded-full text-xl text-yellow-700">👑</div>
+                    <div>
+                        <p class="text-sm text-gray-500 font-medium">Administrators</p>
+                        <p class="text-2xl font-bold text-yellow-600" id="admin-count">1</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm mb-8">
+                
+                <div class="flex justify-between items-center mb-4 border-b border-gray-100 pb-4">
+                    <h3 class="text-xl font-semibold text-gray-800">All Users</h3>
+                    <div class="flex gap-4">
+                        <select onchange="console.log('Action: Filter by Role')" class="text-sm border border-gray-300 rounded-lg bg-gray-50 px-3 py-2 focus:outline-none focus:ring-1 focus:ring-poultrix-green">
+                            <option>All Roles</option>
+                            <option>Owner</option>
+                            <option>Farm Manager</option>
+                            <option>Farm Worker</option>
+                            <option>Veterinarian</option>
+                        </select>
+                        <select onchange="console.log('Action: Filter by Status')" class="text-sm border border-gray-300 rounded-lg bg-gray-50 px-3 py-2 focus:outline-none focus:ring-1 focus:ring-poultrix-green">
+                            <option>Active</option>
+                            <option>Inactive</option>
+                            <option>All</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center p-4 border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                    <div class="flex items-center gap-4 flex-1">
+                        <div class="w-10 h-10 rounded-full bg-green-50 flex items-center justify-center text-lg text-green-700">👤</div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <span class="font-semibold text-gray-900 truncate">John Smith</span>
+                                <span class="text-lg text-yellow-600" title="Owner">👑</span>
+                                <span class="px-2 py-0.5 text-xs font-medium rounded-full bg-green-100 text-green-700">Active</span>
+                            </div>
+                            <p class="text-xs text-gray-500 truncate">john.smith@poultrix.com</p>
+                            <p class="text-xs text-gray-400 mt-1">Owner • Joined 2023-06-15 • Last login: 2024-01-16</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="console.log('Action: Edit John Smith')" class="w-8 h-8 flex items-center justify-center rounded-full text-sm text-gray-500 hover:bg-gray-200" title="Edit">✏️</button>
+                        <button onclick="console.log('Action: Edit Permissions for John Smith')" class="w-8 h-8 flex items-center justify-center rounded-full text-sm text-gray-500 hover:bg-gray-200" title="Permissions">🔑</button>
+                        <button onclick="console.log('Action: Delete John Smith')" class="w-8 h-8 flex items-center justify-center rounded-full text-sm text-red-500 hover:bg-red-100" title="Delete">🗑️</button>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center p-4 border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                    <div class="flex items-center gap-4 flex-1">
+                        <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-lg text-blue-700">👨‍💼</div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <span class="font-semibold text-gray-900 truncate">Sarah Johnson</span>
+                                <span class="text-lg text-blue-600" title="Farm Manager">👨‍💼</span>
+                                <span class="px-2 py-0.5 text-xs font-medium rounded-full bg-green-100 text-green-700">Active</span>
+                            </div>
+                            <p class="text-xs text-gray-500 truncate">sarah.johnson@poultrix.com</p>
+                            <p class="text-xs text-gray-400 mt-1">Farm Manager • Joined 2023-08-20 • Last login: 2024-01-15</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="console.log('Action: Edit Sarah Johnson')" class="w-8 h-8 flex items-center justify-center rounded-full text-sm text-gray-500 hover:bg-gray-200" title="Edit">✏️</button>
+                        <button onclick="console.log('Action: Edit Permissions for Sarah Johnson')" class="w-8 h-8 flex items-center justify-center rounded-full text-sm text-gray-500 hover:bg-gray-200" title="Permissions">🔑</button>
+                        <button onclick="console.log('Action: Delete Sarah Johnson')" class="w-8 h-8 flex items-center justify-center rounded-full text-sm text-red-500 hover:bg-red-100" title="Delete">🗑️</button>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center p-4 hover:bg-gray-50 transition-colors">
+                    <div class="flex items-center gap-4 flex-1">
+                        <div class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-lg text-gray-700">👷</div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <span class="font-semibold text-gray-900 truncate">Mike Davis</span>
+                                <span class="text-lg text-gray-600" title="Farm Worker">👷</span>
+                                <span class="px-2 py-0.5 text-xs font-medium rounded-full bg-green-100 text-green-700">Active</span>
+                            </div>
+                            <p class="text-xs text-gray-500 truncate">mike.davis@poultrix.com</p>
+                            <p class="text-xs text-gray-400 mt-1">Farm Worker • Joined 2023-11-10 • Last login: 2024-01-15</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="console.log('Action: Edit Mike Davis')" class="w-8 h-8 flex items-center justify-center rounded-full text-sm text-gray-500 hover:bg-gray-200" title="Edit">✏️</button>
+                        <button onclick="console.log('Action: Edit Permissions for Mike Davis')" class="w-8 h-8 flex items-center justify-center rounded-full text-sm text-gray-500 hover:bg-gray-200" title="Permissions">🔑</button>
+                        <button onclick="console.log('Action: Delete Mike Davis')" class="w-8 h-8 flex items-center justify-center rounded-full text-sm text-red-500 hover:bg-red-100" title="Delete">🗑️</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">Role Permissions</h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm hover:border-poultrix-green transition-colors">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-2xl text-yellow-600">👑</span>
+                            <h4 class="text-lg font-semibold text-gray-900">Owner</h4>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-3">Full system access and control</p>
+                        <ul class="text-sm text-gray-700 space-y-1">
+                            <li>• All modules access</li>
+                            <li>• User management</li>
+                            <li>• Financial reports</li>
+                            <li>• System settings</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm hover:border-poultrix-green transition-colors">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-2xl text-blue-600">👨‍💼</span>
+                            <h4 class="text-lg font-semibold text-gray-900">Farm Manager</h4>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-3">Daily operations management</p>
+                        <ul class="text-sm text-gray-700 space-y-1">
+                            <li>• Flock management</li>
+                            <li>• Inventory control</li>
+                            <li>• Production reports</li>
+                            <li>• Staff coordination</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm hover:border-poultrix-green transition-colors">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-2xl text-gray-600">👷</span>
+                            <h4 class="text-lg font-semibold text-gray-900">Farm Worker</h4>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-3">Basic operational tasks</p>
+                        <ul class="text-sm text-gray-700 space-y-1">
+                            <li>• Daily log entries</li>
+                            <li>• Basic reporting</li>
+                            <li>• View assignments</li>
+                            <li>• Limited access</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm hover:border-poultrix-green transition-colors">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-2xl text-red-600">🏥</span>
+                            <h4 class="text-lg font-semibold text-gray-900">Veterinarian</h4>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-3">Health and medical focus</p>
+                        <ul class="text-sm text-gray-700 space-y-1">
+                            <li>• Health records</li>
+                            <li>• Medical treatments</li>
+                            <li>• Vaccination logs</li>
+                            <li>• Health reports</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="../dashboard/app.js"></script>
+</body>
 </html>

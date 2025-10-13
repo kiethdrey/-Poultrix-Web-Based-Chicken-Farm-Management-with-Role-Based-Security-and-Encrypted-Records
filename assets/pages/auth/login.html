@@ -1,92 +1,66 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta charset="utf-8" />
-    <title>Poultrix - Poultry Farm Management System</title>
-    <link rel="stylesheet" href="globals.css" />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <main class="login-page">
+    <title>Poultrix - Login</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'poultrix-green': '#059669',
+              'poultrix-light-green': '#F0FDF4', 
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-poultrix-light-green flex items-center justify-center min-h-screen p-4 font-sans">
+    <main class="login-page w-full max-w-sm">
       <section class="auth-screen">
-        <header class="container">
-          <h1 class="heading"><span class="text-wrapper">Poultrix</span></h1>
-          <p class="paragraph"><span class="div">Poultry Farm Management System</span></p>
+        <header class="text-center mb-8">
+          <h1 class="text-4xl font-bold text-poultrix-green mb-2">Poultrix</h1>
+          <p class="text-gray-600">Poultry Farm Management System</p>
         </header>
 
-        <div class="container-2">
-          <nav class="container-3" role="tablist" aria-label="Authentication mode">
-            <button
-              class="button"
-              role="tab"
-              aria-selected="true"
-              aria-controls="login-panel"
-              id="login-tab"
-              type="button"
-            >
-              <span class="text-wrapper-2">Login</span>
-            </button>
-            <button
-              class="div-wrapper"
-              role="tab"
-              aria-selected="false"
-              aria-controls="signup-panel"
-              id="signup-tab"
-              type="button"
-            >
-              <span class="text-wrapper-3">Sign Up</span>
-            </button>
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+          <nav class="flex bg-gray-100 rounded-lg p-1 mb-6">
+            <a href="login.html" class="flex-1 py-2 px-4 text-center rounded-md bg-white shadow text-poultrix-green font-semibold">
+              Login
+            </a>
+            <a href="signup.html" class="flex-1 py-2 px-4 text-center rounded-md text-gray-500 hover:text-gray-700 transition-colors">
+              Sign Up
+            </a>
           </nav>
 
-          <form class="form" role="tabpanel" id="login-panel" aria-labelledby="login-tab" novalidate>
-            <div class="container-4">
-              <div class="div-2"><label class="text-wrapper-4" for="email-input">Email</label></div>
-              <input
-                class="input"
-                placeholder="Enter your email"
-                type="email"
-                id="email-input"
-                name="email"
-                required
-                aria-required="true"
-                autocomplete="email"
-              />
+          <form class="space-y-5" novalidate>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1" for="login-email">Email</label>
+              <input class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" placeholder="Enter your email" type="email" id="login-email"/>
             </div>
-
-            <div class="container-5">
-              <div class="div-2"><label class="text-wrapper-4" for="password-input">Password</label></div>
-              <div class="container-10">
-                <input
-                  class="input-3"
-                  placeholder="Enter your password"
-                  type="password"
-                  id="password-input"
-                  name="password"
-                  required
-                  aria-required="true"
-                  autocomplete="current-password"
-                  aria-describedby="password-toggle"
-                />
-                <button class="icon-wrapper" type="button" aria-label="Toggle password visibility" id="password-toggle">
-                  <span class="div-2" aria-hidden="true">
-                    <img class="img" src="img/vector-3.svg" alt="" />
-                    <img class="vector-2" src="img/vector.svg" alt="" />
-                  </span>
-                </button>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1" for="login-password">Password</label>
+              <div class="relative">
+                <input class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 pr-10 focus:outline-none focus:ring-2 focus:ring-poultrix-green" placeholder="Enter your password" type="password" id="login-password"/>
+                <div class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                </div>
               </div>
             </div>
-
-            <div class="container-6">
-              <a href="#" class="forgot-password text-wrapper-6">Forgot your password?</a>
+            <div class="text-right">
+              <a href="forgot-password.html" class="text-sm text-poultrix-green hover:underline">Forgot your password?</a>
             </div>
-
-            <button class="button-2" type="submit">
-              <span class="text-wrapper-7">Login</span>
+            <button class="w-full py-3 bg-poultrix-green text-white font-semibold rounded-lg hover:bg-green-600 transition-colors" type="submit">
+              Login
             </button>
           </form>
         </div>
       </section>
     </main>
-  </body>
+</body>
 </html>

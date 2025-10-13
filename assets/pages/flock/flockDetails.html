@@ -1,141 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Poultrix | Flock Management</title>
-  <link rel="stylesheet" href="css/flock-management.css" />
-  <link rel="icon" href="assets/logo.png" type="image/png" />
-</head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Poultrix - Flock Overview</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { 'sans': ['Inter', 'sans-serif'] },
+            colors: {
+              'poultrix-green': '#10B981',
+              'poultrix-sidebar': '#F0FDF4',
+              'poultrix-content-bg': '#F9FAFB',
+            }
+          }
+        }
+      }
+    </script> 
+    </head>
 
-<body>
+<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
+    
+    <div id="sidebar-placeholder"></div>
 
-  <div id="sidebar-placeholder"></div>
-  <div id="navbar-container"></div>
-
-  <main class="main-content">
-
-    <section class="content">
-      <div class="content-header">
-        <div>
-          <h2>Flock Management</h2>
-          <p>Monitor and manage your poultry flocks</p>
-        </div>
-        <button class="add-flock-btn">＋ Add New Flock</button>
-      </div>
-
-      <div class="tabs">
-        <button class="tab active">Flock Overview</button>
-        <button class="tab">Daily Logs</button>
-        <button class="tab">Health Records</button>
-      </div>
-
-      <div class="filters">
-        <input type="text" placeholder="Search flocks..." class="search-input" />
-        <select class="filter health-filter">
-          <option>All Health</option>
-          <option>Excellent</option>
-          <option>Good</option>
-          <option>Needs Attention</option>
-        </select>
-        <select class="filter age-filter">
-          <option>All Ages</option>
-          <option>0–6 weeks</option>
-          <option>7–12 weeks</option>
-          <option>13+ weeks</option>
-        </select>
-      </div>
-
-      <div class="flock-list">
-
-        <div class="flock-card">
-          <div class="flock-info">
-            <h3>Flock A - Layer Hens</h3>
-            <div class="details">
-              <p><strong>Count:</strong> 850 birds</p>
-              <p><strong>Age:</strong> 18 weeks</p>
-              <p><strong>Breed:</strong> Rhode Island Red</p>
-              <p><strong>Production:</strong> 92%</p>
+    <div class="flex-1 flex flex-col h-screen">
+        <div id="navbar-container"></div>
+        <main class="flex-1 p-6 overflow-y-auto">
+            <div class="flex justify-between items-start mb-6">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900">Flock Management</h1>
+                    <p class="text-gray-500 mt-1">Monitor and manage your poultry flocks</p>
+                </div>
+                <button onclick="console.log('Action: Open Add New Flock Modal/Page')" class="flex items-center gap-2 text-sm font-semibold text-white bg-poultrix-green px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                    <span>+</span>
+                    <span>Add New Flock</span>
+                </button>
             </div>
-          </div>
-          <div class="flock-status">
-            <span class="status excellent">Excellent</span>
-            <p class="checkup">Last checkup: 2024-01-15</p>
-          </div>
-          <div class="flock-actions">
-            <button class="view-btn">View Details</button>
-            <button class="log-btn">＋ Add Log Entry</button>
-            <button class="health-btn">♡ Health Record</button>
-          </div>
-        </div>
 
-        <div class="flock-card">
-          <div class="flock-info">
-            <h3>Flock B - Young Layers</h3>
-            <div class="details">
-              <p><strong>Count:</strong> 720 birds</p>
-              <p><strong>Age:</strong> 12 weeks</p>
-              <p><strong>Breed:</strong> Leghorn</p>
-              <p><strong>Production:</strong> 85%</p>
+            <div class="border-b border-gray-200">
+                <nav class="flex gap-6 -mb-px">
+                    <a href="flockDetails.html" class="py-4 px-1 border-b-2 border-poultrix-green text-poultrix-green font-semibold text-sm">Flock Overview</a>
+                    <a href="dailyLogs.html" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Daily Logs</a>
+                    <a href="healthRecords.html" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Health Records</a>
+                </nav>
             </div>
-          </div>
-          <div class="flock-status">
-            <span class="status good">Good</span>
-            <p class="checkup">Last checkup: 2024-01-14</p>
-          </div>
-          <div class="flock-actions">
-            <button class="view-btn">View Details</button>
-            <button class="log-btn">＋ Add Log Entry</button>
-            <button class="health-btn">♡ Health Record</button>
-          </div>
-        </div>
 
-        <div class="flock-card">
-          <div class="flock-info">
-            <h3>Flock C - Broilers</h3>
-            <div class="details">
-              <p><strong>Count:</strong> 500 birds</p>
-              <p><strong>Age:</strong> 6 weeks</p>
-              <p><strong>Breed:</strong> Cornish Cross</p>
-              <p><strong>Production:</strong> N/A</p>
+            <div class="flex justify-between items-center mt-6">
+                <div class="relative w-1/3">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <span class="text-gray-400">🔍</span>
+                    </div>
+                    <input type="search" id="flock-search" placeholder="Search flocks..." class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green"/>
+                </div>
+                <div class="flex gap-4">
+                    <select id="health-filter" class="text-sm border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-1 focus:ring-poultrix-green"><option>All Health</option><option>Excellent</option><option>Good</option><option>Warning</option></select>
+                    <select id="age-filter" class="text-sm border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-1 focus:ring-poultrix-green"><option>All Ages</option><option>Chicks</option><option>Layers</option><option>Broilers</option></select>
+                </div>
             </div>
-          </div>
-          <div class="flock-status">
-            <span class="status good">Good</span>
-            <p class="checkup">Last checkup: 2024-01-16</p>
-          </div>
-          <div class="flock-actions">
-            <button class="view-btn">View Details</button>
-            <button class="log-btn">＋ Add Log Entry</button>
-            <button class="health-btn">♡ Health Record</button>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-  <script>
-      window.addEventListener('DOMContentLoaded', function() {
-        fetch('/assets/templates/components/sidebar.html')
-          .then(response => response.text())
-          .then(html => {
-            document.getElementById('sidebar-placeholder').innerHTML = html;
-          })
-          .catch(error => console.error('Error loading sidebar:', error));
-      });
 
-      function loadNavbar(title, role) {
-      fetch("/assets/templates/components/navbar.html")
-      .then(response => response.text())
-      .then(data => {
-        document.getElementById("navbar-container").innerHTML = data;
-        document.getElementById("page-title").textContent = title;
-        document.getElementById("user-role").textContent = `Role: ${role}`;
-      })
-      .catch(err => console.error("Failed to load navbar:", err));
-    }
-
-      const userRole = sessionStorage.getItem("userRole") || "Farm Worker";
-      loadNavbar("Flock Management", userRole);
+            <div class="mt-6 space-y-4" id="flock-cards-container">
+                <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm" data-flock-id="A">
+                    <div class="flex justify-between items-start">
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 bg-green-100 flex items-center justify-center rounded-lg text-lg">🐔</div>
+                            <div>
+                                <h3 class="font-bold text-lg text-gray-900" id="flock-a-name">Flock A - Layer Hens</h3>
+                                <div class="grid grid-cols-2 gap-x-6 gap-y-1 text-sm text-gray-500 mt-1">
+                                    <span><strong>Count:</strong> <span id="flock-a-count">850</span> birds</span>
+                                    <span><strong>Age:</strong> <span id="flock-a-age">18</span> weeks</span>
+                                    <span><strong>Breed:</strong> <span id="flock-a-breed">Rhode Island Red</span></span>
+                                    <span><strong>Production:</strong> <span id="flock-a-production">92%</span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs font-bold text-green-800 bg-green-200 px-2 py-1 rounded-md" id="flock-a-status">Excellent</span>
+                            <p class="text-xs text-gray-400 mt-1">Last checkup:<br><span id="flock-a-checkup">2024-01-15</span></p>
+                        </div>
+                    </div>
+                    <div class="border-t border-gray-200 mt-4 pt-4 flex gap-6 text-sm font-medium text-gray-600">
+                        <a href="#" onclick="console.log('Action: View Details for Flock A')" class="flex items-center gap-2 hover:text-poultrix-green">👁️ View Details</a>
+                        <a href="dailyLogs.html" onclick="console.log('Action: Redirect to Daily Logs for Flock A')" class="flex items-center gap-2 hover:text-poultrix-green">➕ Add Log Entry</a>
+                        <a href="healthRecords.html" onclick="console.log('Action: Redirect to Health Records for Flock A')" class="flex items-center gap-2 hover:text-poultrix-green">❤️ Health Record</a>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm" data-flock-id="B">
+                    <div class="flex justify-between items-start">
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 bg-green-100 flex items-center justify-center rounded-lg text-lg">🐔</div>
+                            <div>
+                                <h3 class="font-bold text-lg text-gray-900" id="flock-b-name">Flock B - Young Layers</h3>
+                                <div class="grid grid-cols-2 gap-x-6 gap-y-1 text-sm text-gray-500 mt-1">
+                                    <span><strong>Count:</strong> <span id="flock-b-count">720</span> birds</span>
+                                    <span><strong>Age:</strong> <span id="flock-b-age">12</span> weeks</span>
+                                    <span><strong>Breed:</strong> <span id="flock-b-breed">Leghorn</span></span>
+                                    <span><strong>Production:</strong> <span id="flock-b-production">85%</span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs font-bold text-blue-800 bg-blue-200 px-2 py-1 rounded-md" id="flock-b-status">Good</span>
+                            <p class="text-xs text-gray-400 mt-1">Last checkup:<br><span id="flock-b-checkup">2024-01-14</span></p>
+                        </div>
+                    </div>
+                    <div class="border-t border-gray-200 mt-4 pt-4 flex gap-6 text-sm font-medium text-gray-600">
+                        <a href="#" onclick="console.log('Action: View Details for Flock B')" class="flex items-center gap-2 hover:text-poultrix-green">👁️ View Details</a>
+                        <a href="dailyLogs.html" onclick="console.log('Action: Redirect to Daily Logs for Flock B')" class="flex items-center gap-2 hover:text-poultrix-green">➕ Add Log Entry</a>
+                        <a href="healthRecords.html" onclick="console.log('Action: Redirect to Health Records for Flock B')" class="flex items-center gap-2 hover:text-poultrix-green">❤️ Health Record</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="../dashboard/app.js">
     </script>
 </body>
 </html>

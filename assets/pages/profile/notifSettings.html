@@ -1,123 +1,121 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Poultrix - My Profile (Notifications)</title>
-    <link href="dist/output.css" rel="stylesheet" />
-  </head>
-
-  <body class="flex bg-gray-50 text-gray-800 font-inter">
-  <div id="sidebar-placeholder"></div>
-  <div id="navbar-container"></div>
-  
-    <main class="flex-1 p-6 overflow-y-auto">
-
-      <p class="text-gray-500 text-sm mb-6">Manage your personal information and settings</p>
-
-      <div class="grid grid-cols-3 gap-6">
-        
-        <div class="bg-white border border-gray-200 rounded-lg p-6 text-center">
-          <div class="flex flex-col items-center">
-            <div class="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mb-4">
-              <span class="text-3xl text-gray-500">👤</span>
-            </div>
-            <h2 class="text-lg font-semibold text-gray-800">John Smith</h2>
-            <p class="text-sm text-gray-500 mb-2">Member since 2023-06-15</p>
-            <p class="text-sm text-gray-600 mb-1">Email: <span class="font-medium">john.smith@poultrix.com</span></p>
-            <p class="text-sm text-gray-600 mb-1">Phone: <span class="font-medium">+1 (555) 123-4567</span></p>
-            <p class="text-sm text-gray-600">Role: <span class="text-green-700 font-medium">Owner</span></p>
-          </div>
-        </div>
-
-        <div class="col-span-2 flex flex-col gap-6">
-
-          <div class="bg-white border border-gray-200 rounded-lg p-2 flex">
-            <button class="flex-1 py-2 text-gray-500 hover:text-green-700 rounded-lg">Personal Info</button>
-            <button class="flex-1 py-2 text-gray-500 hover:text-green-700 rounded-lg">Security</button>
-            <button class="flex-1 py-2 bg-gray-100 font-semibold text-gray-800 rounded-lg">Notifications</button>
-          </div>
-
-          <div class="bg-white border border-gray-200 rounded-lg p-6">
-            <h3 class="text-lg font-semibold mb-4">Notification Preferences</h3>
-
-            <div class="space-y-4">
-              <div class="flex items-center justify-between">
-                <div>
-                  <p class="font-medium text-gray-700">Email Alerts</p>
-                  <p class="text-sm text-gray-500">Receive important notifications via email</p>
-                </div>
-                <input type="checkbox" checked class="accent-green-600 w-5 h-5" />
-              </div>
-
-              <div class="flex items-center justify-between">
-                <div>
-                  <p class="font-medium text-gray-700">SMS Alerts</p>
-                  <p class="text-sm text-gray-500">Receive urgent notifications via SMS</p>
-                </div>
-                <input type="checkbox" class="accent-green-600 w-5 h-5" />
-              </div>
-
-              <div class="flex items-center justify-between">
-                <div>
-                  <p class="font-medium text-gray-700">Stock Warnings</p>
-                  <p class="text-sm text-gray-500">Get notified when inventory is running low</p>
-                </div>
-                <input type="checkbox" checked class="accent-green-600 w-5 h-5" />
-              </div>
-
-              <div class="flex items-center justify-between">
-                <div>
-                  <p class="font-medium text-gray-700">Health Alerts</p>
-                  <p class="text-sm text-gray-500">Receive notifications about flock health issues</p>
-                </div>
-                <input type="checkbox" checked class="accent-green-600 w-5 h-5" />
-              </div>
-
-              <div class="flex items-center justify-between">
-                <div>
-                  <p class="font-medium text-gray-700">Financial Reports</p>
-                  <p class="text-sm text-gray-500">Get notified when new financial reports are ready</p>
-                </div>
-                <input type="checkbox" checked class="accent-green-600 w-5 h-5" />
-              </div>
-
-              <div class="flex items-center justify-between">
-                <div>
-                  <p class="font-medium text-gray-700">System Updates</p>
-                  <p class="text-sm text-gray-500">Receive notifications about system maintenance and updates</p>
-                </div>
-                <input type="checkbox" class="accent-green-600 w-5 h-5" />
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </main>
+    <title>Poultrix - Notification Settings</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
     <script>
-      window.addEventListener('DOMContentLoaded', function() {
-        fetch('/assets/templates/components/sidebar.html')
-          .then(response => response.text())
-          .then(html => {
-            document.getElementById('sidebar-placeholder').innerHTML = html;
-          })
-          .catch(error => console.error('Error loading sidebar:', error));
-      });
-
-      function loadNavbar(title, role) {
-      fetch("/assets/templates/components/navbar.html")
-      .then(response => response.text())
-      .then(data => {
-        document.getElementById("navbar-container").innerHTML = data;
-        document.getElementById("page-title").textContent = title;
-        document.getElementById("user-role").textContent = `Role: ${role}`;
-      })
-      .catch(err => console.error("Failed to load navbar:", err));
-    }
-
-      const userRole = sessionStorage.getItem("userRole") || "Farm Worker";
-      loadNavbar("My Profile", userRole);
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { 'sans': ['Inter', 'sans-serif'] },
+            colors: {
+              'poultrix-green': '#10B981',
+              'poultrix-sidebar': '#F0FDF4',
+              'poultrix-content-bg': '#F9FAFB',
+            }
+          }
+        }
+      }
     </script>
-  </body>
+</head>
+
+<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
+    
+    <div id="sidebar-placeholder"></div>
+    <div class="flex-1 flex flex-col h-screen">
+        <div id="navbar-container"></div>
+        
+        <main class="flex-1 p-6 overflow-y-auto">
+            <h1 class="text-3xl font-bold text-gray-900 mb-1">My Profile</h1>
+            <p class="text-gray-500 text-sm mb-6">Manage your personal information and settings</p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <div class="bg-white border border-gray-200 rounded-xl p-6 text-center">
+                    <div class="flex flex-col items-center">
+                        <div class="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mb-4">
+                            <span class="text-3xl text-gray-500">👤</span>
+                        </div>
+                        <h2 class="text-lg font-semibold text-gray-800">John Smith</h2>
+                        <p class="text-sm text-gray-500 mb-2">Member since 2023-06-15</p>
+                        <p class="text-sm text-gray-600 mb-1">Email: <span class="font-medium">john.smith@poultrix.com</span></p>
+                        <p class="text-sm text-gray-600 mb-1">Phone: <span class="font-medium">+1 (555) 123-4567</span></p>
+                        <p class="text-sm text-gray-600">Role: <span class="text-poultrix-green font-medium">Owner</span></p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 flex flex-col gap-6">
+                    
+                    <div class="bg-white border border-gray-200 rounded-xl p-1 flex">
+                        <a href="myProfile.html" class="flex-1 py-2 text-gray-500 hover:text-poultrix-green rounded-lg text-sm font-medium text-center">Personal Info</a>
+                        <a href="securitySettings.html" class="flex-1 py-2 text-gray-500 hover:text-poultrix-green rounded-lg text-sm font-medium text-center">Security</a>
+                        <a href="notifSettings.html" class="flex-1 py-2 bg-gray-100 font-semibold text-gray-800 rounded-lg text-sm font-medium text-center">Notifications</a>
+                    </div>
+
+                    <div class="bg-white border border-gray-200 rounded-xl p-6">
+                        <h3 class="text-lg font-semibold mb-4">Notification Preferences</h3>
+
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between border-b pb-4">
+                                <div>
+                                    <p class="font-medium text-gray-700">Email Alerts</p>
+                                    <p class="text-sm text-gray-500">Receive important notifications via email</p>
+                                </div>
+                                <input type="checkbox" checked onclick="console.log('Action: Toggle Email Alerts')" class="accent-poultrix-green w-5 h-5" />
+                            </div>
+
+                            <div class="flex items-center justify-between border-b pb-4">
+                                <div>
+                                    <p class="font-medium text-gray-700">SMS Alerts</p>
+                                    <p class="text-sm text-gray-500">Receive urgent notifications via SMS</p>
+                                </div>
+                                <input type="checkbox" onclick="console.log('Action: Toggle SMS Alerts')" class="accent-poultrix-green w-5 h-5" />
+                            </div>
+
+                            <div class="flex items-center justify-between border-b pb-4">
+                                <div>
+                                    <p class="font-medium text-gray-700">Stock Warnings</p>
+                                    <p class="text-sm text-gray-500">Get notified when inventory is running low</p>
+                                </div>
+                                <input type="checkbox" checked onclick="console.log('Action: Toggle Stock Warnings')" class="accent-poultrix-green w-5 h-5" />
+                            </div>
+
+                            <div class="flex items-center justify-between border-b pb-4">
+                                <div>
+                                    <p class="font-medium text-gray-700">Health Alerts</p>
+                                    <p class="text-sm text-gray-500">Receive notifications about flock health issues</p>
+                                </div>
+                                <input type="checkbox" checked onclick="console.log('Action: Toggle Health Alerts')" class="accent-poultrix-green w-5 h-5" />
+                            </div>
+
+                            <div class="flex items-center justify-between border-b pb-4">
+                                <div>
+                                    <p class="font-medium text-gray-700">Financial Reports</p>
+                                    <p class="text-sm text-gray-500">Get notified when new financial reports are ready</p>
+                                </div>
+                                <input type="checkbox" checked onclick="console.log('Action: Toggle Financial Reports')" class="accent-poultrix-green w-5 h-5" />
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="font-medium text-gray-700">System Updates</p>
+                                    <p class="text-sm text-gray-500">Receive notifications about system maintenance and updates</p>
+                                </div>
+                                <input type="checkbox" onclick="console.log('Action: Toggle System Updates')" class="accent-poultrix-green w-5 h-5" />
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="../dashboard/app.js"></script>
+</body>
 </html>

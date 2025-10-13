@@ -1,157 +1,158 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Poultrix - Financial Management</title>
 
-    <!-- External Styles -->
-    <link rel="stylesheet" href="globals.css" />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-
-  <body class="app-body">
-    <div id="sidebar-placeholder"></div>
-    <div id="navbar-container"></div>
-    <div class="layout">
-
-      <main class="main-content">
-
-         <div class="overview-section">
-          <h3 class="section-title">Financial Management</h3>
-          <p class="section-desc">
-            Track sales, expenses, and financial performance
-          </p>
-
-        <div class="action-bar right">
-          <button class="btn-outline small">⬇ Export Report</button>
-          <button class="btn-primary small">+ Add Transaction</button>
-        </div>
-
-        <div class="overview-cards">
-          <div class="card">
-            <div class="card-icon green">📈</div>
-            <p class="card-label">Total Sales</p>
-            <p class="card-value green">₱24,425</p>
-          </div>
-          <div class="card">
-            <div class="card-icon red">💸</div>
-            <p class="card-label">Total Expenses</p>
-            <p class="card-value red">₱8,250</p>
-          </div>
-          <div class="card">
-            <div class="card-icon blue">💰</div>
-            <p class="card-label">Net Profit</p>
-            <p class="card-value blue">₱16,175</p>
-          </div>
-          <div class="card">
-            <div class="card-icon purple">📊</div>
-            <p class="card-label">Profit Margin</p>
-            <p class="card-value purple">66.2%</p>
-          </div>
-        </div>
-
-        <div class="tabs">
-          <button class="tab active">Overview</button>
-          <button class="tab">Sales Records</button>
-          <button class="tab">Expense Records</button>
-        </div>
-
-        <div class="form-section">
-          <div class="form-card">
-            <h3 class="form-title">Quick Add Sale</h3>
-
-            <div class="form-group">
-              <label>Customer</label>
-              <input type="text" placeholder="Customer name" />
-            </div>
-
-            <div class="form-row">
-              <div class="form-group half">
-                <label>Product Type</label>
-                <select>
-                  <option>Select product</option>
-                </select>
-              </div>
-              <div class="form-group half">
-                <label>Quantity</label>
-                <input type="text" placeholder="e.g., 1000 pieces" />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group half">
-                <label>Amount (₱)</label>
-                <input type="number" placeholder="0.00" />
-              </div>
-              <div class="form-group half">
-                <label>Payment Method</label>
-                <select>
-                  <option>Payment method</option>
-                </select>
-              </div>
-            </div>
-
-            <button class="btn-primary wide">Record Sale</button>
-          </div>
-
-          <div class="form-card">
-            <h3 class="form-title">Quick Add Expense</h3>
-
-            <div class="form-group">
-              <label>Description</label>
-              <input type="text" placeholder="Expense description" />
-            </div>
-
-            <div class="form-row">
-              <div class="form-group half">
-                <label>Category</label>
-                <select>
-                  <option>Select category</option>
-                </select>
-              </div>
-              <div class="form-group half">
-                <label>Amount (₱)</label>
-                <input type="number" placeholder="0.00" />
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label>Vendor/Supplier</label>
-              <input type="text" placeholder="Vendor name" />
-            </div>
-
-            <button class="btn-danger wide">Record Expense</button>
-          </div>
-        </div>
-
-      </main>
-    </div>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <script>
-      window.addEventListener('DOMContentLoaded', function() {
-        fetch('/assets/templates/components/sidebar.html')
-          .then(response => response.text())
-          .then(html => {
-            document.getElementById('sidebar-placeholder').innerHTML = html;
-          })
-          .catch(error => console.error('Error loading sidebar:', error));
-      });
-
-      function loadNavbar(title, role) {
-      fetch("/assets/templates/components/navbar.html")
-      .then(response => response.text())
-      .then(data => {
-        document.getElementById("navbar-container").innerHTML = data;
-        document.getElementById("page-title").textContent = title;
-        document.getElementById("user-role").textContent = `Role: ${role}`;
-      })
-      .catch(err => console.error("Failed to load navbar:", err));
-    }
-
-      const userRole = sessionStorage.getItem("userRole") || "Farm Worker";
-      loadNavbar("Financial Management", userRole);
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { 'sans': ['Inter', 'sans-serif'] },
+            colors: {
+              'poultrix-green': '#10B981',
+              'poultrix-sidebar': '#F0FDF4',
+              'poultrix-content-bg': '#F9FAFB',
+            }
+          }
+        }
+      }
     </script>
-  
-  </body>
+</head>
+
+<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
+    <div id="sidebar-placeholder"></div>
+
+    <div class="flex-1 flex flex-col h-screen">
+        <div id="navbar-container"></div>
+        
+        <main class="flex-1 p-6 overflow-y-auto">
+            <div class="flex justify-between items-start mb-6">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900">Financial Management</h1>
+                    <p class="text-gray-500 mt-1">Track sales, expenses, and financial performance</p>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="console.log('Action: Export Financial Report')" class="text-sm font-semibold text-gray-700 bg-white border border-gray-300 px-4 py-2 rounded-lg hover:bg-gray-50">
+                        <span class="inline-flex items-center gap-1">⬇ Export Report</span>
+                    </button>
+                    <button onclick="console.log('Action: Open Add Transaction Modal')" class="text-sm font-semibold text-white bg-poultrix-green px-4 py-2 rounded-lg hover:bg-green-700">+ Add Transaction</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+                    <div class="p-3 inline-block bg-green-100 rounded-full text-xl">📈</div>
+                    <p class="text-sm text-gray-500 mt-4">Total Sales</p>
+                    <p class="text-2xl font-bold text-green-600" id="total-sales">₱24,425</p>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+                    <div class="p-3 inline-block bg-red-100 rounded-full text-xl">💸</div>
+                    <p class="text-sm text-gray-500 mt-4">Total Expenses</p>
+                    <p class="text-2xl font-bold text-red-600" id="total-expenses">₱8,250</p>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+                    <div class="p-3 inline-block bg-blue-100 rounded-full text-xl">💰</div>
+                    <p class="text-sm text-gray-500 mt-4">Net Profit</p>
+                    <p class="text-2xl font-bold text-blue-600" id="net-profit">₱16,175</p>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+                    <div class="p-3 inline-block bg-purple-100 rounded-full text-xl">📊</div>
+                    <p class="text-sm text-gray-500 mt-4">Profit Margin</p>
+                    <p class="text-2xl font-bold text-purple-600" id="profit-margin">66.2%</p>
+                </div>
+            </div>
+
+            <div class="mt-8 border-b border-gray-200">
+              <nav class="flex gap-6 -mb-px">
+                  <a href="financialOverview.html" class="py-4 px-1 border-b-2 border-poultrix-green text-poultrix-green font-semibold text-sm">Overview</a>
+                  <a href="sales.html" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Sales Records</a>
+                  <a href="expenses.html" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Expense Records</a>
+              </nav>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+                <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                    <h3 class="font-semibold text-lg text-gray-800 mb-4">Quick Add Sale</h3>
+                    <form onsubmit="event.preventDefault(); console.log('Backend Action: Record Sale'); alert('Sale Recorded (Simulated)');" class="space-y-4 text-sm">
+                        <div>
+                            <label class="font-medium text-gray-700">Customer</label>
+                            <input type="text" placeholder="Customer name" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green"/>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="font-medium text-gray-700">Product Type</label>
+                                <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green">
+                                    <option disabled selected>Select product</option>
+                                    <option>Eggs</option>
+                                    <option>Broiler Chicken</option>
+                                    <option>Layer Hens</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="font-medium text-gray-700">Quantity</label>
+                                <input type="text" placeholder="e.g., 1000 pieces" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green"/>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="font-medium text-gray-700">Amount (₱)</label>
+                                <input type="number" placeholder="0.00" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green"/>
+                            </div>
+                            <div>
+                                <label class="font-medium text-gray-700">Payment Method</label>
+                                <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green">
+                                    <option disabled selected>Payment method</option>
+                                    <option>Cash</option>
+                                    <option>Bank Transfer</option>
+                                    <option>Check</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full !mt-6 py-2 bg-poultrix-green text-white font-semibold rounded-lg hover:bg-green-700 transition-colors">Record Sale</button>
+                    </form>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                    <h3 class="font-semibold text-lg text-gray-800 mb-4">Quick Add Expense</h3>
+                    <form onsubmit="event.preventDefault(); console.log('Backend Action: Record Expense'); alert('Expense Recorded (Simulated)');" class="space-y-4 text-sm">
+                        <div>
+                            <label class="font-medium text-gray-700">Description</label>
+                            <input type="text" placeholder="Expense description" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green"/>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="font-medium text-gray-700">Category</label>
+                                <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green">
+                                    <option disabled selected>Select category</option>
+                                    <option>Feed</option>
+                                    <option>Medicine</option>
+                                    <option>Utilities</option>
+                                    <option>Labor</option>
+                                    <option>Maintenance</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="font-medium text-gray-700">Amount (₱)</label>
+                                <input type="number" placeholder="0.00" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green"/>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="font-medium text-gray-700">Vendor/Supplier</label>
+                            <input type="text" placeholder="Vendor name" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green"/>
+                        </div>
+                        <button type="submit" class="w-full !mt-6 py-2 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition-colors">Record Expense</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="../dashboard/app.js"></script>
+</body>
 </html>

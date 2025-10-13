@@ -1,112 +1,107 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Poultrix - Reports & Analytics</title>
-    <link rel="stylesheet" href="globals.css" />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-
-  <body class="app-body">
-    <div class="layout">
-      <div id="sidebar-placeholder"></div>
-      <div id="navbar-container"></div>
-
-      <main class="main-content">
-
-        <div class="overview-section">
-          <div class="section-header">
-            <div>
-              <h3 class="section-title">Reports & Analytics</h3>
-              <p class="section-desc">
-                Generate and view farm performance reports
-              </p>
-            </div>
-            <div class="section-actions">
-              <select class="select-input">
-                <option>Monthly</option>
-                <option>Weekly</option>
-                <option>Quarterly</option>
-                <option>Yearly</option>
-              </select>
-              <button class="btn-primary small">📊 Generate Report</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="tabs">
-          <button class="tab active">Overview</button>
-          <button class="tab">Production</button>
-          <button class="tab">Financial</button>
-          <button class="tab">Health</button>
-          <button class="tab">Archived</button>
-          <button class="tab">Automation</button>
-        </div>
-
-        <div class="stats-section">
-          <div class="stat-card">
-            <p class="stat-label">Total Eggs</p>
-            <p class="stat-value green">65,420</p>
-            <p class="stat-meta">This month</p>
-          </div>
-
-          <div class="stat-card">
-            <p class="stat-label">Daily Average</p>
-            <p class="stat-value blue">2114</p>
-            <p class="stat-meta">eggs/day</p>
-          </div>
-
-          <div class="stat-card">
-            <p class="stat-label">Mortality</p>
-            <p class="stat-value red">23</p>
-            <p class="stat-meta">birds</p>
-          </div>
-
-          <div class="stat-card">
-            <p class="stat-label">Feed Conversion</p>
-            <p class="stat-value orange">2.1</p>
-            <p class="stat-meta">kg feed/kg eggs</p>
-          </div>
-
-          <div class="stat-card">
-            <p class="stat-label">Production Rate</p>
-            <p class="stat-value purple">89.2%</p>
-            <p class="stat-meta">efficiency</p>
-          </div>
-        </div>
-
-        <div class="chart-section">
-          <h3 class="chart-title">Production Trends</h3>
-          <div class="chart-placeholder">
-            <p class="placeholder-text">Production trend chart would be displayed here</p>
-          </div>
-        </div>
-      </main>
-    </div>
+    <title>Poultrix - Reports & Analytics (Production)</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
     <script>
-      window.addEventListener('DOMContentLoaded', function() {
-        fetch('/assets/templates/components/sidebar.html')
-          .then(response => response.text())
-          .then(html => {
-            document.getElementById('sidebar-placeholder').innerHTML = html;
-          })
-          .catch(error => console.error('Error loading sidebar:', error));
-      });
-
-      function loadNavbar(title, role) {
-      fetch("/assets/templates/components/navbar.html")
-      .then(response => response.text())
-      .then(data => {
-        document.getElementById("navbar-container").innerHTML = data;
-        document.getElementById("page-title").textContent = title;
-        document.getElementById("user-role").textContent = `Role: ${role}`;
-      })
-      .catch(err => console.error("Failed to load navbar:", err));
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { 'sans': ['Inter', 'sans-serif'] },
+            colors: {
+              'poultrix-green': '#10B981',
+              'poultrix-sidebar': '#F0FDF4',
+              'poultrix-content-bg': '#F9FAFB',
+            }
+          }
+        }
       }
-
-      const userRole = sessionStorage.getItem("userRole") || "Farm Worker";
-      loadNavbar("Reports & Analytics", userRole);
     </script>
-  </body>
+</head>
+
+<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
+    <div id="sidebar-placeholder"></div>
+    
+    <div class="flex-1 flex flex-col h-screen">
+        <div id="navbar-container"></div>
+        
+        <main class="flex-1 p-6 overflow-y-auto">
+
+            <div class="flex justify-between items-start mb-6">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900">Reports & Analytics</h1>
+                    <p class="text-gray-500 mt-1">Generate and view farm performance reports</p>
+                </div>
+                <div class="flex gap-3 items-center">
+                    <select onchange="console.log('Action: Changed Report Period')" class="text-sm border border-gray-300 rounded-lg bg-gray-50 px-3 py-2 focus:outline-none focus:ring-1 focus:ring-poultrix-green">
+                        <option>Monthly</option>
+                        <option>Weekly</option>
+                        <option>Quarterly</option>
+                        <option>Yearly</option>
+                    </select>
+                    <button onclick="console.log('Action: Generate Production Report')" class="text-sm font-semibold text-white bg-poultrix-green px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                        📊 Generate Report
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-4 border-b border-gray-200">
+                <nav class="flex gap-6 -mb-px">
+                    <a href="reportsOverview.html" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Overview</a>
+                    <a href="reportsProduction.html" class="py-4 px-1 border-b-2 border-poultrix-green text-poultrix-green font-semibold text-sm">Production</a>
+                    <a href="reportsFinancial.html" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Financial</a>
+                    <a href="reportsHealth.html" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Health</a>
+                    <a href="reportsArchived.html" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Archived</a>
+                    <a href="reportsAutomation.html" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Automation</a>
+                </nav>
+            </div>
+
+            <div class="mt-6 grid grid-cols-2 md:grid-cols-5 gap-6">
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+                    <p class="text-sm text-gray-500 font-medium">Total Eggs</p>
+                    <p class="text-3xl font-bold text-poultrix-green mt-1" id="total-eggs">65,420</p>
+                    <p class="text-xs text-gray-400 mt-1">This month</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+                    <p class="text-sm text-gray-500 font-medium">Daily Average</p>
+                    <p class="text-3xl font-bold text-blue-600 mt-1" id="daily-avg">2114</p>
+                    <p class="text-xs text-gray-400 mt-1">eggs/day</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+                    <p class="text-sm text-gray-500 font-medium">Mortality</p>
+                    <p class="text-3xl font-bold text-red-600 mt-1" id="mortality-count">23</p>
+                    <p class="text-xs text-gray-400 mt-1">birds</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+                    <p class="text-sm text-gray-500 font-medium">Feed Conversion</p>
+                    <p class="text-3xl font-bold text-yellow-600 mt-1" id="feed-conversion">2.1</p>
+                    <p class="text-xs text-gray-400 mt-1">kg feed/kg eggs</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+                    <p class="text-sm text-gray-500 font-medium">Production Rate</p>
+                    <p class="text-3xl font-bold text-purple-600 mt-1" id="production-rate">89.2%</p>
+                    <p class="text-xs text-gray-400 mt-1">efficiency</p>
+                </div>
+            </div>
+
+            <div class="mt-8 bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">Production Trends</h3>
+                <div class="h-80 flex items-center justify-center bg-gray-50 rounded-lg">
+                    <p class="text-gray-400">Production trend chart would be displayed here</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="../dashboard/app.js"></script>
+</body>
 </html>

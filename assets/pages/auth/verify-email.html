@@ -1,103 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta charset="utf-8" />
     <title>Poultrix - Email Verification</title>
-    <link rel="stylesheet" href="globals.css" />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <main class="password">
-      <div class="forgot-password">
-        <header class="container">
-          <h1 class="heading"><span class="text-wrapper">Poultrix</span></h1>
-          <p class="paragraph"><span class="div">Poultry Farm Management System</span></p>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'poultrix-green': '#059669',
+              'poultrix-light-green': '#F0FDF4', 
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-poultrix-light-green flex items-center justify-center min-h-screen p-4 font-sans">
+    <main class="w-full max-w-md">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-poultrix-green mb-2">Poultrix</h1>
+            <p class="text-gray-600">Poultry Farm Management System</p>
         </header>
-        <section class="container-2">
-          <a href="#login" class="button" role="button" aria-label="Back to Login">
-            <span class="icon" aria-hidden="true">
-              <img class="vector" src="img/image.svg" alt="" /> <img class="img" src="img/vector-3.svg" alt="" />
-            </span>
-            <span class="text-wrapper-2">Back to Login</span>
-          </a>
-          <div class="container-3">
-            <div class="container-4">
-              <div class="icon-wrapper">
-                <div class="icon-2" aria-hidden="true">
-                  <img class="vector-2" src="img/vector-2.svg" alt="" />
-                  <img class="vector-3" src="img/vector.svg" alt="" />
+
+        <section class="relative bg-white p-8 pt-16 rounded-2xl shadow-lg">
+            
+            <a href="login.html" class="absolute top-6 left-6 flex items-center gap-2 text-gray-600 hover:text-poultrix-green font-semibold transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                <span>Back to Login</span>
+            </a>
+            
+            <div class="text-center">
+                <div class="inline-block p-4 bg-green-100 rounded-full mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-poultrix-green" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
                 </div>
-              </div>
-              <h2 class="div-wrapper"><span class="text-wrapper-3">Check Your Email</span></h2>
-              <p class="we-ve-sent-a-digit-wrapper">
-                <span class="we-ve-sent-a-digit">We've sent a 6-digit verification code to</span>
-              </p>
-              <p class="paragraph-2"><span class="text-wrapper-4">elizagalang.28@gmail.com</span></p>
+                
+                <h2 class="text-2xl font-semibold text-gray-800">Check Your Email</h2>
+                <p class="text-gray-600 mt-2">
+                    We've sent a 6-digit verification code to
+                </p>
+                <p class="font-semibold text-gray-800 mt-1" id="user-email-display">your.email@example.com</p>
             </div>
-            <form class="container-5" action="#" method="post">
-              <label class="primitive-label" for="verification-code"
-                ><span class="text-wrapper-5">Verification Code</span></label
-              >
-              <input
-                type="text"
-                id="verification-code"
-                name="verification-code"
-                class="input"
-                placeholder="Enter 6-digit code"
-                maxlength="6"
-                pattern="[0-9]{6}"
-                inputmode="numeric"
-                required
-                aria-required="true"
-                aria-describedby="code-description"
-              />
-              <span id="code-description" class="visually-hidden"
-                >Enter the 6-digit verification code sent to your email</span
-              >
-              <button type="submit" class="button-2"><span class="text-wrapper-7">Verify Code</span></button>
+            
+            <form class="mt-8 space-y-4" action="reset-password.html">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1" for="verification-code">Verification Code</label>
+                    <input class="w-full px-4 py-2 text-center text-lg tracking-widest border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" placeholder="------" type="text" id="verification-code" maxlength="6" required/>
+                </div>
+                <button type="submit" class="w-full py-3 bg-poultrix-green text-white font-semibold rounded-lg hover:bg-green-600 transition-colors">
+                    Verify Code
+                </button>
             </form>
-            <div class="paragraph-3">
-              <span class="didn-t-receive-the">Didn't receive the code?</span>
-              <button type="button" class="button-3"><span class="text-wrapper-8">Send again</span></button>
+
+            <div class="text-center text-sm mt-6">
+                <span class="text-gray-600">Didn't receive the code?</span>
+                <a href="forgot-password.html" class="font-semibold text-poultrix-green hover:underline ml-1">Send again</a>
             </div>
-          </div>
         </section>
-        <nav class="container-6" aria-label="Progress indicator">
-          <div
-            class="container-7"
-            role="progressbar"
-            aria-valuenow="1"
-            aria-valuemin="1"
-            aria-valuemax="4"
-            aria-label="Step 1 of 4"
-          ></div>
-          <div
-            class="container-8"
-            role="progressbar"
-            aria-valuenow="2"
-            aria-valuemin="1"
-            aria-valuemax="4"
-            aria-label="Step 2 of 4"
-          ></div>
-          <div
-            class="container-9"
-            role="progressbar"
-            aria-valuenow="3"
-            aria-valuemin="1"
-            aria-valuemax="4"
-            aria-label="Step 3 of 4"
-          ></div>
-          <div
-            class="container-9"
-            role="progressbar"
-            aria-valuenow="4"
-            aria-valuemin="1"
-            aria-valuemax="4"
-            aria-label="Step 4 of 4"
-          ></div>
+
+        <nav class="flex gap-2 w-1/2 mx-auto mt-8">
+            <div class="h-2 flex-1 bg-poultrix-green rounded-full"></div>
+            <div class="h-2 flex-1 bg-poultrix-green rounded-full"></div>
+            <div class="h-2 flex-1 bg-gray-200 rounded-full"></div>
+            <div class="h-2 flex-1 bg-gray-200 rounded-full"></div>
         </nav>
-      </div>
     </main>
-  </body>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const queryString = window.location.search;
+            const urlParams = new URLSearchParams(queryString);
+            const email = urlParams.get('email');
+            const emailDisplay = document.getElementById('user-email-display');
+
+            if (email) {
+                emailDisplay.textContent = email;
+            } else {
+                emailDisplay.textContent = "your email address.";
+            }
+        });
+    </script>
+</body>
 </html>

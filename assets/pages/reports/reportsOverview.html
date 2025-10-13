@@ -1,158 +1,177 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Poultrix - Reports & Analytics</title>
-    <link rel="stylesheet" href="globals.css" />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-
-  <body class="app-body">
-    <div class="layout">
-      <div id="sidebar-placeholder"></div>
-      <div id="navbar-container"></div>
-
-      <main class="main-content">
-
-        <div class="overview-section">
-          <div class="section-header">
-            <div>
-              <h3 class="section-title">Reports & Analytics</h3>
-              <p class="section-desc">
-                Generate and view farm performance reports
-              </p>
-            </div>
-            <div class="section-actions">
-              <select class="select-input">
-                <option>Monthly</option>
-                <option>Weekly</option>
-                <option>Quarterly</option>
-                <option>Yearly</option>
-              </select>
-              <button class="btn-primary small">📊 Generate Report</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="tabs">
-          <button class="tab active">Overview</button>
-          <button class="tab">Production</button>
-          <button class="tab">Financial</button>
-          <button class="tab">Health</button>
-          <button class="tab">Archived</button>
-          <button class="tab">Automation</button>
-        </div>
-
-        <div class="reports-grid">
-          <div class="report-card">
-            <div class="report-icon green">📊</div>
-            <div class="report-date">📅 2024-01-16</div>
-            <h4 class="report-title">Production Report</h4>
-            <p class="report-desc">
-              Egg production, mortality rates, and flock performance
-            </p>
-            <button class="btn-primary full">Generate Report</button>
-          </div>
-
-          <div class="report-card">
-            <div class="report-icon blue">💰</div>
-            <div class="report-date">📅 2024-01-15</div>
-            <h4 class="report-title">Financial Report</h4>
-            <p class="report-desc">
-              Sales, expenses, profit/loss statements
-            </p>
-            <button class="btn-primary full">Generate Report</button>
-          </div>
-
-          <div class="report-card">
-            <div class="report-icon purple">📈</div>
-            <div class="report-date">📅 2024-01-14</div>
-            <h4 class="report-title">Health Report</h4>
-            <p class="report-desc">
-              Vaccination records, treatments, and health trends
-            </p>
-            <button class="btn-primary full">Generate Report</button>
-          </div>
-        </div>
-
-        <div class="recent-section">
-          <div class="recent-header">
-            <h3 class="recent-title">Recent Reports</h3>
-            <button class="btn-link">View All</button>
-          </div>
-
-          <div class="recent-list">
-            <div class="recent-item">
-              <div class="recent-icon">📄</div>
-              <div class="recent-details">
-                <p class="recent-name">January 2024 Production Summary</p>
-                <p class="recent-meta">Production • Monthly • 2.4 MB</p>
-              </div>
-              <span class="badge success">Ready</span>
-              <button class="icon-btn">⬇</button>
-              <button class="icon-btn">🗑️</button>
-            </div>
-
-            <div class="recent-item">
-              <div class="recent-icon">📄</div>
-              <div class="recent-details">
-                <p class="recent-name">Q4 2023 Financial Analysis</p>
-                <p class="recent-meta">Financial • Quarterly • 1.8 MB</p>
-              </div>
-              <span class="badge success">Ready</span>
-              <button class="icon-btn">⬇</button>
-              <button class="icon-btn">🗑️</button>
-            </div>
-
-            <div class="recent-item">
-              <div class="recent-icon">📄</div>
-              <div class="recent-details">
-                <p class="recent-name">Weekly Health Summary - Week 3</p>
-                <p class="recent-meta">Health • Weekly • 856 KB</p>
-              </div>
-              <span class="badge success">Ready</span>
-              <button class="icon-btn">⬇</button>
-              <button class="icon-btn">🗑️</button>
-            </div>
-
-            <div class="recent-item">
-              <div class="recent-icon">📄</div>
-              <div class="recent-details">
-                <p class="recent-name">December 2023 Inventory Report</p>
-                <p class="recent-meta">Inventory • Monthly • 1.2 MB</p>
-              </div>
-              <span class="badge success">Ready</span>
-              <button class="icon-btn">⬇</button>
-              <button class="icon-btn">🗑️</button>
-            </div>
-          </div>
-        </div>
-      </main>
-    </div>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
     <script>
-      window.addEventListener('DOMContentLoaded', function() {
-        fetch('/assets/templates/components/sidebar.html')
-          .then(response => response.text())
-          .then(html => {
-            document.getElementById('sidebar-placeholder').innerHTML = html;
-          })
-          .catch(error => console.error('Error loading sidebar:', error));
-      });
-
-      function loadNavbar(title, role) {
-      fetch("/assets/templates/components/navbar.html")
-      .then(response => response.text())
-      .then(data => {
-        document.getElementById("navbar-container").innerHTML = data;
-        document.getElementById("page-title").textContent = title;
-        document.getElementById("user-role").textContent = `Role: ${role}`;
-      })
-      .catch(err => console.error("Failed to load navbar:", err));
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { 'sans': ['Inter', 'sans-serif'] },
+            colors: {
+              'poultrix-green': '#10B981',
+              'poultrix-sidebar': '#F0FDF4',
+              'poultrix-content-bg': '#F9FAFB',
+            }
+          }
+        }
       }
-
-      const userRole = sessionStorage.getItem("userRole") || "Farm Worker";
-      loadNavbar("Reports & Analytics", userRole);
     </script>
-  </body>
+</head>
+
+<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
+    <div id="sidebar-placeholder"></div>
+    
+    <div class="flex-1 flex flex-col h-screen">
+        <div id="navbar-container"></div>
+        
+        <main class="flex-1 p-6 overflow-y-auto">
+
+            <div class="flex justify-between items-start mb-6">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900">Reports & Analytics</h1>
+                    <p class="text-gray-500 mt-1">Generate and view farm performance reports</p>
+                </div>
+                <div class="flex gap-3 items-center">
+                    <select onchange="console.log('Action: Changed Report Period')" class="text-sm border border-gray-300 rounded-lg bg-gray-50 px-3 py-2 focus:outline-none focus:ring-1 focus:ring-poultrix-green">
+                        <option>Monthly</option>
+                        <option>Weekly</option>
+                        <option>Quarterly</option>
+                        <option>Yearly</option>
+                    </select>
+                    <button onclick="console.log('Action: Generate Report')" class="text-sm font-semibold text-white bg-poultrix-green px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                        📊 Generate Report
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-4 border-b border-gray-200">
+                <nav class="flex gap-6 -mb-px">
+                    <button class="py-4 px-1 border-b-2 border-poultrix-green text-poultrix-green font-semibold text-sm">Overview</button>
+                    <button onclick="console.log('Action: Switch to Production Reports')" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Production</button>
+                    <button onclick="console.log('Action: Switch to Financial Reports')" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Financial</button>
+                    <button onclick="console.log('Action: Switch to Health Reports')" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Health</button>
+                    <button onclick="console.log('Action: Switch to Archived Reports')" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Archived</button>
+                    <button onclick="console.log('Action: Switch to Automation Settings')" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Automation</button>
+                </nav>
+            </div>
+
+            <div class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-10 h-10 flex items-center justify-center bg-green-100 rounded-full text-2xl">📊</div>
+                            <span class="text-xs text-gray-500">📅 2024-01-16</span>
+                        </div>
+                        <h4 class="text-lg font-semibold text-gray-900 mb-2">Production Report</h4>
+                        <p class="text-sm text-gray-500 mb-4">Egg production, mortality rates, and flock performance</p>
+                    </div>
+                    <button onclick="console.log('Action: Generate Production Report')" class="w-full py-2 bg-poultrix-green text-white font-semibold rounded-lg hover:bg-green-700 transition-colors">Generate Report</button>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-10 h-10 flex items-center justify-center bg-blue-100 rounded-full text-2xl">💰</div>
+                            <span class="text-xs text-gray-500">📅 2024-01-15</span>
+                        </div>
+                        <h4 class="text-lg font-semibold text-gray-900 mb-2">Financial Report</h4>
+                        <p class="text-sm text-gray-500 mb-4">Sales, expenses, profit/loss statements</p>
+                    </div>
+                    <button onclick="console.log('Action: Generate Financial Report')" class="w-full py-2 bg-poultrix-green text-white font-semibold rounded-lg hover:bg-green-700 transition-colors">Generate Report</button>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-10 h-10 flex items-center justify-center bg-purple-100 rounded-full text-2xl">📈</div>
+                            <span class="text-xs text-gray-500">📅 2024-01-14</span>
+                        </div>
+                        <h4 class="text-lg font-semibold text-gray-900 mb-2">Health Report</h4>
+                        <p class="text-sm text-gray-500 mb-4">Vaccination records, treatments, and health trends</p>
+                    </div>
+                    <button onclick="console.log('Action: Generate Health Report')" class="w-full py-2 bg-poultrix-green text-white font-semibold rounded-lg hover:bg-green-700 transition-colors">Generate Report</button>
+                </div>
+            </div>
+
+            <div class="mt-10">
+                <div class="flex justify-between items-center border-b border-gray-200 pb-3 mb-4">
+                    <h3 class="text-xl font-semibold text-gray-800">Recent Reports</h3>
+                    <button onclick="console.log('Action: View All Recent Reports')" class="text-sm font-semibold text-poultrix-green hover:text-green-700">View All</button>
+                </div>
+
+                <div class="space-y-3">
+                    
+                    <div class="flex justify-between items-center bg-white p-4 rounded-xl border border-gray-200 hover:shadow-md transition-shadow">
+                        <div class="flex items-center gap-4 flex-1">
+                            <div class="text-2xl text-gray-600">📄</div>
+                            <div>
+                                <p class="font-medium text-gray-800">January 2024 Production Summary</p>
+                                <p class="text-xs text-gray-500">Production • Monthly • 2.4 MB</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-green-100 text-poultrix-green">Ready</span>
+                            <button onclick="console.log('Action: Download Jan Prod Report')" class="w-8 h-8 flex items-center justify-center rounded-full text-lg text-gray-500 hover:bg-gray-100" title="Download">⬇</button>
+                            <button onclick="console.log('Action: Delete Jan Prod Report')" class="w-8 h-8 flex items-center justify-center rounded-full text-lg text-red-500 hover:bg-red-100" title="Delete">🗑️</button>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center bg-white p-4 rounded-xl border border-gray-200 hover:shadow-md transition-shadow">
+                        <div class="flex items-center gap-4 flex-1">
+                            <div class="text-2xl text-gray-600">📄</div>
+                            <div>
+                                <p class="font-medium text-gray-800">Q4 2023 Financial Analysis</p>
+                                <p class="text-xs text-gray-500">Financial • Quarterly • 1.8 MB</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-green-100 text-poultrix-green">Ready</span>
+                            <button onclick="console.log('Action: Download Q4 Financial Report')" class="w-8 h-8 flex items-center justify-center rounded-full text-lg text-gray-500 hover:bg-gray-100" title="Download">⬇</button>
+                            <button onclick="console.log('Action: Delete Q4 Financial Report')" class="w-8 h-8 flex items-center justify-center rounded-full text-lg text-red-500 hover:bg-red-100" title="Delete">🗑️</button>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center bg-white p-4 rounded-xl border border-gray-200 hover:shadow-md transition-shadow">
+                        <div class="flex items-center gap-4 flex-1">
+                            <div class="text-2xl text-gray-600">📄</div>
+                            <div>
+                                <p class="font-medium text-gray-800">Weekly Health Summary - Week 3</p>
+                                <p class="text-xs text-gray-500">Health • Weekly • 856 KB</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-green-100 text-poultrix-green">Ready</span>
+                            <button onclick="console.log('Action: Download Weekly Health Report')" class="w-8 h-8 flex items-center justify-center rounded-full text-lg text-gray-500 hover:bg-gray-100" title="Download">⬇</button>
+                            <button onclick="console.log('Action: Delete Weekly Health Report')" class="w-8 h-8 flex items-center justify-center rounded-full text-lg text-red-500 hover:bg-red-100" title="Delete">🗑️</button>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center bg-white p-4 rounded-xl border border-gray-200 hover:shadow-md transition-shadow">
+                        <div class="flex items-center gap-4 flex-1">
+                            <div class="text-2xl text-gray-600">📄</div>
+                            <div>
+                                <p class="font-medium text-gray-800">December 2023 Inventory Report</p>
+                                <p class="text-xs text-gray-500">Inventory • Monthly • 1.2 MB</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-green-100 text-poultrix-green">Ready</span>
+                            <button onclick="console.log('Action: Download Inventory Report')" class="w-8 h-8 flex items-center justify-center rounded-full text-lg text-gray-500 hover:bg-gray-100" title="Download">⬇</button>
+                            <button onclick="console.log('Action: Delete Inventory Report')" class="w-8 h-8 flex items-center justify-center rounded-full text-lg text-red-500 hover:bg-red-100" title="Delete">🗑️</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="../dashboard/app.js"></script>
+</body>
 </html>

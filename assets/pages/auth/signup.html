@@ -1,140 +1,97 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta charset="utf-8" />
-    <title>Poultrix - Poultry Farm Management System</title>
-    <link rel="stylesheet" href="globals.css" />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <main class="login-page">
+    <title>Poultrix - Sign Up</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'poultrix-green': '#059669',
+              'poultrix-light-green': '#F0FDF4', 
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-poultrix-light-green flex items-center justify-center min-h-screen p-4 font-sans">
+    <main class="login-page w-full max-w-sm">
       <section class="auth-screen">
-        <header class="container">
-          <h1 class="heading"><span class="text-wrapper">Poultrix</span></h1>
-          <p class="paragraph"><span class="div">Poultry Farm Management System</span></p>
+        <header class="text-center mb-8">
+          <h1 class="text-4xl font-bold text-poultrix-green mb-2">Poultrix</h1>
+          <p class="text-gray-600">Poultry Farm Management System</p>
         </header>
-        <div class="container-2">
-          <nav class="container-3" role="tablist" aria-label="Authentication mode">
-            <button
-              class="button"
-              role="tab"
-              aria-selected="false"
-              aria-controls="login-panel"
-              id="login-tab"
-              type="button"
-            >
-              <span class="text-wrapper-2">Login</span>
-            </button>
-            <button
-              class="div-wrapper"
-              role="tab"
-              aria-selected="true"
-              aria-controls="signup-panel"
-              id="signup-tab"
-              type="button"
-            >
-              <span class="text-wrapper-3">Sign Up</span>
-            </button>
+
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+          <nav class="flex bg-gray-100 rounded-lg p-1 mb-6">
+            <a href="login.html" class="flex-1 py-2 px-4 text-center rounded-md text-gray-500 hover:text-gray-700 transition-colors">
+              Login
+            </a>
+            <a href="signup.html" class="flex-1 py-2 px-4 text-center rounded-md bg-white shadow text-poultrix-green font-semibold">
+              Sign Up
+            </a>
           </nav>
-          <form class="form" role="tabpanel" id="signup-panel" aria-labelledby="signup-tab" novalidate>
-            <div class="container-4">
-              <div class="div-2"><label class="text-wrapper-4" for="input-1">Full Name</label></div>
-              <input
-                class="input"
-                placeholder="Enter your full name"
-                type="text"
-                id="input-1"
-                name="fullname"
-                required
-                aria-required="true"
-                autocomplete="name"
-              />
+
+          <form class="space-y-4" novalidate>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1" for="fullname">Full Name</label>
+              <input class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" placeholder="Enter your full name" type="text" id="fullname"/>
             </div>
-            <div class="container-5">
-              <div class="div-2"><label class="text-wrapper-4" for="input-2">Email</label></div>
-              <input
-                class="input"
-                placeholder="Enter your email"
-                type="email"
-                id="input-2"
-                name="email"
-                required
-                aria-required="true"
-                autocomplete="email"
-              />
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1" for="email">Email</label>
+              <input class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" placeholder="Enter your email" type="email" id="email"/>
             </div>
-            <div class="container-6">
-              <div class="div-2"><label class="text-wrapper-4" for="gender-select">Gender</label></div>
-              <div class="primitive-button-wrapper">
-                <select class="primitive-button" id="gender-select" name="gender" required aria-required="true">
-                  <option value="" disabled selected>Select gender</option>
-                  <option value="male">Male</option>
-                  <option value="female">Female</option>
-                  <option value="other">Other</option>
-                  <option value="prefer-not-to-say">Prefer not to say</option>
-                </select>
-                <span class="icon" aria-hidden="true"><img class="vector" src="img/vector-2.svg" alt="" /></span>
+            <div class="relative">
+              <label class="block text-sm font-medium text-gray-700 mb-1" for="gender">Gender</label>
+              <select class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 appearance-none focus:outline-none focus:ring-2 focus:ring-poultrix-green" id="gender">
+                <option value="" disabled selected>Select gender</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+                <option value="pns">Prefer not to say</option>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-0 top-6 flex items-center px-2 text-gray-700">
+                <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
               </div>
             </div>
-            <div class="container-7">
-              <div class="div-2"><label class="text-wrapper-4" for="address-input">Address</label></div>
-              <textarea
-                class="input-2"
-                placeholder="Enter your address"
-                id="address-input"
-                name="address"
-                rows="2"
-                required
-                aria-required="true"
-                autocomplete="street-address"
-              ></textarea>
+             <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1" for="address">Address</label>
+              <input class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" placeholder="Enter your address" type="text" id="address"/>
             </div>
-            <div class="container-8">
-              <div class="div-2"><label class="text-wrapper-4" for="role-select">Role</label></div>
-              <div class="primitive-button-wrapper">
-                <select
-                  class="primitive-button primitive-button-role"
-                  id="role-select"
-                  name="role"
-                  required
-                  aria-required="true"
-                >
-                  <option value="" disabled selected>Select your role</option>
-                  <option value="farm-owner">Farm Owner</option>
-                  <option value="manager">Manager</option>
-                  <option value="worker">Worker</option>
-                  <option value="veterinarian">Veterinarian</option>
-                </select>
-                <span class="icon" aria-hidden="true"><img class="vector" src="img/image.svg" alt="" /></span>
+            <div class="relative">
+              <label class="block text-sm font-medium text-gray-700 mb-1" for="role">Role</label>
+              <select class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 appearance-none focus:outline-none focus:ring-2 focus:ring-poultrix-green" id="role">
+                <option value="" disabled selected>Select your role</option>
+                <option value="owner">Farm Owner</option>
+                <option value="manager">Farm Manager</option>
+                <option value="worker">Farm Worker</option>
+                <option value="vet">Veterinarian</option>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-0 top-6 flex items-center px-2 text-gray-700">
+                <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
               </div>
             </div>
-            <div class="container-9">
-              <div class="div-2"><label class="text-wrapper-4" for="password-input">Password</label></div>
-              <div class="container-10">
-                <input
-                  class="input-3"
-                  placeholder="Create a password"
-                  type="password"
-                  id="password-input"
-                  name="password"
-                  required
-                  aria-required="true"
-                  autocomplete="new-password"
-                  aria-describedby="password-toggle"
-                />
-                <button class="icon-wrapper" type="button" aria-label="Toggle password visibility" id="password-toggle">
-                  <span class="div-2" aria-hidden="true">
-                    <img class="img" src="img/vector-3.svg" alt="" />
-                    <img class="vector-2" src="img/vector.svg" alt="" />
-                  </span>
-                </button>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1" for="password">Password</label>
+              <div class="relative">
+                <input class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 pr-10 focus:outline-none focus:ring-2 focus:ring-poultrix-green" placeholder="Create a password" type="password" id="password"/>
+                <div class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                </div>
               </div>
             </div>
-            <button class="button-2" type="submit"><span class="text-wrapper-7">Create Account</span></button>
+            <button class="w-full py-3 mt-4 bg-poultrix-green text-white font-semibold rounded-lg hover:bg-green-600 transition-colors" type="submit">
+              Create Account
+            </button>
           </form>
         </div>
       </section>
     </main>
-  </body>
+</body>
 </html>

@@ -1,198 +1,151 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Poultrix - Inventory Management</title>
-    <link rel="stylesheet" href="globals.css" />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <main class="dashboard-page">
-      
-      <div id="sidebar-placeholder"></div>
-      <div id="navbar-container"></div>
-
-      <section class="main-content">
-
-        <div class="page-header">
-          <h2>Inventory Management</h2>
-          <p>Monitor stock levels and manage farm supplies</p>
-        </div>
-
-        <div class="summary-cards">
-          <div class="summary-card">
-            <div class="icon">📦</div>
-            <div>
-              <h3>Total Items</h3>
-              <p>5</p>
-            </div>
-          </div>
-          <div class="summary-card">
-            <div class="icon">📈</div>
-            <div>
-              <h3>Good Stock</h3>
-              <p>3</p>
-            </div>
-          </div>
-          <div class="summary-card">
-            <div class="icon">⚠️</div>
-            <div>
-              <h3>Low Stock</h3>
-              <p>1</p>
-            </div>
-          </div>
-          <div class="summary-card">
-            <div class="icon">❗</div>
-            <div>
-              <h3>Critical</h3>
-              <p>1</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="tab-bar">
-          <button class="tab active">Current Stock</button>
-          <button class="tab">Stock Transactions</button>
-          <button class="tab">Stock Alerts</button>
-        </div>
-
-        <div class="actions">
-          <button class="add-item-btn">+ Add New Item</button>
-        </div>
-
-        <section class="inventory-list">
-
-          <div class="inventory-card">
-            <div class="item-info">
-              <div class="item-icon">📦</div>
-              <div class="item-details">
-                <div class="item-title">Layer Feed - Protein 16%</div>
-                <div class="item-sub">Feed • Farm Supply Co.</div>
-              </div>
-            </div>
-            <div class="item-stock">
-              <span class="stock-value">520</span>
-              <span class="unit">kg</span>
-              <div class="progress good"></div>
-              <div class="range">Min: 200 | Max: 1000</div>
-            </div>
-            <div class="item-status">
-              <span class="status good">Good</span>
-              <div class="updated">Updated: 2024-01-16</div>
-            </div>
-            <button class="update-btn">Update Stock</button>
-          </div>
-
-          <div class="inventory-card">
-            <div class="item-info">
-              <div class="item-icon">📦</div>
-              <div class="item-details">
-                <div class="item-title">Broiler Starter Feed</div>
-                <div class="item-sub">Feed • Feed Masters Inc.</div>
-              </div>
-            </div>
-            <div class="item-stock">
-              <span class="stock-value">150</span>
-              <span class="unit">kg</span>
-              <div class="progress low"></div>
-              <div class="range">Min: 200 | Max: 800</div>
-            </div>
-            <div class="item-status">
-              <span class="status low">Low</span>
-              <div class="updated">Updated: 2024-01-15</div>
-            </div>
-            <button class="update-btn">Update Stock</button>
-          </div>
-
-          <div class="inventory-card">
-            <div class="item-info">
-              <div class="item-icon">📦</div>
-              <div class="item-details">
-                <div class="item-title">Antibiotics - Amoxicillin</div>
-                <div class="item-sub">Medicine • Vet Supplies Ltd.</div>
-              </div>
-            </div>
-            <div class="item-stock">
-              <span class="stock-value">120</span>
-              <span class="unit">units</span>
-              <div class="progress good"></div>
-              <div class="range">Min: 50 | Max: 200</div>
-            </div>
-            <div class="item-status">
-              <span class="status good">Good</span>
-              <div class="updated">Updated: 2024-01-14</div>
-            </div>
-            <button class="update-btn">Update Stock</button>
-          </div>
-
-          <div class="inventory-card">
-            <div class="item-info">
-              <div class="item-icon">📦</div>
-              <div class="item-details">
-                <div class="item-title">Vitamins & Minerals</div>
-                <div class="item-sub">Supplements • Health Plus Co.</div>
-              </div>
-            </div>
-            <div class="item-stock">
-              <span class="stock-value">45</span>
-              <span class="unit">bottles</span>
-              <div class="progress good"></div>
-              <div class="range">Min: 20 | Max: 100</div>
-            </div>
-            <div class="item-status">
-              <span class="status good">Good</span>
-              <div class="updated">Updated: 2024-01-16</div>
-            </div>
-            <button class="update-btn">Update Stock</button>
-          </div>
-
-          <div class="inventory-card">
-            <div class="item-info">
-              <div class="item-icon">📦</div>
-              <div class="item-details">
-                <div class="item-title">Disinfectant</div>
-                <div class="item-sub">Cleaning • Clean Farm Ltd.</div>
-              </div>
-            </div>
-            <div class="item-stock">
-              <span class="stock-value">8</span>
-              <span class="unit">liters</span>
-              <div class="progress critical"></div>
-              <div class="range">Min: 10 | Max: 50</div>
-            </div>
-            <div class="item-status">
-              <span class="status critical">Critical</span>
-              <div class="updated">Updated: 2024-01-12</div>
-            </div>
-            <button class="update-btn">Update Stock</button>
-          </div>
-        </section>
-      </section>
-    </main>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
     <script>
-      window.addEventListener('DOMContentLoaded', function() {
-        fetch('/assets/templates/components/sidebar.html')
-          .then(response => response.text())
-          .then(html => {
-            document.getElementById('sidebar-placeholder').innerHTML = html;
-          })
-          .catch(error => console.error('Error loading sidebar:', error));
-      });
-
-      function loadNavbar(title, role) {
-      fetch("/assets/templates/components/navbar.html")
-      .then(response => response.text())
-      .then(data => {
-        document.getElementById("navbar-container").innerHTML = data;
-        document.getElementById("page-title").textContent = title;
-        document.getElementById("user-role").textContent = `Role: ${role}`;
-      })
-      .catch(err => console.error("Failed to load navbar:", err));
-    }
-
-      const userRole = sessionStorage.getItem("userRole") || "Farm Worker";
-      loadNavbar("Inventory Management", userRole);
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { 'sans': ['Inter', 'sans-serif'] },
+            colors: {
+              'poultrix-green': '#10B981',
+              'poultrix-sidebar': '#F0FDF4',
+              'poultrix-content-bg': '#F9FAFB',
+              'status-good': '#10B981', // green-500
+              'status-low': '#F59E0B',  // amber-500
+              'status-critical': '#EF4444', // red-500
+            }
+          }
+        }
+      }
     </script>
-  </body>
-</html>
+</head>
+
+<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
+    <div id="sidebar-placeholder"></div>
+
+    <div class="flex-1 flex flex-col h-screen">
+        <div id="navbar-container"></div>
+        
+        <main class="flex-1 p-6 overflow-y-auto">
+            
+            <div class="flex justify-between items-start mb-6">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900">Inventory Management</h1>
+                    <p class="text-gray-500 mt-1">Monitor stock levels and manage farm supplies</p>
+                </div>
+                <button onclick="console.log('Action: Open Add New Item Modal')" class="flex items-center gap-2 text-sm font-semibold text-white bg-poultrix-green px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                    <span>+</span>
+                    <span>Add New Item</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-gray-100 rounded-full text-xl">📦</div>
+                    <div>
+                        <h3 class="text-sm text-gray-500 font-medium">Total Items</h3>
+                        <p class="text-2xl font-bold text-gray-900">5</p>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-green-100 rounded-full text-xl">📈</div>
+                    <div>
+                        <h3 class="text-sm text-gray-500 font-medium">Good Stock</h3>
+                        <p class="text-2xl font-bold text-green-600">3</p>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-yellow-100 rounded-full text-xl">⚠️</div>
+                    <div>
+                        <h3 class="text-sm text-gray-500 font-medium">Low Stock</h3>
+                        <p class="text-2xl font-bold text-yellow-600">1</p>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-red-100 rounded-full text-xl">❗</div>
+                    <div>
+                        <h3 class="text-sm text-gray-500 font-medium">Critical</h3>
+                        <p class="text-2xl font-bold text-red-600">1</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 border-b border-gray-200">
+                <nav class="flex gap-6 -mb-px">
+                    <button class="py-4 px-1 border-b-2 border-poultrix-green text-poultrix-green font-semibold text-sm">Current Stock</button>
+                    <button onclick="console.log('Action: Switch to Stock Transactions')" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Stock Transactions</button>
+                    <button onclick="console.log('Action: Switch to Stock Alerts')" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Stock Alerts</button>
+                </nav>
+            </div>
+
+            <section class="mt-6 space-y-4">
+                
+                <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm grid grid-cols-1 md:grid-cols-5 gap-4 items-center">
+                    <div class="md:col-span-2 flex items-center gap-4">
+                        <div class="p-3 bg-gray-100 rounded-lg text-lg">📦</div>
+                        <div>
+                            <div class="font-semibold text-gray-900">Layer Feed - Protein 16%</div>
+                            <div class="text-xs text-gray-500">Feed • Farm Supply Co.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col text-sm">
+                        <span class="font-bold text-lg text-gray-800" id="stock-value-1">520 kg</span>
+                        <div class="h-1 bg-gray-200 rounded-full mt-1">
+                             <div class="h-full bg-poultrix-green rounded-full" style="width: 52%;"></div>
+                        </div>
+                        <div class="text-xs text-gray-400 mt-1">Min: 200 | Max: 1000</div>
+                    </div>
+                    
+                    <div class="flex flex-col items-start md:items-center text-sm">
+                        <span class="px-3 py-1 text-xs font-semibold rounded-full bg-green-100 text-status-good">Good</span>
+                        <div class="text-xs text-gray-400 mt-1">Updated: 2024-01-16</div>
+                    </div>
+                    
+                    <button onclick="console.log('Action: Update Stock for Layer Feed')" class="w-full md:w-auto px-4 py-2 text-sm font-semibold text-white bg-poultrix-green rounded-lg hover:bg-green-700 transition-colors">Update Stock</button>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm grid grid-cols-1 md:grid-cols-5 gap-4 items-center">
+                    <div class="md:col-span-2 flex items-center gap-4">
+                        <div class="p-3 bg-gray-100 rounded-lg text-lg">📦</div>
+                        <div>
+                            <div class="font-semibold text-gray-900">Broiler Starter Feed</div>
+                            <div class="text-xs text-gray-500">Feed • Feed Masters Inc.</div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col text-sm">
+                        <span class="font-bold text-lg text-gray-800" id="stock-value-2">150 kg</span>
+                        <div class="h-1 bg-gray-200 rounded-full mt-1">
+                             <div class="h-full bg-status-low rounded-full" style="width: 18.75%;"></div>
+                        </div>
+                        <div class="text-xs text-gray-400 mt-1">Min: 200 | Max: 800</div>
+                    </div>
+                    <div class="flex flex-col items-start md:items-center text-sm">
+                        <span class="px-3 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-status-low">Low</span>
+                        <div class="text-xs text-gray-400 mt-1">Updated: 2024-01-15</div>
+                    </div>
+                    <button onclick="console.log('Action: Update Stock for Broiler Feed')" class="w-full md:w-auto px-4 py-2 text-sm font-semibold text-white bg-poultrix-green rounded-lg hover:bg-green-700 transition-colors">Update Stock</button>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm grid grid-cols-1 md:grid-cols-5 gap-4 items-center">
+                    <div class="md:col-span-2 flex items-center gap-4">
+                        <div class="p-3 bg-gray-100 rounded-lg text-lg">📦</div>
+                        <div>
+                            <div class="font-semibold text-gray-900">Antibiotics - Amoxicillin</div>
+                            <div class="text-xs text-gray-500">Medicine • Vet Supplies Ltd.</div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col text-sm">
+                        <span class="font-bold text-lg text-gray-800" id="stock-value-3">120 units</span>
+                        <div class="h-1 bg-gray-200 rounded-full mt-1">
+                             <div class="h-full bg-poultrix-green rounded-full" style="width: 60%;"></div>
+                        </div>
+                        <div class="text-xs text-gray-400 mt-1">Min: 50 | Max: 200</div>
+                    </div>

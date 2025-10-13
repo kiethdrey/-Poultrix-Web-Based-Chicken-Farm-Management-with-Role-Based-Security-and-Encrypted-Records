@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Poultrix</title>
+
+    <!-- Tailwind Play CDN: quick way to enable Tailwind across the project.
+             For production, switch to a proper build (tailwind CLI / PostCSS) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Optional: customize Tailwind tokens project-wide
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1d4ed8'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Small utility to make the demo full height */
+        html,body,#app { height: 100%; }
+    </style>
+</head>
+<body class="antialiased bg-gray-50 text-gray-800">
+    <div id="app" class="min-h-full flex flex-col">
+        <header class="bg-white shadow">
+            <div class="max-w-7xl mx-auto py-4 px-6 sm:px-8 flex items-center justify-between">
+                <h1 class="text-xl font-semibold text-primary">Poultrix</h1>
+                <nav class="space-x-4">
+                    <a href="#" class="text-sm text-gray-600 hover:text-primary">Dashboard</a>
+                    <a href="#" class="text-sm text-gray-600 hover:text-primary">Flocks</a>
+                    <a href="#" class="text-sm text-gray-600 hover:text-primary">Records</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="flex-1 max-w-7xl mx-auto px-6 sm:px-8 py-8 w-full">
+            <section class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <article class="p-6 bg-white rounded-lg shadow-sm">
+                    <h2 class="text-lg font-medium mb-2">Role-Based Access</h2>
+                    <p class="text-sm text-gray-600">Assign roles and permissions to users for secure access control.</p>
+                </article>
+
+                <article class="p-6 bg-white rounded-lg shadow-sm">
+                    <h2 class="text-lg font-medium mb-2">Encrypted Records</h2>
+                    <p class="text-sm text-gray-600">Sensitive farm data is encrypted at rest and in transit.</p>
+                </article>
+
+                <article class="p-6 bg-white rounded-lg shadow-sm">
+                    <h2 class="text-lg font-medium mb-2">Real-time Monitoring</h2>
+                    <p class="text-sm text-gray-600">Live metrics on flock health and environment.</p>
+                </article>
+            </section>
+
+            <section class="mt-8">
+                <div class="bg-gradient-to-r from-primary/10 to-transparent p-6 rounded-lg">
+                    <h3 class="text-md font-semibold mb-2">Getting started</h3>
+                    <p class="text-sm text-gray-600">
+                        This project is using the Tailwind Play CDN for quick setup. For production, install Tailwind and build a single CSS bundle:
+                    </p>
+                    <pre class="mt-4 bg-gray-100 p-3 rounded text-xs text-gray-700 overflow-auto">
+npm init -y
+npm install -D tailwindcss postcss autoprefixer
+npx tailwindcss init -p
+/* create src/input.css with @tailwind base; @tailwind components; @tailwind utilities; */
+npx tailwindcss -i ./src/input.css -o ./dist/styles.css --minify
+                    </pre>
+                </div>
+            </section>
+        </main>
+
+        <footer class="bg-white border-t">
+            <div class="max-w-7xl mx-auto py-4 px-6 sm:px-8 text-sm text-gray-500">
+                © <span id="year"></span> Poultrix — All rights reserved.
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

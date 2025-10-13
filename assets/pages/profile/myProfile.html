@@ -1,116 +1,143 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Poultrix - My Profile</title>
-    <link href="dist/output.css" rel="stylesheet" />
-  </head>
-
-  <body class="flex bg-gray-50 text-gray-800 font-inter">
-    <div id="sidebar-placeholder"></div>
-    <div id="navbar-container"></div>
     
-    <main class="flex-1 p-6 overflow-y-auto">
-
-      <p class="text-gray-500 text-sm mb-6">Manage your personal information and settings</p>
-
-      <div class="grid grid-cols-3 gap-6">
-        
-        <div class="bg-white border border-gray-200 rounded-lg p-6 text-center">
-          <div class="flex flex-col items-center">
-            <div class="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mb-4">
-              <span class="text-3xl text-gray-500">👤</span>
-            </div>
-            <h2 class="text-lg font-semibold text-gray-800">John Smith</h2>
-            <p class="text-sm text-gray-500 mb-2">Member since 2023-06-15</p>
-
-            <p class="text-sm text-gray-600 mb-1">Email: <span class="font-medium">john.smith@poultrix.com</span></p>
-            <p class="text-sm text-gray-600 mb-1">Phone: <span class="font-medium">+1 (555) 123-4567</span></p>
-            <p class="text-sm text-gray-600">Role: <span class="text-green-700 font-medium">Owner</span></p>
-          </div>
-        </div>
-
-        <div class="col-span-2 bg-white border border-gray-200 rounded-lg p-6">
-          
-          <div class="flex border-b border-gray-200 mb-4">
-            <button class="px-4 py-2 border-b-2 border-green-600 font-semibold text-green-700">Personal Info</button>
-            <button class="px-4 py-2 text-gray-500 hover:text-green-700">Security</button>
-            <button class="px-4 py-2 text-gray-500 hover:text-green-700">Notifications</button>
-          </div>
-
-          <h3 class="text-lg font-semibold text-gray-800 mb-4">Personal Information</h3>
-
-          <form class="space-y-4">
-            <div class="grid grid-cols-2 gap-4">
-              <div>
-                <label class="block text-sm text-gray-600 mb-1">First Name</label>
-                <input type="text" value="John" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-gray-50" readonly />
-              </div>
-              <div>
-                <label class="block text-sm text-gray-600 mb-1">Last Name</label>
-                <input type="text" value="Smith" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-gray-50" readonly />
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-sm text-gray-600 mb-1">Email Address</label>
-              <input type="email" value="john.smith@poultrix.com" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-gray-50" readonly />
-            </div>
-
-            <div>
-              <label class="block text-sm text-gray-600 mb-1">Phone Number</label>
-              <input type="text" value="+1 (555) 123-4567" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-gray-50" readonly />
-            </div>
-
-            <div>
-              <label class="block text-sm text-gray-600 mb-1">Address</label>
-              <input type="text" value="123 Farm Road, Rural County, State 12345" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-gray-50" readonly />
-            </div>
-
-            <div>
-              <label class="block text-sm text-gray-600 mb-1">Emergency Contact</label>
-              <input type="text" value="Jane Smith - (555) 987-6543" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-gray-50" readonly />
-            </div>
-
-            <div>
-              <label class="block text-sm text-gray-600 mb-1">Bio</label>
-              <textarea class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-gray-50" rows="3" readonly>
-Experienced farm owner with over 15 years in poultry management. Passionate about sustainable farming practices.
-              </textarea>
-            </div>
-
-            <div class="text-right">
-              <button class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg">Edit Profile</button>
-            </div>
-          </form>
-        </div>
-      </div>
-
-    </main>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
     <script>
-      window.addEventListener('DOMContentLoaded', function() {
-        fetch('/assets/templates/components/sidebar.html')
-          .then(response => response.text())
-          .then(html => {
-            document.getElementById('sidebar-placeholder').innerHTML = html;
-          })
-          .catch(error => console.error('Error loading sidebar:', error));
-      });
-
-      function loadNavbar(title, role) {
-      fetch("/assets/templates/components/navbar.html")
-      .then(response => response.text())
-      .then(data => {
-        document.getElementById("navbar-container").innerHTML = data;
-        document.getElementById("page-title").textContent = title;
-        document.getElementById("user-role").textContent = `Role: ${role}`;
-      })
-      .catch(err => console.error("Failed to load navbar:", err));
-    }
-
-      const userRole = sessionStorage.getItem("userRole") || "Farm Worker";
-      loadNavbar("My Profile", userRole);
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { 'sans': ['Inter', 'sans-serif'] },
+            colors: {
+              'poultrix-green': '#10B981',
+              'poultrix-sidebar': '#F0FDF4',
+              'poultrix-content-bg': '#F9FAFB',
+            }
+          }
+        }
+      }
     </script>
-  </body>
+</head>
+
+<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
+    <div id="sidebar-placeholder"></div>
+    
+    <div class="flex-1 flex flex-col h-screen">
+        <div id="navbar-container"></div>
+        
+        <main class="flex-1 p-6 overflow-y-auto">
+            <h1 class="text-3xl font-bold text-gray-900 mb-1">My Profile</h1>
+            <p class="text-gray-500 text-sm mb-6">Manage your personal information and settings</p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <div class="bg-white border border-gray-200 rounded-xl p-6 text-center">
+                    <div class="flex flex-col items-center">
+                        <div class="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mb-4">
+                            <span class="text-3xl text-gray-500">👤</span>
+                        </div>
+                        <h2 class="text-lg font-semibold text-gray-800" id="profile-name">John Smith</h2>
+                        <p class="text-sm text-gray-500 mb-2">Member since 2023-06-15</p>
+
+                        <p class="text-sm text-gray-600 mb-1">Email: <span class="font-medium" id="profile-email">john.smith@poultrix.com</span></p>
+                        <p class="text-sm text-gray-600 mb-1">Phone: <span class="font-medium" id="profile-phone">+1 (555) 123-4567</span></p>
+                        <p class="text-sm text-gray-600">Role: <span class="text-poultrix-green font-medium" id="profile-role">Owner</span></p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 bg-white border border-gray-200 rounded-xl p-6">
+                    
+                    <div class="flex border-b border-gray-200 -mt-2 -mx-2 mb-6">
+                        <a href="myProfile.html" class="px-4 py-3 border-b-2 border-poultrix-green font-semibold text-poultrix-green text-sm">Personal Info</a>
+                        <a href="securitySettings.html" class="px-4 py-3 border-b-2 border-transparent text-gray-500 hover:text-poultrix-green text-sm">Security</a>
+                        <a href="notifSettings.html" class="px-4 py-3 border-b-2 border-transparent text-gray-500 hover:text-poultrix-green text-sm">Notifications</a>
+                    </div>
+
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Personal Information</h3>
+
+                    <form onsubmit="event.preventDefault(); console.log('Action: Save Profile Edit'); alert('Profile Updated (Simulated)');" class="space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm text-gray-600 mb-1">First Name</label>
+                                <input type="text" value="John" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-gray-50 focus:bg-white focus:border-poultrix-green" id="input-first-name" readonly />
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-600 mb-1">Last Name</label>
+                                <input type="text" value="Smith" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-gray-50 focus:bg-white focus:border-poultrix-green" id="input-last-name" readonly />
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm text-gray-600 mb-1">Email Address</label>
+                            <input type="email" value="john.smith@poultrix.com" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-gray-50" id="input-email" readonly />
+                        </div>
+
+                        <div>
+                            <label class="block text-sm text-gray-600 mb-1">Phone Number</label>
+                            <input type="text" value="+1 (555) 123-4567" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-gray-50 focus:bg-white focus:border-poultrix-green" id="input-phone" readonly />
+                        </div>
+
+                        <div>
+                            <label class="block text-sm text-gray-600 mb-1">Address</label>
+                            <input type="text" value="123 Farm Road, Rural County, State 12345" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-gray-50 focus:bg-white focus:border-poultrix-green" id="input-address" readonly />
+                        </div>
+
+                        <div>
+                            <label class="block text-sm text-gray-600 mb-1">Emergency Contact</label>
+                            <input type="text" value="Jane Smith - (555) 987-6543" class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-gray-50 focus:bg-white focus:border-poultrix-green" id="input-emergency" readonly />
+                        </div>
+
+                        <div>
+                            <label class="block text-sm text-gray-600 mb-1">Bio</label>
+                            <textarea class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-gray-50 focus:bg-white focus:border-poultrix-green" rows="3" id="input-bio" readonly>
+Experienced farm owner with over 15 years in poultry management. Passionate about sustainable farming practices.
+                            </textarea>
+                        </div>
+
+                        <div class="text-right pt-4">
+                            <button type="button" id="edit-save-btn" onclick="toggleEditMode()" class="bg-poultrix-green hover:bg-green-700 text-white px-4 py-2 rounded-lg font-semibold transition-colors">Edit Profile</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </main>
+    </div>
+    
+    <script src="../dashboard/app.js"></script>
+    <script>
+        // JS to toggle Readonly state and button text (Simulated functionality)
+        function toggleEditMode() {
+            const btn = document.getElementById('edit-save-btn');
+            const formInputs = document.querySelectorAll('.space-y-4 input:not([readonly]), .space-y-4 textarea');
+            const isEditing = btn.textContent === 'Save Changes';
+
+            formInputs.forEach(input => {
+                // Toggle the readonly attribute and change the background color
+                input.readOnly = isEditing;
+                input.classList.toggle('bg-gray-50', isEditing);
+                input.classList.toggle('bg-white', !isEditing);
+            });
+
+            if (isEditing) {
+                // Switch to Edit mode
+                btn.textContent = 'Edit Profile';
+                btn.classList.replace('bg-green-700', 'bg-poultrix-green');
+                // The form would submit data here in a real app
+                // document.querySelector('form').submit(); 
+                console.log('Action: Saving Profile Changes');
+            } else {
+                // Switch to Save mode
+                btn.textContent = 'Save Changes';
+                btn.classList.replace('bg-poultrix-green', 'bg-green-700');
+                console.log('Action: Entering Edit Mode');
+            }
+        }
+    </script>
+</body>
 </html>

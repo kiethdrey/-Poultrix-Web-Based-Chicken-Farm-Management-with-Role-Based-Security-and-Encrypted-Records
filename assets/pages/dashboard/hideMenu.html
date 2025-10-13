@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Poultrix - Dashboard</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { 'sans': ['Inter', 'sans-serif'] },
+            colors: {
+              'poultrix-green': '#10B981',
+              'poultrix-sidebar': '#F0FDF4',
+              'poultrix-content-bg': '#F9FAFB',
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
+
+    <div id="sidebar-placeholder"></div>
+
+    <div class="flex-1 flex flex-col h-screen">
+        <div id="navbar-container"></div>
+        
+        <main class="flex-1 p-6 overflow-y-auto">
+            </main>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // THE FIX IS HERE: This script now loads the HIDDEN components
+        // --- Load HIDDEN Sidebar ---
+        fetch('/assets/templates/components/sidebar-hidden.html')
+            .then(response => response.ok ? response.text() : Promise.reject('Sidebar not found'))
+            .then(html => document.getElementById('sidebar-placeholder').innerHTML = html)
+            .catch(error => console.error('Error loading sidebar:', error));
+
+        // --- Load HIDDEN Navbar ---
+        function loadNavbar(title, role) {
+            fetch("/assets/templates/components/navbar-hidden.html")
+                .then(response => response.ok ? response.text() : Promise.reject('Navbar not found'))
+                .then(data => {
+                    document.getElementById("navbar-container").innerHTML = data;
+                    document.getElementById("page-title").textContent = title;
+                    document.getElementById("user-role").textContent = `Role: ${role}`;
+                })
+                .catch(err => console.error("Failed to load navbar:", err));
+        }
+
+        const userRole = sessionStorage.getItem("userRole") || "Farm Worker";
+        loadNavbar("Dashboard", userRole);
+    });
+    </script>
+</body>
+</html>

@@ -1,141 +1,145 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Poultrix - Stock Transactions</title>
 
-    <link rel="stylesheet" href="globals.css" />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-
-  <body class="app-body">
-    <div id="sidebar-placeholder"></div>
-    <div id="navbar-container"></div>
-    <div class="layout">
-
-      <main class="main-content">
-
-        <div class="page-header">
-          <h2>Inventory Management</h2>
-          <p>Monitor stock levels and manage farm supplies</p>
-        </div>
-
-        <div class="overview-cards">
-          <div class="card">
-            <div class="card-icon green">📦</div>
-            <p class="card-label">Total Items</p>
-            <p class="card-value">5</p>
-          </div>
-          <div class="card">
-            <div class="card-icon green">📈</div>
-            <p class="card-label">Good Stock</p>
-            <p class="card-value">3</p>
-          </div>
-          <div class="card">
-            <div class="card-icon yellow">📉</div>
-            <p class="card-label">Low Stock</p>
-            <p class="card-value">1</p>
-          </div>
-          <div class="card">
-            <div class="card-icon red">⚠️</div>
-            <p class="card-label">Critical</p>
-            <p class="card-value">1</p>
-          </div>
-        </div>
-
-        <div class="tabs">
-          <button class="tab">Current Stock</button>
-          <button class="tab active">Stock Transactions</button>
-          <button class="tab">Stock Alerts</button>
-        </div>
-
-        <div class="transactions-list">
-          <div class="transaction">
-            <div class="transaction-info">
-              <p class="transaction-name">Layer Feed - Protein 16%</p>
-              <p class="transaction-date">2024-01-16</p>
-            </div>
-            <div class="transaction-status">
-              <span class="tag used">Used</span>
-              <span class="amount negative">-45</span>
-              <span class="remaining">Remaining: <span class="bold">520</span></span>
-            </div>
-          </div>
-
-          <div class="transaction">
-            <div class="transaction-info">
-              <p class="transaction-name">Vitamins &amp; Minerals</p>
-              <p class="transaction-date">2024-01-16</p>
-            </div>
-            <div class="transaction-status">
-              <span class="tag restocked">Restocked</span>
-              <span class="amount positive">+20</span>
-              <span class="remaining">Remaining: <span class="bold">45</span></span>
-            </div>
-          </div>
-
-          <div class="transaction">
-            <div class="transaction-info">
-              <p class="transaction-name">Broiler Starter Feed</p>
-              <p class="transaction-date">2024-01-15</p>
-            </div>
-            <div class="transaction-status">
-              <span class="tag used">Used</span>
-              <span class="amount negative">-32</span>
-              <span class="remaining">Remaining: <span class="bold">150</span></span>
-            </div>
-          </div>
-
-          <div class="transaction">
-            <div class="transaction-info">
-              <p class="transaction-name">Antibiotics - Amoxicillin</p>
-              <p class="transaction-date">2024-01-15</p>
-            </div>
-            <div class="transaction-status">
-              <span class="tag used">Used</span>
-              <span class="amount negative">-5</span>
-              <span class="remaining">Remaining: <span class="bold">120</span></span>
-            </div>
-          </div>
-
-          <div class="transaction">
-            <div class="transaction-info">
-              <p class="transaction-name">Disinfectant</p>
-              <p class="transaction-date">2024-01-14</p>
-            </div>
-            <div class="transaction-status">
-              <span class="tag used">Used</span>
-              <span class="amount negative">-2</span>
-              <span class="remaining">Remaining: <span class="bold">8</span></span>
-            </div>
-          </div>
-        </div>
-      </main>
-    </div>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
     <script>
-      window.addEventListener('DOMContentLoaded', function() {
-        fetch('/assets/templates/components/sidebar.html')
-          .then(response => response.text())
-          .then(html => {
-            document.getElementById('sidebar-placeholder').innerHTML = html;
-          })
-          .catch(error => console.error('Error loading sidebar:', error));
-      });
-      
-      function loadNavbar(title, role) {
-      fetch("/assets/templates/components/navbar.html")
-      .then(response => response.text())
-      .then(data => {
-        document.getElementById("navbar-container").innerHTML = data;
-        document.getElementById("page-title").textContent = title;
-        document.getElementById("user-role").textContent = `Role: ${role}`;
-      })
-      .catch(err => console.error("Failed to load navbar:", err));
-    }
-
-      const userRole = sessionStorage.getItem("userRole") || "Farm Worker";
-      loadNavbar("Inventory Management", userRole);
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { 'sans': ['Inter', 'sans-serif'] },
+            colors: {
+              'poultrix-green': '#10B981',
+              'poultrix-sidebar': '#F0FDF4',
+              'poultrix-content-bg': '#F9FAFB',
+              'transaction-used': '#FEE2E2', // red-100
+              'transaction-restocked': '#D1FAE5', // green-100
+              'text-used': '#EF4444', // red-500
+              'text-restocked': '#10B988', // emerald-500
+            }
+          }
+        }
+      }
     </script>
-  </body>
+</head>
+
+<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
+    <div id="sidebar-placeholder"></div>
+    
+    <div class="flex-1 flex flex-col h-screen">
+        <div id="navbar-container"></div>
+        
+        <main class="flex-1 p-6 overflow-y-auto">
+
+            <div class="flex justify-between items-start mb-6">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900">Inventory Management</h1>
+                    <p class="text-gray-500 mt-1">Monitor stock levels and manage farm supplies</p>
+                </div>
+                <button onclick="console.log('Action: Open Add New Item Modal')" class="flex items-center gap-2 text-sm font-semibold text-white bg-poultrix-green px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                    <span>+</span>
+                    <span>Add New Item</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-gray-100 rounded-full text-xl">📦</div>
+                    <div><h3 class="text-sm text-gray-500 font-medium">Total Items</h3><p class="text-2xl font-bold text-gray-900">5</p></div>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-green-100 rounded-full text-xl">📈</div>
+                    <div><h3 class="text-sm text-gray-500 font-medium">Good Stock</h3><p class="text-2xl font-bold text-green-600">3</p></div>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-yellow-100 rounded-full text-xl">📉</div>
+                    <div><h3 class="text-sm text-gray-500 font-medium">Low Stock</h3><p class="text-2xl font-bold text-yellow-600">1</p></div>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-red-100 rounded-full text-xl">⚠️</div>
+                    <div><h3 class="text-sm text-gray-500 font-medium">Critical</h3><p class="text-2xl font-bold text-red-600">1</p></div>
+                </div>
+            </div>
+
+            <div class="mt-8 border-b border-gray-200">
+                <nav class="flex gap-6 -mb-px">
+                    <a href="stockOverview.html" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Current Stock</a>
+                    <a href="stockTransactions.html" class="py-4 px-1 border-b-2 border-poultrix-green text-poultrix-green font-semibold text-sm">Stock Transactions</a>
+                    <a href="stockAlerts.html" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Stock Alerts</a>
+                </nav>
+            </div>
+
+            <div class="mt-6 space-y-3">
+                
+                <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex justify-between items-center">
+                    <div class="flex-1">
+                        <p class="font-semibold text-gray-800">Layer Feed - Protein 16%</p>
+                        <p class="text-xs text-gray-500">2024-01-16</p>
+                    </div>
+                    <div class="flex items-center gap-4 text-sm font-medium">
+                        <span class="px-3 py-1 text-xs font-semibold rounded-full bg-transaction-used text-text-used">Used</span>
+                        <span class="font-bold text-text-used">-45 kg</span>
+                        <span class="text-gray-500">Remaining: <span class="font-bold text-gray-800">520</span></span>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex justify-between items-center">
+                    <div class="flex-1">
+                        <p class="font-semibold text-gray-800">Vitamins &amp; Minerals</p>
+                        <p class="text-xs text-gray-500">2024-01-16</p>
+                    </div>
+                    <div class="flex items-center gap-4 text-sm font-medium">
+                        <span class="px-3 py-1 text-xs font-semibold rounded-full bg-transaction-restocked text-text-restocked">Restocked</span>
+                        <span class="font-bold text-text-restocked">+20 bottles</span>
+                        <span class="text-gray-500">Remaining: <span class="font-bold text-gray-800">45</span></span>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex justify-between items-center">
+                    <div class="flex-1">
+                        <p class="font-semibold text-gray-800">Broiler Starter Feed</p>
+                        <p class="text-xs text-gray-500">2024-01-15</p>
+                    </div>
+                    <div class="flex items-center gap-4 text-sm font-medium">
+                        <span class="px-3 py-1 text-xs font-semibold rounded-full bg-transaction-used text-text-used">Used</span>
+                        <span class="font-bold text-text-used">-32 kg</span>
+                        <span class="text-gray-500">Remaining: <span class="font-bold text-gray-800">150</span></span>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex justify-between items-center">
+                    <div class="flex-1">
+                        <p class="font-semibold text-gray-800">Antibiotics - Amoxicillin</p>
+                        <p class="text-xs text-gray-500">2024-01-15</p>
+                    </div>
+                    <div class="flex items-center gap-4 text-sm font-medium">
+                        <span class="px-3 py-1 text-xs font-semibold rounded-full bg-transaction-used text-text-used">Used</span>
+                        <span class="font-bold text-text-used">-5 units</span>
+                        <span class="text-gray-500">Remaining: <span class="font-bold text-gray-800">120</span></span>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex justify-between items-center">
+                    <div class="flex-1">
+                        <p class="font-semibold text-gray-800">Disinfectant</p>
+                        <p class="text-xs text-gray-500">2024-01-14</p>
+                    </div>
+                    <div class="flex items-center gap-4 text-sm font-medium">
+                        <span class="px-3 py-1 text-xs font-semibold rounded-full bg-transaction-used text-text-used">Used</span>
+                        <span class="font-bold text-text-used">-2 liters</span>
+                        <span class="text-gray-500">Remaining: <span class="font-bold text-gray-800">8</span></span>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+    
+    <script src="../dashboard/app.js"></script>
+</body>
 </html>
