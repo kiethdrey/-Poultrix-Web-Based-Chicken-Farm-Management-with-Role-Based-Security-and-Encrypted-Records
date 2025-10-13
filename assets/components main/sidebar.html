@@ -1,8 +1,13 @@
 <!-- This is the correct sidebar with updated, absolute paths for all links -->
 <div id="sidebar" class="w-64 bg-white border-r border-gray-200 flex flex-col fixed h-full shadow-sm">
-    <div class="flex items-center gap-2 h-16 px-6 border-b border-gray-200">
-        <span class="text-2xl" role="img" aria-label="chicken emoji">🐔</span> 
-        <span class="text-xl font-bold text-gray-900">Poultrix</span>
+    <div class="flex items-center gap-3 h-20 px-4 border-b border-green-200">
+        <div class="p-2 bg-white/50 rounded-lg shadow-sm">
+            <span class="text-3xl" role="img" aria-label="chicken emoji">🐔</span> 
+        </div>
+        <div class="flex flex-col">
+            <span class="text-xl font-bold text-gray-900 leading-tight">Poultrix</span>
+            <p class="text-sm text-gray-600 leading-tight">Farm Operations Suite</p>
+        </div>
     </div>
     
     <nav class="flex-1 px-4 py-4 space-y-1">
@@ -37,7 +42,9 @@
             <div class="flex justify-between items-center text-sm"><span>Layer Feed</span><span class="font-bold text-yellow-600 bg-yellow-100 px-2 py-0.5 rounded-md">-- kg</span></div>
             <div class="flex justify-between items-center text-sm"><span>Med Supplies</span><span class="font-bold text-blue-600 bg-blue-100 px-2 py-0.5 rounded-md">-- u</span></div>
         </div>
-        <button class="w-full mt-4 flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-red-600 bg-red-50 rounded-lg hover:bg-red-100 transition-colors"><span class="text-base">[➜</span> Logout</button>
-    </div>
+    <button id="logout-btn-sidebar" class="w-full mt-4 flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-red-600 bg-red-50 rounded-lg hover:bg-red-100 transition-colors">
+            <span class="text-base">[➜</span> Logout
+        </button>
+</div>
 </div>
 
