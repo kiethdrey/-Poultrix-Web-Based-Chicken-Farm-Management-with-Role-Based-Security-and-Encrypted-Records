@@ -4,13 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Poultrix - Health Records</title>
-
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
     <script>
       tailwind.config = {
         theme: {
@@ -26,13 +21,11 @@
       }
     </script>
 </head>
-
 <body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
     <div id="sidebar-placeholder"></div>
-
-    <div class="flex-1 flex flex-col h-screen">
+    <!-- This ID allows app.js to correctly adjust the page size -->
+    <div id="main-content" class="flex-1 flex flex-col h-screen">
         <div id="navbar-container"></div>
-        
         <main class="flex-1 p-6 overflow-y-auto">
             <div class="flex justify-between items-start mb-6">
                 <div>
@@ -40,17 +33,14 @@
                     <p class="text-gray-500 mt-1">Monitor and manage your poultry flocks</p>
                 </div>
                 <div class="flex gap-2">
-                    <a href="#" onclick="window.location.href='addFlock.html'" class="flex items-center gap-2 text-sm font-semibold text-white bg-poultrix-green px-4 py-2 rounded-lg hover:bg-green-700">
-                        <span>+</span>
-                        <span>Add New Flock</span>
-                    </a>
+                    <button onclick="window.location.href='addFlock.html'" class="text-sm font-semibold text-white bg-poultrix-green px-4 py-2 rounded-lg hover:bg-green-700">Add New Flock</button>
                 </div>
             </div>
 
             <div class="border-b border-gray-200">
                 <nav class="flex gap-6 -mb-px">
-                    <a href="flockManagement.html" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Flock Overview</a>
-                    <a href="#" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Daily Logs</a>
+                    <a href="flockDetails.html" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Flock Overview</a>
+                    <a href="dailyLogs.html" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Daily Logs</a>
                     <a href="healthRecords.html" class="py-4 px-1 border-b-2 border-poultrix-green text-poultrix-green font-semibold text-sm">Health Records</a>
                 </nav>
             </div>
@@ -99,41 +89,6 @@
             </div>
         </main>
     </div>
-    
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // --- Load Sidebar ---
-            fetch('/assets/templates/components/sidebar.html')
-                .then(response => response.ok ? response.text() : Promise.reject('Sidebar not found'))
-                .then(html => {
-                    document.getElementById('sidebar-placeholder').innerHTML = html;
-                    
-                    // HIGHLIGHTS THE "Flock Management" LINK
-                    const flockLink = document.getElementById('nav-flock');
-                    if (flockLink) {
-                        flockLink.classList.add('bg-green-100', 'text-green-700', 'font-semibold');
-                        flockLink.classList.remove('text-gray-600');
-                    }
-                })
-                .catch(error => console.error('Error loading sidebar:', error));
-
-            // --- Load Navbar ---
-            function loadNavbar(title, role) {
-                fetch("/assets/templates/components/navbar.html")
-                    .then(response => response.ok ? response.text() : Promise.reject('Navbar not found'))
-                    .then(data => {
-                        document.getElementById("navbar-container").innerHTML = data;
-                        document.getElementById("page-title").textContent = title;
-                        document.getElementById("user-role").textContent = `Role: ${role}`;
-                    })
-                    .catch(err => console.error("Failed to load navbar:", err));
-            }
-
-            const userRole = sessionStorage.getItem("userRole") || "Farm Worker";
-            loadNavbar("Flock Management", userRole);
-        });
-    </script>
     <script src="/assets/main js/app.js"></script>
-
 </body>
 </html>

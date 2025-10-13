@@ -5,14 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Poultrix - Sales Records</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
       tailwind.config = { theme: { extend: { fontFamily: { 'sans': ['Inter', 'sans-serif'] }, colors: { 'poultrix-green': '#10B981', 'poultrix-sidebar': '#F0FDF4', 'poultrix-content-bg': '#F9FAFB' } } } }
     </script>
 </head>
 <body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
     <div id="sidebar-placeholder"></div>
-    <div class="flex-1 flex flex-col h-screen">
+
+    <!-- This ID allows app.js to correctly adjust the page size -->
+    <div id="main-content" class="flex-1 flex flex-col h-screen">
         <div id="navbar-container"></div>
         <main class="flex-1 p-6 overflow-y-auto">
             <div class="flex justify-between items-start mb-6">
@@ -54,25 +56,6 @@
             </div>
         </main>
     </div>
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            fetch('/assets/templates/components/sidebar.html')
-                .then(response => response.ok ? response.text() : Promise.reject('Sidebar not found'))
-                .then(html => {
-                    document.getElementById('sidebar-placeholder').innerHTML = html;
-                    const financialLink = document.getElementById('nav-financial');
-                    if (financialLink) {
-                        financialLink.classList.add('bg-green-100', 'text-green-700', 'font-semibold');
-                        financialLink.classList.remove('text-gray-600');
-                    }
-                })
-                .catch(error => console.error('Error loading sidebar:', error));
-            function loadNavbar(title, role) { /* ... your navbar loading script ... */ }
-            const userRole = sessionStorage.getItem("userRole") || "Farm Worker";
-            loadNavbar("Financial Management", userRole);
-        });
-    </script>
     <script src="/assets/main js/app.js"></script>
-
 </body>
 </html>

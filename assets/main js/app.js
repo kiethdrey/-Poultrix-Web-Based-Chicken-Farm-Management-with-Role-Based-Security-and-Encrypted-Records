@@ -3,14 +3,11 @@ document.addEventListener('DOMContentLoaded', function() {
     const navbarPlaceholder = document.getElementById('navbar-container');
     const mainContent = document.getElementById('main-content');
 
-    // --- Define Component Paths using Absolute Paths from the Root ---
-    // This allows the script to work from any page.
     const componentPaths = {
         sidebar: '/assets/components main/sidebar.html',
         navbar: '/assets/components main/navbar.html',
     };
 
-    // Function to load an HTML component into a placeholder
     async function loadComponent(url, placeholder) {
         try {
             const response = await fetch(url);
@@ -23,40 +20,33 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    // Function to highlight the active link in the sidebar
     function highlightActiveSidebarLink() {
-        // Use a small delay to ensure the sidebar content is loaded
         setTimeout(() => {
             if (!sidebarPlaceholder) return;
-            const currentPath = window.location.pathname; // e.g., /assets/pages/dashboard/ownerDashboard.html
+            const currentPath = window.location.pathname;
             const navLinks = sidebarPlaceholder.querySelectorAll('nav a');
 
             navLinks.forEach(link => {
                 const linkPath = new URL(link.href, window.location.origin).pathname;
                 
-                // Reset styles
-                link.classList.remove('bg-green-50', 'text-green-600', 'font-semibold');
+                link.classList.remove('bg-green-100', 'text-green-700', 'font-semibold');
                 link.classList.add('text-gray-600', 'hover:bg-gray-100');
 
-                // Check if the current page path matches the link path
-                if (currentPath === linkPath) {
-                    link.classList.add('bg-green-50', 'text-green-600', 'font-semibold');
+                if (currentPath.startsWith(linkPath) && linkPath !== '/') {
+                    link.classList.add('bg-green-100', 'text-green-700', 'font-semibold');
                     link.classList.remove('text-gray-600', 'hover:bg-gray-100');
                 }
             });
-        }, 100); // 100ms delay is usually enough for local fetching
+        }, 100);
     }
 
-    // Function to manage the sidebar's visibility
     function handleSidebarToggle() {
-        // Use a small delay to ensure navbar is loaded
         setTimeout(() => {
-            const sidebar = document.getElementById('sidebar'); // Query the actual element after injection
+            const sidebar = document.getElementById('sidebar');
             const toggleBtn = document.getElementById('toggle-menu-btn');
 
             if (!sidebar || !toggleBtn || !mainContent) {
-                console.error("Sidebar or toggle button not found. Retrying...");
-                setTimeout(handleSidebarToggle, 200); // Retry if components aren't ready
+                setTimeout(handleSidebarToggle, 200);
                 return;
             }
             const toggleBtnText = toggleBtn.querySelector('span');
@@ -68,10 +58,12 @@ document.addEventListener('DOMContentLoaded', function() {
                     sidebar.classList.add('-translate-x-full');
                     mainContent.style.marginLeft = '0';
                     toggleBtnText.textContent = 'Show menu';
+                    toggleBtn.className = 'flex items-center gap-2 p-2 rounded-md bg-green-600 text-white transition-colors';
                 } else { // 'shown'
                     sidebar.classList.remove('-translate-x-full');
-                    mainContent.style.marginLeft = '16rem'; // 256px which is w-64
+                    mainContent.style.marginLeft = '16rem';
                     toggleBtnText.textContent = 'Hide menu';
+                    toggleBtn.className = 'flex items-center gap-2 p-2 rounded-md bg-red-50 text-red-600 border border-red-200 hover:bg-red-100 transition-colors';
                 }
             }
             const savedState = sessionStorage.getItem('sidebarState') || 'shown';
@@ -86,7 +78,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }, 100);
     }
 
-    // Main function to initialize the layout
     async function initializeLayout() {
         await Promise.all([
             loadComponent(componentPaths.sidebar, sidebarPlaceholder),
@@ -96,7 +87,6 @@ document.addEventListener('DOMContentLoaded', function() {
         highlightActiveSidebarLink();
         handleSidebarToggle();
         
-        // Update the page title in the navbar
         setTimeout(() => {
             const pageTitleEl = document.getElementById('page-title');
             if (pageTitleEl) {
