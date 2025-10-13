@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add New Flock</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { 'sans': ['Inter', 'sans-serif'] },
+          colors: {
+            'poultrix-green': '#10B981',
+            'poultrix-red': '#EF4444',
+            'poultrix-gray': '#F9FAFB'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-white p-6 flex items-center justify-center min-h-screen">
+  <div class="bg-white p-6 rounded-2xl shadow-md w-full max-w-md">
+    <h2 class="text-xl font-semibold text-gray-900">Add New Flock</h2>
+    <p class="text-gray-500 text-sm mb-4">Create a new flock for your poultry farm.</p>
+
+    <form class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Flock Name</label>
+        <input type="text" placeholder="e.g., Flock D - Broilers" class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green">
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Bird Count</label>
+          <input type="number" placeholder="500" class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Age (weeks)</label>
+          <input type="number" placeholder="12 weeks" class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green">
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Breed</label>
+        <select class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green">
+          <option value="">Select breed</option>
+          <option>Rhode Island Red</option>
+          <option>Leghorn</option>
+          <option>Cornish Cross</option>
+          <option>Sussex</option>
+          <option>Plymouth Rock</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Health Status</label>
+        <select class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green">
+          <option value="">Select status</option>
+          <option>Excellent</option>
+          <option>Good</option>
+          <option>Fair</option>
+          <option>Poor</option>
+        </select>
+      </div>
+
+      <div class="flex justify-end gap-2 mt-4">
+        <button type="button" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50">Cancel</button>
+        <button type="submit" class="px-4 py-2 rounded-lg bg-poultrix-green text-white font-semibold hover:bg-green-700">Add Flock</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

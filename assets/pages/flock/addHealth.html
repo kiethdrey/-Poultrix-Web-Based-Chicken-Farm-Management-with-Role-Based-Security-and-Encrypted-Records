@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Health Record</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { 'sans': ['Inter', 'sans-serif'] },
+          colors: {
+            'poultrix-green': '#10B981',
+            'poultrix-red': '#EF4444',
+            'poultrix-gray': '#F9FAFB'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-white p-6 flex items-center justify-center min-h-screen">
+  <div class="bg-white p-8 rounded-2xl shadow-md w-full max-w-md">
+    <div class="flex justify-between items-center mb-2">
+      <h2 class="text-2xl font-semibold text-gray-900">Add Health Record</h2>
+      <button class="text-gray-400 hover:text-gray-600 text-2xl">×</button>
+    </div>
+    <p class="text-gray-500 text-sm mb-6">Record health treatments and veterinary activities.</p>
+
+    <form class="space-y-5">
+    
+      <div>
+        <label class="block text-sm font-semibold text-gray-900 mb-2">Flock</label>
+        <select class="w-full border border-gray-300 rounded-lg p-2.5 bg-poultrix-gray focus:ring-poultrix-green focus:border-poultrix-green text-gray-700">
+          <option value="">Select flock</option>
+          <option>Flock A - Layer Hens</option>
+          <option>Flock B - Young Layers</option>
+          <option>Flock C - Broilers</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-sm font-semibold text-gray-900 mb-2">Date</label>
+        <input type="date" value="2025-10-13" class="w-full border border-gray-300 rounded-lg p-2.5 bg-poultrix-gray focus:ring-poultrix-green focus:border-poultrix-green text-gray-700">
+      </div>
+
+      <div>
+        <label class="block text-sm font-semibold text-gray-900 mb-2">Type</label>
+        <select class="w-full border border-gray-300 rounded-lg p-2.5 bg-poultrix-gray focus:ring-poultrix-green focus:border-poultrix-green text-gray-700">
+          <option value="">Select type</option>
+          <option>Vaccination</option>
+          <option>Treatment</option>
+          <option>Routine Check</option>
+          <option>Medication</option>
+          <option>Surgery</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-sm font-semibold text-gray-900 mb-2">Treatment/Description</label>
+        <textarea placeholder="Newcastle Disease Vaccine..." class="w-full border border-gray-300 rounded-lg p-2.5 bg-poultrix-gray focus:ring-poultrix-green focus:border-poultrix-green text-gray-700 h-24 resize-none"></textarea>
+      </div>
+
+      <div>
+        <label class="block text-sm font-semibold text-gray-900 mb-2">Veterinarian</label>
+        <input type="text" placeholder="Dr. Smith" class="w-full border border-gray-300 rounded-lg p-2.5 bg-poultrix-gray focus:ring-poultrix-green focus:border-poultrix-green text-gray-700">
+      </div>
+
+      <div class="flex justify-end gap-3 mt-6">
+        <button type="button" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50">Cancel</button>
+        <button type="submit" class="px-6 py-2 rounded-lg bg-poultrix-green text-white font-semibold hover:bg-green-700">Add Record</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
