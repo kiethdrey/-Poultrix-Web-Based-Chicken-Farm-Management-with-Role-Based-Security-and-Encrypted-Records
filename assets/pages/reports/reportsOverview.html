@@ -27,7 +27,7 @@
 <body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
     <div id="sidebar-placeholder"></div>
     
-    <div class="flex-1 flex flex-col h-screen">
+    <div id="main-content" class="flex-1 flex flex-col h-screen">
         <div id="navbar-container"></div>
         
         <main class="flex-1 p-6 overflow-y-auto">
@@ -52,12 +52,12 @@
 
             <div class="mt-4 border-b border-gray-200">
                 <nav class="flex gap-6 -mb-px">
-                    <button class="py-4 px-1 border-b-2 border-poultrix-green text-poultrix-green font-semibold text-sm">Overview</button>
-                    <button onclick="window.location.href='reportsProduction.html'" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Production</button>
-                    <button onclick="window.location.href='reportsFinancial.html'" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Financial</button>
-                    <button onclick="window.location.href='reportsHealth.html'" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Health</button>
-                    <button onclick="window.location.href='reportsArchived.html'" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Archived</button>
-                    <button onclick="window.location.href='reportsAutomation.html'" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Automation</button>
+                    <a href="reportsOverview.html" class="py-4 px-1 border-b-2 border-poultrix-green text-poultrix-green font-semibold text-sm">Overview</a>
+                    <a href="reportsProduction.html" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Production</a>
+                    <a href="reportsFinancial.html" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Financial</a>
+                    <a href="reportsHealth.html" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Health</a>
+                    <a href="reportsArchived.html" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Archived</a>
+                    <a href="reportsAutomation.html" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Automation</a>
                 </nav>
             </div>
 
@@ -171,7 +171,6 @@
             </div>
         </main>
     </div>
-    
-    <script src="../dashboard/app.js"></script>
+    <script src="/assets/main js/app.js"></script>    
 </body>
 </html>
