@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventory Item Details</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+
+  <div id="itemDetailsModal" class="fixed inset-0 bg-gray-900/40 flex items-center justify-center z-50">
+  
+    <div class="bg-white rounded-2xl shadow-lg w-full max-w-lg p-6 relative">
+
+      <div class="flex justify-between items-start mb-4">
+        <div>
+          <h2 class="text-xl font-semibold text-gray-800">Broiler Starter Feed</h2>
+          <p class="text-sm text-gray-500">Detailed information about this inventory item.</p>
+        </div>
+        <button id="closeModal" class="text-gray-400 hover:text-gray-600 text-xl font-bold">&times;</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 text-sm mb-4">
+        <div>
+          <p class="text-gray-500 font-medium">Category</p>
+          <p class="text-gray-800">Feed</p>
+        </div>
+        <div>
+          <p class="text-gray-500 font-medium">Supplier</p>
+          <p class="text-gray-800">Feed Masters Inc.</p>
+        </div>
+
+        <div>
+          <p class="text-gray-500 font-medium">Current Stock</p>
+          <p class="text-gray-800 font-semibold">150 kg</p>
+        </div>
+        <div>
+          <p class="text-gray-500 font-medium">Min Threshold</p>
+          <p class="text-gray-800">200 kg</p>
+        </div>
+
+        <div>
+          <p class="text-gray-500 font-medium">Max Capacity</p>
+          <p class="text-gray-800">800 kg</p>
+        </div>
+        <div>
+          <p class="text-gray-500 font-medium">Cost per Unit</p>
+          <p class="text-gray-800">$52</p>
+        </div>
+
+        <div>
+          <p class="text-gray-500 font-medium">Last Updated</p>
+          <p class="text-gray-800">2024-01-15</p>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <p class="text-gray-500 font-medium">Status</p>
+        <span id="statusBadge" class="inline-flex items-center px-2 py-1 text-xs font-medium rounded-md bg-yellow-100 text-yellow-800">
+          ⚠ Low
+        </span>
+      </div>
+
+      <div>
+        <p class="text-gray-500 font-medium mb-1">Stock Level</p>
+        <div class="relative w-full h-3 bg-gray-200 rounded-full">
+          <div id="stockBar" class="absolute top-0 left-0 h-3 bg-yellow-500 rounded-full" style="width: 19%;"></div>
+        </div>
+        <div class="flex justify-between text-xs text-gray-500 mt-1">
+          <span>0</span>
+          <span>800 kg</span>
+        </div>
+      </div>
+
+      <div class="flex justify-end mt-6">
+        <button id="closeBtn" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">Close</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('itemDetailsModal');
+    const closeModal = document.getElementById('closeModal');
+    const closeBtn = document.getElementById('closeBtn');
+
+    const currentStock = 150;
+    const maxCapacity = 800;
+    const stockPercent = (currentStock / maxCapacity) * 100;
+
+    const stockBar = document.getElementById('stockBar');
+    const statusBadge = document.getElementById('statusBadge');
+
+    stockBar.style.width = stockPercent + '%';
+
+    if (stockPercent < 30) {
+      stockBar.classList.add('bg-yellow-500');
+      statusBadge.textContent = '⚠ Low';
+      statusBadge.className = 'inline-flex items-center px-2 py-1 text-xs font-medium rounded-md bg-yellow-100 text-yellow-800';
+    } else {
+      stockBar.classList.add('bg-green-500');
+      statusBadge.textContent = '✓ Normal';
+      statusBadge.className = 'inline-flex items-center px-2 py-1 text-xs font-medium rounded-md bg-green-100 text-green-800';
+    }
+
+    closeModal.addEventListener('click', () => modal.style.display = 'none');
+    closeBtn.addEventListener('click', () => modal.style.display = 'none');
+  </script>
+
+</body>
+</html>

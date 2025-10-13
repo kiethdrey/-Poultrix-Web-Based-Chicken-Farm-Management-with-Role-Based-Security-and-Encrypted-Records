@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add New Transaction</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+
+  <div class="fixed inset-0 bg-gray-900/40 flex items-center justify-center z-50">
+ 
+    <div class="bg-white rounded-2xl shadow-lg w-full max-w-sm p-6 relative">
+      
+      <div class="flex justify-between items-start mb-4">
+        <div>
+          <h2 class="text-xl font-semibold text-gray-800">Add New Transaction</h2>
+          <p class="text-sm text-gray-500">Choose what type of transaction you want to record.</p>
+        </div>
+        <button id="closeModal" class="text-gray-400 hover:text-gray-600 text-xl font-bold">&times;</button>
+      </div>
+
+      <div class="space-y-3 mt-4">
+        <button id="recordSaleBtn" 
+          class="w-full flex items-center justify-center gap-2 bg-green-600 text-white font-medium py-3 rounded-lg hover:bg-green-700 transition">
+          📈 Record Sale
+        </button>
+
+        <button id="recordExpenseBtn" 
+          class="w-full flex items-center justify-center gap-2 bg-red-600 text-white font-medium py-3 rounded-lg hover:bg-red-700 transition">
+          📉 Record Expense
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('closeModal').addEventListener('click', () => {
+      alert('Modal closed (add your close behavior here)');
+    });
+
+    document.getElementById('recordSaleBtn').addEventListener('click', () => {
+      alert('Redirecting to Add Sale form...');
+      window.location.href = 'addSale.html'; 
+    });
+
+    document.getElementById('recordExpenseBtn').addEventListener('click', () => {
+      alert('Redirecting to Add Expense form...');
+      window.location.href = 'addExpense.html'; 
+    });
+  </script>
+
+</body>
+</html>
