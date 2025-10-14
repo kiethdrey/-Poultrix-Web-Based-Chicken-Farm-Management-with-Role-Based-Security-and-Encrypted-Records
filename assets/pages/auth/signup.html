@@ -23,9 +23,12 @@
 <body class="bg-poultrix-light-green flex items-center justify-center min-h-screen p-4 font-sans">
     <main class="login-page w-full max-w-sm">
       <section class="auth-screen">
-        <header class="text-center mb-8">
-          <h1 class="text-4xl font-bold text-poultrix-green mb-2">Poultrix</h1>
-          <p class="text-gray-600">Poultry Farm Management System</p>
+        <!-- Updated Header to match sidebar style -->
+        <header class="flex items-center justify-center gap-3 mb-8">
+            <div>
+                <p class="text-3xl font-bold text-poultrix-green leading-tight">Poultrix</p>
+                <p class="text-sm text-gray-500 leading-tight">Farm Operations Suite</p>
+            </div>
         </header>
 
         <div class="bg-white p-8 rounded-2xl shadow-lg">
@@ -38,6 +41,7 @@
             </a>
           </nav>
 
+          <!-- Corrected Form Structure -->
           <form id="signup-form" class="space-y-4" novalidate>
             <div>
               <label class="block text-sm font-medium text-gray-700 mb-1" for="fullname">Full Name</label>
@@ -60,23 +64,11 @@
                 <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
               </div>
             </div>
-             <div>
+            <div>
               <label class="block text-sm font-medium text-gray-700 mb-1" for="address">Address</label>
               <input class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" placeholder="Enter your address" type="text" id="address" required/>
             </div>
-            <div class="relative">
-              <label class="block text-sm font-medium text-gray-700 mb-1" for="role">Role</label>
-              <select class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 appearance-none focus:outline-none focus:ring-2 focus:ring-poultrix-green" id="role" required>
-                <option value="" disabled selected>Select your role</option>
-                <option value="Farm Owner">Farm Owner</option>
-                <option value="Farm Manager">Farm Manager</option>
-                <option value="Farm Worker">Farm Worker</option>
-                <option value="Veterinarian">Veterinarian</option>
-              </select>
-              <div class="pointer-events-none absolute inset-y-0 right-0 top-6 flex items-center px-2 text-gray-700">
-                <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
-              </div>
-            </div>
+            <!-- Role selection has been removed -->
             <div>
               <label class="block text-sm font-medium text-gray-700 mb-1" for="password">Password</label>
               <div class="relative">
@@ -86,7 +78,7 @@
                 </div>
               </div>
             </div>
-            <button class="w-full py-3 mt-4 bg-poultrix-green text-white font-semibold rounded-lg hover:bg-green-600 transition-colors" type="submit">
+            <button class="w-full py-3 !mt-6 bg-poultrix-green text-white font-semibold rounded-lg hover:bg-green-600 transition-colors" type="submit">
               Create Account
             </button>
           </form>
@@ -97,47 +89,47 @@
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const signupForm = document.getElementById('signup-form');
-            const inputs = signupForm.querySelectorAll('input, select');
+            if (!signupForm) return;
 
-            // Clear validation messages on input
-            inputs.forEach(input => {
-                input.addEventListener('input', () => {
-                    input.setCustomValidity('');
-                });
-            });
+            const inputs = signupForm.querySelectorAll('input, select');
 
             signupForm.addEventListener('submit', function(event) {
                 event.preventDefault();
 
-                let isValid = true;
+                let firstInvalidInput = null;
 
                 // Check all fields for validity
                 inputs.forEach(input => {
-                    if (!input.value.trim()) {
-                        input.setCustomValidity('Please fill out this field.');
-                        input.reportValidity();
-                        isValid = false;
-                        return;
+                    input.setCustomValidity(''); // Clear previous custom messages
+                    if (!input.checkValidity()) {
+                        if (!firstInvalidInput) {
+                            firstInvalidInput = input;
+                        }
                     }
                 });
 
-                if (!isValid) return;
-
-                // Specifically check email format
+                // Specifically check email format if it's not empty
                 const emailInput = document.getElementById('email');
-                if (!emailInput.value.includes('@')) {
+                if (emailInput.value && !emailInput.value.includes('@')) {
                     emailInput.setCustomValidity("Please include an '@' in the email address.");
-                    emailInput.reportValidity();
+                    if (!firstInvalidInput) {
+                        firstInvalidInput = emailInput;
+                    }
+                }
+
+                if (firstInvalidInput) {
+                    if (!firstInvalidInput.value.trim() && firstInvalidInput.hasAttribute('required')) {
+                        firstInvalidInput.setCustomValidity('Please fill out this field.');
+                    }
+                    firstInvalidInput.reportValidity();
                     return;
                 }
 
                 // If all validation passes
                 console.log('Sign up successful');
                 
-                const roleSelect = document.getElementById('role');
-                const selectedRole = roleSelect.options[roleSelect.selectedIndex].text;
-                
-                sessionStorage.setItem('userRole', selectedRole);
+                // Set a default role of "Farm Worker" for new sign-ups
+                sessionStorage.setItem('userRole', 'Farm Worker');
 
                 // Redirect to the dashboard
                 window.location.href = '/assets/pages/dashboard/ownerDashboard.html';
@@ -146,3 +138,4 @@
     </script>
 </body>
 </html>
+
