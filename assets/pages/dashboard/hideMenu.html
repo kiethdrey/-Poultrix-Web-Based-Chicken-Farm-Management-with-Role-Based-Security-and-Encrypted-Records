@@ -36,14 +36,11 @@
 
     <script>
     document.addEventListener('DOMContentLoaded', function() {
-        // THE FIX IS HERE: This script now loads the HIDDEN components
-        // --- Load HIDDEN Sidebar ---
         fetch('/assets/templates/components/sidebar-hidden.html')
             .then(response => response.ok ? response.text() : Promise.reject('Sidebar not found'))
             .then(html => document.getElementById('sidebar-placeholder').innerHTML = html)
             .catch(error => console.error('Error loading sidebar:', error));
 
-        // --- Load HIDDEN Navbar ---
         function loadNavbar(title, role) {
             fetch("/assets/templates/components/navbar-hidden.html")
                 .then(response => response.ok ? response.text() : Promise.reject('Navbar not found'))

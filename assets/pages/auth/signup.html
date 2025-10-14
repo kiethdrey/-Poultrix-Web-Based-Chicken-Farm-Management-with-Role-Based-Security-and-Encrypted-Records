@@ -99,7 +99,6 @@
             const signupForm = document.getElementById('signup-form');
             const inputs = signupForm.querySelectorAll('input, select');
 
-            // Clear validation messages on input
             inputs.forEach(input => {
                 input.addEventListener('input', () => {
                     input.setCustomValidity('');
@@ -111,7 +110,6 @@
 
                 let isValid = true;
 
-                // Check all fields for validity
                 inputs.forEach(input => {
                     if (!input.value.trim()) {
                         input.setCustomValidity('Please fill out this field.');
@@ -123,15 +121,12 @@
 
                 if (!isValid) return;
 
-                // Specifically check email format
                 const emailInput = document.getElementById('email');
                 if (!emailInput.value.includes('@')) {
                     emailInput.setCustomValidity("Please include an '@' in the email address.");
                     emailInput.reportValidity();
                     return;
                 }
-
-                // If all validation passes
                 console.log('Sign up successful');
                 
                 const roleSelect = document.getElementById('role');
@@ -139,7 +134,6 @@
                 
                 sessionStorage.setItem('userRole', selectedRole);
 
-                // Redirect to the dashboard
                 window.location.href = '/assets/pages/dashboard/ownerDashboard.html';
             });
         });
