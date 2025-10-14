@@ -20,54 +20,81 @@
     }
   </script>
 </head>
-<body class="bg-white p-6 flex items-center justify-center min-h-screen">
-  <div class="bg-white p-6 rounded-2xl shadow-md w-full max-w-md">
-    <h2 class="text-xl font-semibold text-gray-900">Add Daily Log Entry</h2>
-    <p class="text-gray-500 text-sm mb-4">Record daily production and monitoring data.</p>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center font-sans">
 
-    <form class="space-y-4">
-      <div class="grid grid-cols-2 gap-4">
+  <div id="overlay" class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50">
+    
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 transform transition-all scale-100 animate-fadeIn">
+
+      <div class="flex justify-between items-start mb-2">
         <div>
-          <label class="block text-sm font-medium text-gray-700">Flock</label>
-          <select class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green">
-            <option value="">Select flock</option>
-            <option>Flock A - Layer Hens</option>
-            <option>Flock B - Young Layers</option>
-            <option>Flock C - Broilers</option>
-          </select>
+          <h2 class="text-xl font-semibold text-gray-900">Add Daily Log Entry</h2>
+          <p class="text-gray-500 text-sm">Record daily production and monitoring data.</p>
         </div>
+        <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600 text-lg">&times;</button>
+      </div>
+
+      <form class="space-y-4 mt-3">
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Flock</label>
+            <select class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green">
+              <option>Select flock</option>
+              <option>Flock A - Layer Hens</option>
+              <option>Flock B - Young Layers</option>
+              <option>Flock C - Broilers</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Date</label>
+            <input type="date" value="2025-10-13" class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Eggs Collected</label>
+            <input type="number" placeholder="750" class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Feed Consumed</label>
+            <input type="text" placeholder="45kg" class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green">
+          </div>
+        </div>
+
         <div>
-          <label class="block text-sm font-medium text-gray-700">Date</label>
-          <input type="date" value="2025-10-13" class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green">
+          <label class="block text-sm font-medium text-gray-700">Mortality</label>
+          <input type="number" placeholder="0" class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green">
         </div>
-      </div>
 
-      <div class="grid grid-cols-2 gap-4">
         <div>
-          <label class="block text-sm font-medium text-gray-700">Eggs Collected</label>
-          <input type="number" placeholder="750" class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green">
+          <label class="block text-sm font-medium text-gray-700">Notes</label>
+          <textarea placeholder="Normal behavior, good appetite..." rows="2" class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green"></textarea>
         </div>
-        <div>
-          <label class="block text-sm font-medium text-gray-700">Feed Consumed</label>
-          <input type="text" placeholder="45kg" class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green">
+
+        <div class="flex justify-end gap-2 mt-5">
+          <button type="button" onclick="window.location.href='dailyLogs.html'" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-poultrix-green text-white font-semibold hover:bg-green-700">Add Entry</button>
         </div>
-      </div>
-
-      <div>
-        <label class="block text-sm font-medium text-gray-700">Mortality</label>
-        <input type="number" placeholder="0" class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green">
-      </div>
-
-      <div>
-        <label class="block text-sm font-medium text-gray-700">Notes</label>
-        <textarea placeholder="Normal behavior, good appetite..." rows="2" class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green"></textarea>
-      </div>
-
-      <div class="flex justify-end gap-2 mt-4">
-        <button type="button" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50">Cancel</button>
-        <button type="submit" class="px-4 py-2 rounded-lg bg-poultrix-green text-white font-semibold hover:bg-green-700">Add Entry</button>
-      </div>
-    </form>
+      </form>
+    </div>
   </div>
+
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .animate-fadeIn {
+      animation: fadeIn 0.25s ease-out;
+    }
+  </style>
+
+  <script>
+    function closeModal() {
+      document.getElementById('overlay').style.display = 'none';
+    }
+  </script>
+
 </body>
 </html>
