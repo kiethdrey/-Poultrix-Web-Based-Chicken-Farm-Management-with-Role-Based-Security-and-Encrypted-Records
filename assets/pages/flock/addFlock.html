@@ -21,7 +21,9 @@
     }
   </script>
 </head>
-<body class="bg-white p-6 flex items-center justify-center min-h-screen">
+<body class="bg-gray-900/50 flex items-center justify-center min-h-screen">
+
+  <!-- Modal Container -->
   <div class="bg-white p-6 rounded-2xl shadow-md w-full max-w-md">
     <h2 class="text-xl font-semibold text-gray-900">Add New Flock</h2>
     <p class="text-gray-500 text-sm mb-4">Create a new flock for your poultry farm.</p>
@@ -67,10 +69,11 @@
       </div>
 
       <div class="flex justify-end gap-2 mt-4">
-        <button type="button" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50">Cancel</button>
+        <button type="button" onclick= "window.location.href = 'flockDetails.html'" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50">Cancel</button>
         <button type="submit" class="px-4 py-2 rounded-lg bg-poultrix-green text-white font-semibold hover:bg-green-700">Add Flock</button>
       </div>
     </form>
   </div>
+
 </body>
 </html>
