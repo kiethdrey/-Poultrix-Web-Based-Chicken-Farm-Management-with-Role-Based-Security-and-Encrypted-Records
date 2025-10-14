@@ -4,8 +4,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const mainContent = document.getElementById('main-content');
     
     const componentPaths = {
-        sidebar: '/assets/components main/sidebar.html',
-        navbar: '/assets/components main/navbar.html',
+        sidebar: '/assets/components_main/sidebar.html',
+        navbar: '/assets/components_main/navbar.html',
     };
 
     async function loadComponent(url, placeholder) {
