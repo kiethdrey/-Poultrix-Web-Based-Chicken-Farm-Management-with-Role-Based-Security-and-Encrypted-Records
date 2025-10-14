@@ -24,6 +24,11 @@
         }
       }
     </script>
+    <style>
+        .toast {
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+        }
+    </style>
 </head>
 
 <body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
@@ -45,7 +50,7 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
+                 <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
                     <div class="p-3 bg-green-100 rounded-full text-xl">📈</div>
                     <div>
                         <p class="text-sm text-gray-500">Total Sales</p>
@@ -75,27 +80,27 @@
                 </div>
             </div>
 
-            <div class="mt-8 border-b border-gray-200">
-                <nav class="flex gap-6 -mb-px">
-                    <a href="financialOverview.html" class="py-4 px-1 border-b-2 border-poultrix-green text-poultrix-green font-semibold text-sm">Overview</a>
-                    <a href="sales.html" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Sales Records</a>
-                    <a href="expenses.html" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Expense Records</a>
+            <div class="mt-8">
+                <nav class="p-1 inline-flex gap-1 bg-gray-200 rounded-lg">
+                    <a href="financialOverview.html" class="px-4 py-1.5 bg-white shadow rounded-md text-sm font-semibold text-gray-800">Overview</a>
+                    <a href="sales.html" class="px-4 py-1.5 text-gray-500 rounded-md text-sm font-medium hover:text-gray-700">Sales Records</a>
+                    <a href="expenses.html" class="px-4 py-1.5 text-gray-500 rounded-md text-sm font-medium hover:text-gray-700">Expense Records</a>
                 </nav>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
                 <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
                     <h3 class="font-semibold text-lg text-gray-800 mb-4">Quick Add Sale</h3>
-                    <form class="space-y-4 text-sm">
+                    <form id="sale-form" class="space-y-4 text-sm" novalidate>
                         <div>
                             <label class="font-medium text-gray-700">Customer</label>
-                            <input type="text" placeholder="Customer name" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green"/>
+                            <input type="text" placeholder="Customer name" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" required/>
                         </div>
                         <div class="grid grid-cols-2 gap-4">
                             <div>
                                 <label class="font-medium text-gray-700">Product Type</label>
-                                <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green">
-                                    <option disabled selected>Select product</option>
+                                <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" required>
+                                    <option value="" disabled selected>Select product</option>
                                     <option>Eggs</option>
                                     <option>Broiler Chicken</option>
                                     <option>Layer Hens</option>
@@ -103,18 +108,18 @@
                             </div>
                             <div>
                                 <label class="font-medium text-gray-700">Quantity</label>
-                                <input type="text" placeholder="e.g., 1000 pieces" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green"/>
+                                <input type="text" placeholder="e.g., 1000 pieces" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" required/>
                             </div>
                         </div>
                         <div class="grid grid-cols-2 gap-4">
                             <div>
                                 <label class="font-medium text-gray-700">Amount (₱)</label>
-                                <input type="number" placeholder="0.00" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green"/>
+                                <input type="number" placeholder="0.00" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" required/>
                             </div>
                             <div>
                                 <label class="font-medium text-gray-700">Payment Method</label>
-                                <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green">
-                                    <option disabled selected>Payment method</option>
+                                <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" required>
+                                    <option value="" disabled selected>Payment method</option>
                                     <option>Cash</option>
                                     <option>Bank Transfer</option>
                                     <option>Check</option>
@@ -127,16 +132,16 @@
 
                 <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
                     <h3 class="font-semibold text-lg text-gray-800 mb-4">Quick Add Expense</h3>
-                    <form class="space-y-4 text-sm">
+                    <form id="expense-form" class="space-y-4 text-sm" novalidate>
                         <div>
                             <label class="font-medium text-gray-700">Description</label>
-                            <input type="text" placeholder="Expense description" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green"/>
+                            <input type="text" placeholder="Expense description" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" required/>
                         </div>
                         <div class="grid grid-cols-2 gap-4">
                             <div>
                                 <label class="font-medium text-gray-700">Category</label>
-                                <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green">
-                                    <option disabled selected>Select category</option>
+                                <select class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" required>
+                                    <option value="" disabled selected>Select category</option>
                                     <option>Feed</option>
                                     <option>Medicine</option>
                                     <option>Utilities</option>
@@ -147,12 +152,12 @@
                             </div>
                             <div>
                                 <label class="font-medium text-gray-700">Amount (₱)</label>
-                                <input type="number" placeholder="0.00" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green"/>
+                                <input type="number" placeholder="0.00" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" required/>
                             </div>
                         </div>
                         <div>
                             <label class="font-medium text-gray-700">Vendor/Supplier</label>
-                            <input type="text" placeholder="Vendor name" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green"/>
+                            <input type="text" placeholder="Vendor name" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" required/>
                         </div>
                         <button type="submit" class="w-full !mt-6 py-2 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition-colors">Record Expense</button>
                     </form>
@@ -161,6 +166,63 @@
         </main>
     </div>
     
+    <!-- Success Toast Notification -->
+    <div id="toast" class="toast fixed bottom-5 right-5 bg-poultrix-green text-white px-5 py-3 rounded-lg shadow-lg opacity-0 transform translate-y-2">
+        Transaction recorded successfully!
+    </div>
+
+    <script src="/assets/main js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const saleForm = document.getElementById('sale-form');
+            const expenseForm = document.getElementById('expense-form');
+            const toast = document.getElementById('toast');
+
+            function handleFormSubmit(form, event) {
+                event.preventDefault();
+                
+                let firstInvalidInput = null;
+                const inputs = form.querySelectorAll('input, select');
+
+                inputs.forEach(input => {
+                    input.setCustomValidity(''); // Clear old messages
+                    if (!input.checkValidity()) {
+                        if (!firstInvalidInput) {
+                            firstInvalidInput = input;
+                        }
+                    }
+                });
+
+                if (firstInvalidInput) {
+                    if (!firstInvalidInput.value.trim() && firstInvalidInput.hasAttribute('required')) {
+                        firstInvalidInput.setCustomValidity('Please fill out this field.');
+                    }
+                    firstInvalidInput.reportValidity();
+                } else {
+                    console.log('Form submitted successfully:', form.id);
+                    form.reset();
+                    
+                    // Show success toast
+                    toast.classList.remove('opacity-0', 'translate-y-2');
+                    setTimeout(() => {
+                        toast.classList.add('opacity-0', 'translate-y-2');
+                    }, 3000); // Hide after 3 seconds
+                }
+            }
+
+            if (saleForm) {
+                saleForm.addEventListener('submit', function(event) {
+                    handleFormSubmit(saleForm, event);
+                });
+            }
+
+            if (expenseForm) {
+                expenseForm.addEventListener('submit', function(event) {
+                    handleFormSubmit(expenseForm, event);
+                });
+            }
+        });
+    </script>
     <script src="/assets/main_js/app.js"></script>
 </body>
 </html>
