@@ -3,23 +3,25 @@ document.addEventListener('DOMContentLoaded', function() {
     const navbarPlaceholder = document.getElementById('navbar-container');
     const mainContent = document.getElementById('main-content');
     
+    // Updated paths for PHP components
     const componentPaths = {
-        sidebar: '/assets/components_main/sidebar.html',
-        navbar: '/assets/components_main/navbar.html',
+        sidebar: '/Poultrix/assets/components_main/sidebar.php',
+        navbar: '/Poultrix/assets/components_main/header.php', // renamed for clarity
     };
 
     async function loadComponent(url, placeholder) {
         try {
-            const response = await fetch(url);
+            const response = await fetch(url, { cache: 'no-store' }); // avoid caching issues
             if (!response.ok) throw new Error(`Component not found (status: ${response.status}) at ${url}`);
             const html = await response.text();
-            if (placeholder) {
-                placeholder.innerHTML = html;
-            }
+            if (placeholder) placeholder.innerHTML = html;
         } catch (error) {
             console.error(`Load Component Error:`, error.message);
             if (placeholder) {
-                placeholder.innerHTML = `<div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4" role="alert"><p><b>Error:</b> Could not load component. Please check file paths.</p></div>`;
+                placeholder.innerHTML = `
+                    <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4" role="alert">
+                        <p><b>Error:</b> Could not load component. Please check file paths.</p>
+                    </div>`;
             }
         }
     }
@@ -31,10 +33,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
         navLinks.forEach(link => {
             const linkPath = new URL(link.href, window.location.origin).pathname;
-            
             const linkFolder = linkPath.split('/')[3] || '';
             const currentFolder = currentPath.split('/')[3] || '';
-            
+
             link.classList.remove('bg-green-200', 'text-green-800', 'font-semibold');
             link.classList.add('text-gray-600', 'hover:bg-green-100');
 
@@ -45,60 +46,65 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    // --- THIS IS THE UPDATED FUNCTION ---
     function handleSidebarToggle() {
         const sidebar = document.getElementById('sidebar');
         const toggleBtn = document.getElementById('toggle-menu-btn');
         if (!sidebar || !toggleBtn || !mainContent) {
-            setTimeout(handleSidebarToggle, 50); 
+            // Your existing retry logic is good for when components load async
+            setTimeout(handleSidebarToggle, 50);
             return;
         }
+
         const toggleBtnText = toggleBtn.querySelector('span');
 
-        function applyState(state, isInitial = false) {
-            if (!isInitial) {
-                sidebar.classList.add('transition-transform', 'duration-300');
-                mainContent.classList.add('transition-all', 'duration-300');
-            }
+        const applyState = (state) => {
             if (state === 'hidden') {
                 sidebar.classList.add('-translate-x-full');
-                mainContent.style.marginLeft = '0';
-                toggleBtnText.textContent = 'Show menu';
-                toggleBtn.classList.remove('border-gray-300', 'text-gray-600', 'bg-white');
-                toggleBtn.classList.add('bg-poultrix-green', 'text-white');
-            } else { 
+                mainContent.classList.remove('ml-64');
+                mainContent.classList.add('ml-0'); // Use Tailwind class for consistency
+                if (toggleBtnText) toggleBtnText.textContent = 'Show menu';
+            } else { // 'shown'
                 sidebar.classList.remove('-translate-x-full');
-                mainContent.style.marginLeft = '16rem'; 
-                toggleBtnText.textContent = 'Hide menu';
-                toggleBtn.classList.remove('bg-poultrix-green', 'text-white');
-                toggleBtn.classList.add('border-gray-300', 'text-gray-600', 'bg-white');
+                mainContent.classList.remove('ml-0');
+                mainContent.classList.add('ml-64'); // Use Tailwind class
+                if (toggleBtnText) toggleBtnText.textContent = 'Hide menu';
             }
-        }
+        };
+
         const savedState = sessionStorage.getItem('sidebarState') || 'shown';
-        applyState(savedState, true);
+        applyState(savedState);
+        
+        // Add animations *after* the initial state is set to prevent a flash on page load
+        setTimeout(() => {
+            sidebar.classList.add('transition-transform', 'duration-300', 'ease-in-out');
+            mainContent.classList.add('transition-all', 'duration-300', 'ease-in-out');
+        }, 0);
+
 
         toggleBtn.addEventListener('click', () => {
-            const newState = (sessionStorage.getItem('sidebarState') || 'shown') === 'shown' ? 'hidden' : 'shown';
+            const isHidden = sidebar.classList.contains('-translate-x-full');
+            const newState = isHidden ? 'shown' : 'hidden';
             sessionStorage.setItem('sidebarState', newState);
             applyState(newState);
         });
     }
 
     function handleLogout() {
-        const performLogout = () => {
-            console.log("Logging out...");
-            sessionStorage.clear(); 
-            window.location.href = "/assets/pages/auth/login.html";
-        };
-
-        const logoutBtnSidebar = document.getElementById('logout-btn-sidebar');
-        const logoutBtnNavbar = document.getElementById('logout-btn-navbar');
-
-        if (logoutBtnSidebar) {
-            logoutBtnSidebar.addEventListener('click', performLogout);
-        }
-        if (logoutBtnNavbar) {
-            logoutBtnNavbar.addEventListener('click', performLogout);
-        }
+        // Using event delegation on the document ensures buttons are found even if loaded late
+        document.body.addEventListener('click', (event) => {
+            // Find if the clicked element or its parent is a logout button
+            const logoutButton = event.target.closest('#logout-btn-sidebar, #logout-btn-navbar');
+            
+            if (logoutButton) {
+                event.preventDefault(); // Stop the link from navigating immediately
+                console.log("Logging out...");
+                sessionStorage.clear();
+                localStorage.clear();
+                // Redirect to the actual logout script
+                window.location.href = "/Poultrix/assets/pages/auth/logout.php";
+            }
+        });
     }
 
     async function initializeLayout() {
@@ -108,19 +114,14 @@ document.addEventListener('DOMContentLoaded', function() {
         ]);
         
         highlightActiveSidebarLink();
-        handleSidebarToggle();
+        handleSidebarToggle(); // This will now work correctly
         handleLogout();
         
         const pageTitleEl = document.getElementById('page-title');
         if (pageTitleEl) {
             pageTitleEl.textContent = document.title.replace('Poultrix - ', '');
         }
-        const userRoleEl = document.getElementById('user-role');
-        if (userRoleEl) {
-            userRoleEl.textContent = `Role: ${sessionStorage.getItem("userRole") || "Farm Owner"}`;
-        }
     }
 
     initializeLayout();
 });
-

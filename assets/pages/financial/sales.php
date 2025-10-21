@@ -1,0 +1,348 @@
+<?php
+//session_start();
+require_once __DIR__ . '/../../../includes/auth_check.php';
+check_permission([1, 2]);
+require_once __DIR__ . '/../../../config.php';
+
+// --- FORM SUBMISSION HANDLING ---
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    // Handle ADDING a sale
+    if (isset($_POST['add_sale'])) {
+        $customer_name = $_POST['customer_name'];
+        $product_type = $_POST['product_type'];
+        $quantity = $_POST['quantity'];
+        $amount = $_POST['amount'];
+        $payment_method = $_POST['payment_method'];
+        $sale_date = $_POST['sale_date'];
+        $farm_id = 1; // Assuming a default farm_id for now
+
+        $stmt = $conn->prepare("INSERT INTO SALES (CustomerName, ProductType, Quantity, Amount, PaymentMethod, SaleDate, FarmID) VALUES (?, ?, ?, ?, ?, ?, ?)");
+        $stmt->bind_param("ssssdsi", $customer_name, $product_type, $quantity, $amount, $payment_method, $sale_date, $farm_id);
+        
+        if ($stmt->execute()) {
+            header("Location: sales.php?success=add");
+            exit();
+        } else {
+            die("Error recording sale: " . $stmt->error);
+        }
+        $stmt->close();
+    }
+
+    // Handle DELETING (soft delete) a sale
+    if (isset($_POST['delete_sale'])) {
+        $stmt = $conn->prepare("UPDATE SALES SET IsDeleted = TRUE WHERE SaleID = ?");
+        $stmt->bind_param("i", $_POST['sale_id_to_delete']);
+        $stmt->execute();
+        $stmt->close();
+        header("Location: sales.php?success=delete");
+        exit();
+    }
+}
+
+
+// --- DATA FETCHING ---
+$total_sales = 0;
+$total_expenses = 0;
+
+// Fetch total sales (only non-deleted)
+if ($sales_result = $conn->query("SELECT SUM(Amount) as total_sales FROM SALES WHERE IsDeleted = FALSE")) {
+    $total_sales = $sales_result->fetch_assoc()['total_sales'] ?? 0;
+}
+
+// Fetch total expenses (only non-deleted)
+if ($expenses_result = $conn->query("SELECT SUM(Amount) as total_expenses FROM EXPENSE WHERE IsDeleted = FALSE")) {
+    $total_expenses = $expenses_result->fetch_assoc()['total_expenses'] ?? 0;
+}
+
+// Calculate net profit and profit margin
+$net_profit = $total_sales - $total_expenses;
+$profit_margin = ($total_sales > 0) ? ($net_profit / $total_sales) * 100 : 0;
+
+// Fetch sales records that are NOT soft-deleted
+$sales_records_result = $conn->query("SELECT * FROM SALES WHERE IsDeleted = FALSE ORDER BY SaleDate DESC");
+
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Poultrix - Sales Records</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = { theme: { extend: { fontFamily: { 'sans': ['Inter', 'sans-serif'] }, colors: { 'poultrix-green': '#10B981', 'poultrix-red': '#EF4444', 'poultrix-sidebar': '#F0FDF4', 'poultrix-content-bg': '#F9FAFB' } } } }
+    </script>
+    <style>
+        .modal {
+            transition: opacity 0.25s ease;
+        }
+        .modal-content {
+            transition: transform 0.25s ease;
+        }
+    </style>
+</head>
+<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
+    <?php require_once __DIR__ . '/../../components_main/sidebar.php'; ?>
+
+    <div id="main-content" class="flex-1 flex flex-col h-screen ml-64 transition-all duration-300 ease-in-out">
+        <?php require_once __DIR__ . '/../../components_main/navbar.php'; ?>
+        <main class="flex-1 p-6 overflow-y-auto">
+            
+            <div>
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <h1 class="text-3xl font-bold text-gray-900">Financial Management</h1>
+                        <p class="text-gray-500 mt-1">Track sales, expenses, and financial performance</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button id="exportReportBtn" class="text-sm font-semibold text-gray-700 bg-white border border-gray-300 px-4 py-2 rounded-lg hover:bg-gray-50">⬇ Export Report</button>
+                        <button id="addSaleBtn" class="text-sm font-semibold text-white bg-poultrix-green px-4 py-2 rounded-lg hover:bg-green-700">+ Add Sale</button>
+                    </div>
+                </div>
+                <nav class="flex gap-6 border-b border-gray-200">
+                    <a href="financialOverview.php" class="pb-2 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Overview</a>
+                    <a href="sales.php" class="pb-2 px-1 border-b-2 border-poultrix-green text-poultrix-green font-semibold text-sm">Sales Records</a>
+                    <a href="expenses.php" class="pb-2 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Expense Records</a>
+                </nav>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
+                 <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-green-100 rounded-full text-xl">📈</div>
+                    <div>
+                        <p class="text-sm text-gray-500">Total Sales</p>
+                        <p class="text-2xl font-bold text-green-600">₱<?php echo number_format($total_sales, 2); ?></p>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-red-100 rounded-full text-xl">💸</div>
+                    <div>
+                        <p class="text-sm text-gray-500">Total Expenses</p>
+                        <p class="text-2xl font-bold text-red-600">₱<?php echo number_format($total_expenses, 2); ?></p>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-blue-100 rounded-full text-xl">💰</div>
+                    <div>
+                        <p class="text-sm text-gray-500">Net Profit</p>
+                        <p class="text-2xl font-bold text-blue-600">₱<?php echo number_format($net_profit, 2); ?></p>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-purple-100 rounded-full text-xl">📊</div>
+                    <div>
+                        <p class="text-sm text-gray-500">Profit Margin</p>
+                        <p class="text-2xl font-bold text-purple-600"><?php echo number_format($profit_margin, 1); ?>%</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm mt-6">
+                <h3 class="font-semibold text-lg text-gray-800 mb-4">All Sales Records</h3>
+                <div class="space-y-3">
+                    <?php if ($sales_records_result && $sales_records_result->num_rows > 0): ?>
+                        <?php while($row = $sales_records_result->fetch_assoc()): ?>
+                            <div class="flex items-center p-3 rounded-lg border border-gray-200">
+                                <div class="text-lg p-2 bg-green-50 rounded-lg mr-4">📈</div>
+                                <div class="flex-1">
+                                    <p class="font-semibold text-gray-800"><?php echo htmlspecialchars($row["CustomerName"]); ?></p>
+                                    <p class="text-xs text-gray-500"><?php echo date('M d, Y', strtotime($row["SaleDate"])); ?> • <?php echo htmlspecialchars($row["PaymentMethod"]); ?></p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-bold text-green-600">₱<?php echo number_format($row["Amount"], 2); ?></p>
+                                    <p class="text-xs text-gray-500"><?php echo htmlspecialchars($row["ProductType"]); ?> • <?php echo htmlspecialchars($row["Quantity"]); ?></p>
+                                </div>
+                                <div class="ml-4">
+                                     <button class="delete-btn text-gray-500 hover:text-red-600"
+                                        data-id="<?php echo $row["SaleID"]; ?>"
+                                        data-customer="<?php echo htmlspecialchars($row['CustomerName']); ?>">
+                                        🗑️
+                                    </button>
+                                </div>
+                            </div>
+                        <?php endwhile; ?>
+                    <?php else: ?>
+                        <p class='text-center text-gray-500 p-4'>No sales records found.</p>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Sale Modal -->
+    <div id="addSaleModal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center hidden z-50 opacity-0 transition-opacity duration-300 ease-in-out">
+        <div id="addSaleModalPanel" class="bg-white p-8 rounded-2xl shadow-md w-full max-w-2xl mx-auto m-4 opacity-0 scale-95 transform transition-all duration-300 ease-in-out">
+             <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-bold text-gray-900">Record New Sale</h2>
+                <button class="close-modal-btn text-gray-500 hover:text-gray-800 text-3xl leading-none">&times;</button>
+            </div>
+            <form action="sales.php" method="POST" class="space-y-4 text-sm mt-6">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="font-medium text-gray-700">Sale Date</label>
+                        <input type="date" name="sale_date" value="<?php echo date('Y-m-d'); ?>" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" required/>
+                    </div>
+                    <div>
+                        <label class="font-medium text-gray-700">Customer Name</label>
+                        <input type="text" name="customer_name" placeholder="e.g., John Doe" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" required/>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="font-medium text-gray-700">Product Type</label>
+                        <select name="product_type" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" required>
+                            <option value="">Select product</option>
+                            <option>Eggs</option>
+                            <option>Broiler Chicken</option>
+                            <option>Layer Hens</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="font-medium text-gray-700">Quantity</label>
+                        <input type="text" name="quantity" placeholder="e.g., 1000 pieces" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" required/>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="font-medium text-gray-700">Amount (₱)</label>
+                        <input type="number" name="amount" placeholder="0.00" step="0.01" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" required/>
+                    </div>
+                    <div>
+                        <label class="font-medium text-gray-700">Payment Method</label>
+                        <select name="payment_method" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" required>
+                            <option value="">Select method</option>
+                            <option>Cash</option>
+                            <option>Bank Transfer</option>
+                            <option>Check</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-3 pt-4">
+                     <button type="button" class="cancel-modal-btn px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50">Cancel</button>
+                     <button type="submit" name="add_sale" class="px-6 py-2 rounded-lg bg-poultrix-green text-white font-semibold hover:bg-green-700">Record Sale</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Sale Modal -->
+    <div id="deleteSaleModal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center hidden z-50 opacity-0 transition-opacity duration-300 ease-in-out">
+        <div id="deleteSaleModalPanel" class="bg-white p-8 rounded-2xl shadow-md w-full max-w-lg mx-auto m-4 opacity-0 scale-95 transform transition-all duration-300 ease-in-out">
+            <div class="text-center">
+                <h2 class="text-2xl font-bold text-gray-900">Confirm Deletion</h2>
+                <p class="text-gray-500 mt-2">Are you sure you want to delete this sales record?</p>
+                <p id="saleToDelete" class="font-semibold text-gray-800 mt-1"></p>
+                <form action="sales.php" method="POST" class="mt-6">
+                    <input type="hidden" name="sale_id_to_delete" id="sale_id_to_delete">
+                    <div class="flex justify-center gap-4">
+                        <button type="button" class="cancel-modal-btn px-6 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50">Cancel</button>
+                        <button type="submit" name="delete_sale" class="px-6 py-2 rounded-lg bg-poultrix-red text-white font-semibold hover:bg-red-700">Yes, Delete</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Report Modal -->
+    <div id="exportModal" class="modal fixed inset-0 bg-gray-900/40 flex items-center justify-center z-50 hidden opacity-0">
+        <div class="modal-content bg-white rounded-2xl shadow-lg w-full max-w-sm p-6 relative transform scale-95">
+            <div class="flex justify-between items-start mb-4">
+                <div>
+                    <h2 class="text-xl font-semibold text-gray-800">Export Report</h2>
+                    <p class="text-sm text-gray-500">Select the format for your report.</p>
+                </div>
+                <button onclick="closeExportModal()" class="text-gray-400 hover:text-gray-600 text-xl font-bold">&times;</button>
+            </div>
+            <div class="flex justify-around mt-6">
+                <button onclick="exportReport('csv')" class="flex flex-col items-center gap-2 text-gray-700 hover:text-poultrix-green">
+                    <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path></svg>
+                    <span>CSV</span>
+                </button>
+                <button onclick="exportReport('pdf')" class="flex flex-col items-center gap-2 text-gray-700 hover:text-poultrix-green">
+                    <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    <span>PDF</span>
+                </button>
+                <button onclick="exportReport('excel')" class="flex flex-col items-center gap-2 text-gray-700 hover:text-poultrix-green">
+                    <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2h-2m-4-4h4a2 2 0 012 2v10m-6-2H7a2 2 0 01-2-2V7a2 2 0 012-2h2"></path></svg>
+                    <span>Excel</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <?php $conn->close(); ?>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- Generic Modal Handler ---
+        const handleModal = (modalId, openTriggers, options = {}) => {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            const modalPanel = modal.querySelector('div[id$="Panel"], .modal-content'); 
+            const closeBtns = modal.querySelectorAll('.close-modal-btn, .cancel-modal-btn');
+
+            const open = (triggerBtn) => {
+                if (options.onOpen) {
+                    options.onOpen(triggerBtn);
+                }
+                modal.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    modal.classList.remove('opacity-0');
+                    if(modalPanel) modalPanel.classList.remove('opacity-0', 'scale-95');
+                });
+            };
+            
+            const close = () => {
+                modal.classList.add('opacity-0');
+                if(modalPanel) modalPanel.classList.add('opacity-0', 'scale-95');
+                setTimeout(() => modal.classList.add('hidden'), 300);
+            };
+
+            document.querySelectorAll(openTriggers).forEach(btn => btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                open(btn);
+            }));
+            
+            closeBtns.forEach(btn => btn.addEventListener('click', close));
+            modal.addEventListener('click', e => { if (e.target === modal) close(); });
+        };
+        
+        // --- Initialize All Modals ---
+        handleModal('addSaleModal', '#addSaleBtn');
+        
+        handleModal('deleteSaleModal', '.delete-btn', {
+            onOpen: (triggerBtn) => {
+                document.getElementById('sale_id_to_delete').value = triggerBtn.dataset.id;
+                document.getElementById('saleToDelete').textContent = `Sale for "${triggerBtn.dataset.customer}"`;
+            }
+        });
+
+        // Export Modal
+        const exportModal = document.getElementById('exportModal');
+        const exportReportBtn = document.getElementById('exportReportBtn');
+        exportReportBtn.addEventListener('click', () => {
+            exportModal.classList.remove('hidden');
+            setTimeout(() => {
+                exportModal.classList.remove('opacity-0');
+                exportModal.querySelector('.modal-content').classList.remove('scale-95');
+            }, 10);
+        });
+
+        window.closeExportModal = function() {
+            exportModal.classList.add('opacity-0');
+            exportModal.querySelector('.modal-content').classList.add('scale-95');
+            setTimeout(() => {
+                exportModal.classList.add('hidden');
+            }, 250);
+        }
+
+        window.exportReport = function(format) {
+            window.location.href = `../reports/export.php?report=Sales&format=${format}`;
+            closeExportModal();
+        }
+    });
+    </script>
+    <script src="/Poultrix/assets/main_js/app.js"></script>
+</body>
+</html>
