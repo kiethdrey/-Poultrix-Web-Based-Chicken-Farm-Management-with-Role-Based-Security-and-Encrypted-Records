@@ -38,7 +38,6 @@
             </a>
           </nav>
 
-          <!-- Add 'novalidate' to disable default browser validation and allow custom script to run -->
           <form id="login-form" class="space-y-5" novalidate>
             <div>
               <label class="block text-sm font-medium text-gray-700 mb-1" for="login-email">Email</label>
@@ -64,14 +63,12 @@
       </section>
     </main>
 
-    <!-- Script updated to handle custom validation messages -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const loginForm = document.getElementById('login-form');
             const emailInput = document.getElementById('login-email');
             const passwordInput = document.getElementById('login-password');
 
-            // Clear custom validation message when the user starts typing
             emailInput.addEventListener('input', () => {
                 emailInput.setCustomValidity('');
             });
@@ -80,43 +77,35 @@
             });
 
             loginForm.addEventListener('submit', function(event) {
-                event.preventDefault(); // Always prevent default submission first
+                event.preventDefault(); 
 
                 const email = emailInput.value;
                 const password = passwordInput.value;
                 
-                // --- Custom Validation ---
-
-                // 1. Check if fields are empty
                 if (email.trim() === '') {
                     emailInput.setCustomValidity('Please fill out this field.');
                     emailInput.reportValidity();
-                    return; // Stop the function
+                    return;
                 }
                 if (password.trim() === '') {
                     passwordInput.setCustomValidity('Please fill out this field.');
                     passwordInput.reportValidity();
-                    return; // Stop the function
+                    return; 
                 }
 
-                // 2. Check for valid email format (@ symbol)
                 if (!email.includes('@')) {
                     emailInput.setCustomValidity("Please include an '@' in the email address.");
                     emailInput.reportValidity();
-                    return; // Stop the function
+                    return; 
                 }
 
-                // If all validations pass, clear any lingering custom messages
                 emailInput.setCustomValidity('');
                 passwordInput.setCustomValidity('');
                 
-                // --- Proceed with login ---
                 console.log('Login successful');
 
-                // Store user role in session storage to be used by other pages
                 sessionStorage.setItem('userRole', 'Farm Owner');
 
-                // Redirect to the dashboard
                 window.location.href = '/assets/pages/dashboard/ownerDashboard.html';
             });
         });
