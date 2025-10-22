@@ -1,10 +1,10 @@
 <?php
 // Database configuration
-define('DB_HOST', '127.0.0.1');
-define('DB_USERNAME', 'root');
-define('DB_PASSWORD', '');
-define('DB_NAME', 'poultrix_db');
-define('DB_PORT', 3307);
+define('DB_HOST', 'localhost');
+define('DB_USERNAME', 'xthmlwjf_poultrix_db');
+define('DB_PASSWORD', '#Poultrix2025');
+define('DB_NAME', 'xthmlwjf_poultrix_db');
+define('DB_PORT', 3306);
 
 // Dynamically determine the base URL
 $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' || $_SERVER['SERVER_PORT'] == 443) ? "https://" : "http://";

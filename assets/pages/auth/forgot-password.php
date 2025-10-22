@@ -1,15 +1,15 @@
 <?php
+// Use PHPMailer classes
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
 
+// Include your project's files
 require_once __DIR__ . '/../../../vendor/autoload.php';
-
 require_once __DIR__ . '/../../../includes/session.php';
 require_once __DIR__ . '/../../../config.php';
 
 $error_message = '';
-$debug_info = []; // For debugging
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = $_POST['email'];
@@ -35,34 +35,27 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $_SESSION['reset_email'] = $email;
                 $_SESSION['code_timestamp'] = time(); // Add expiration tracking
 
+                // --- PHPMailer with Mailtrap SMTP LOGIC ---
                 $mail = new PHPMailer(true);
 
                 try {
-                    // Enable verbose debug output (comment out in production)
-                    // $mail->SMTPDebug = SMTP::DEBUG_SERVER;
-                    // $mail->Debugoutput = function($str, $level) {
-                    //     error_log("SMTP Debug level $level: $str");
-                    // };
-
-                    //Server settings - GMAIL SMTP
+                    // 1. Configure PHPMailer for Mailtrap Sending SMTP
+                    // $mail->SMTPDebug = SMTP::DEBUG_SERVER; // Enable for detailed debugging output
                     $mail->isSMTP();
-                    $mail->Host       = 'smtp.gmail.com';
+                    $mail->Host       = 'live.smtp.mailtrap.io'; // Mailtrap Sending SMTP server
                     $mail->SMTPAuth   = true;
-                    $mail->Username   = 'kiethdrey@gmail.com'; // YOUR Gmail address
-                    $mail->Password   = 'sqya bqxc xqzk erpy';    // YOUR 16-char App Password (no spaces)
+                    $mail->Username   = 'api'; // This is always 'api' for Mailtrap Sending
+                    $mail->Password   = '068f64a2212adc1b47ad623d9835d6be'; // IMPORTANT: Replace with your Mailtrap API Key
                     $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
                     $mail->Port       = 587;
                     
-                    // Add timeout settings
-                    $mail->Timeout = 10;
-                    $mail->SMTPKeepAlive = false;
+                    // 2. Set Recipients and From address
+                    // IMPORTANT: The "from" address must be from a domain you have verified in Mailtrap
+                    $mail->setFrom('poultrixsupport@mypoultrix.x10.mx', 'Poultrix Support');
+                    $mail->addAddress($email); // Send to the user who made the request
+                    $mail->addReplyTo('poultrixsupport@mypoultrix.x10.mx', 'Poultrix Support');
 
-                    //Recipients
-                    $mail->setFrom('kiethdrey@gmail.com', 'Poultrix Support');
-                    $mail->addAddress($email);
-                    $mail->addReplyTo('poultrixsupport@poultrix.x10.mx', 'Poultrix Support');
-
-                    // Content
+                    // 3. Set Email Content
                     $mail->isHTML(true);
                     $mail->Subject = 'Poultrix - Password Reset Verification Code';
                     $mail->Body    = "
@@ -73,28 +66,24 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     ";
                     $mail->AltBody = "Your verification code is: {$verification_code}\n\nThis code will expire in 15 minutes.";
 
+                    // 4. Send the email
                     $mail->send();
                     
-                    // Success - redirect
+                    // Success - redirect to verification page
                     header("Location: verify-email.php?email=" . urlencode($email));
                     exit();
 
                 } catch (Exception $e) {
                     $error_message = "Failed to send email. Please try again later.";
-                    // Log detailed error (don't show to user)
-                    error_log("PHPMailer Error: {" . "$mail->ErrorInfo}");
-                    error_log("Exception: " . $e->getMessage());
-                    
-                    // Uncomment to see detailed error (ONLY for debugging)
-                    // $error_message = "Mailer Error: {" . "$mail->ErrorInfo}";
+                    // Log detailed error for debugging, but don't show it to the user.
+                    error_log("PHPMailer Error with Mailtrap: " . $mail->ErrorInfo);
                 }
+                // --- END OF PHPMailer LOGIC ---
+
             } else {
-                // Security: Don't reveal if email exists or not
-                // But for debugging, you can temporarily use different message
-                $error_message = "If that email exists, a verification code has been sent.";
-                
-                // For debugging only - comment out in production:
-                // $error_message = "No user found with that email address.";
+                // Security: Don't reveal if an email exists.
+                // Display a generic message.
+                $error_message = "If an account with that email exists, a verification code has been sent.";
             }
             $stmt->close();
         }
@@ -173,3 +162,4 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     </main>
 </body>
 </html>
+
