@@ -1,12 +1,12 @@
 <?php
-// Use PHPMailer classes
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
 
-// Include your project's files
+// Adjust the path to the Composer autoload file
 require_once __DIR__ . '/../../../vendor/autoload.php';
-require_once __DIR__ . '/../../../includes/session.php';
+
+session_start();
 require_once __DIR__ . '/../../../config.php';
 
 $error_message = '';
@@ -19,74 +19,97 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     } else {
         $sql = "SELECT UserID FROM USER WHERE Email = ?";
         $stmt = $conn->prepare($sql);
-        
-        if (!$stmt) {
-            $error_message = "Database error: " . $conn->error;
-            error_log("DB prepare failed: " . $conn->error);
-        } else {
-            $stmt->bind_param("s", $email);
-            $stmt->execute();
-            $result = $stmt->get_result();
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+        $result = $stmt->get_result();
 
-            if ($result->num_rows > 0) {
-                // Generate verification code
-                $verification_code = rand(100000, 999999);
-                $_SESSION['verification_code'] = $verification_code;
-                $_SESSION['reset_email'] = $email;
-                $_SESSION['code_timestamp'] = time(); // Add expiration tracking
+        if ($result->num_rows > 0) {
+            // Generate a verification code and store it in the session
+            $verification_code = rand(100000, 999999);
+            $_SESSION['verification_code'] = $verification_code;
+            $_SESSION['reset_email'] = $email;
 
-                // --- PHPMailer with Mailtrap SMTP LOGIC ---
-                $mail = new PHPMailer(true);
+            // Create an instance; passing `true` enables exceptions
+            $mail = new PHPMailer(true);
 
-                try {
-                    // 1. Configure PHPMailer for Mailtrap Sending SMTP
-                    // $mail->SMTPDebug = SMTP::DEBUG_SERVER; // Enable for detailed debugging output
-                    $mail->isSMTP();
-                    $mail->Host       = 'live.smtp.mailtrap.io'; // Mailtrap Sending SMTP server
-                    $mail->SMTPAuth   = true;
-                    $mail->Username   = 'api'; // This is always 'api' for Mailtrap Sending
-                    $mail->Password   = '068f64a2212adc1b47ad623d9835d6be'; // IMPORTANT: Replace with your Mailtrap API Key
-                    $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-                    $mail->Port       = 587;
-                    
-                    // 2. Set Recipients and From address
-                    // IMPORTANT: The "from" address must be from a domain you have verified in Mailtrap
-                    $mail->setFrom('poultrixsupport@mypoultrix.x10.mx', 'Poultrix Support');
-                    $mail->addAddress($email); // Send to the user who made the request
-                    $mail->addReplyTo('poultrixsupport@mypoultrix.x10.mx', 'Poultrix Support');
+            try {
+                //Server settings
+                $mail->isSMTP();
+                $mail->Host       = 'mail.poultrix.x10.mx';
+                $mail->SMTPAuth   = true;
+                $mail->Username   = 'poultrixsupport@poultrix.x10.mx'; // Assuming this is the username
+                $mail->Password   = '#Poultrix2025';
+                $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+                $mail->Port       = 587;
 
-                    // 3. Set Email Content
-                    $mail->isHTML(true);
-                    $mail->Subject = 'Poultrix - Password Reset Verification Code';
-                    $mail->Body    = "
-                        <h2>Password Reset Request</h2>
-                        <p>Your verification code is: <strong>{$verification_code}</strong></p>
-                        <p>This code will expire in 15 minutes.</p>
-                        <p>If you didn't request this, please ignore this email.</p>
-                    ";
-                    $mail->AltBody = "Your verification code is: {$verification_code}\n\nThis code will expire in 15 minutes.";
+                //Recipients
+                $mail->setFrom('poultrixsupport@poultrix.x10.mx', 'Poultrix Support');
+                $mail->addAddress($email);
 
-                    // 4. Send the email
-                    $mail->send();
-                    
-                    // Success - redirect to verification page
-                    header("Location: verify-email.php?email=" . urlencode($email));
-                    exit();
+                // **EDITED: Content is now HTML**
+                $mail->isHTML(true); // Sending an HTML email
+                $mail->Subject = 'Poultrix - Password Reset Verification Code';
+                
+                // HTML Email Body with inline CSS for compatibility
+                $html_body = '
+                    <!DOCTYPE html>
+                    <html lang="en">
+                    <head>
+                        <meta charset="UTF-8">
+                        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                        <title>Password Reset</title>
+                        <style>
+                            /* Basic Reset */
+                            body { margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #f0fdf4; }
+                            .container { max-width: 600px; margin: 30px auto; padding: 20px; background-color: #ffffff; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); border-top: 5px solid #059669; }
+                            .header { text-align: center; padding-bottom: 20px; }
+                            .logo { font-size: 28px; font-weight: bold; color: #059669; margin: 0; }
+                            .content { padding: 20px; text-align: center; }
+                            .code-box { display: inline-block; padding: 15px 30px; margin: 20px 0; font-size: 32px; font-weight: bold; color: #ffffff; background-color: #059669; border-radius: 4px; letter-spacing: 5px; }
+                            .footer { text-align: center; padding-top: 20px; font-size: 12px; color: #6b7280; }
+                            p { line-height: 1.5; color: #374151; }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="container">
+                            <div class="header">
+                                <h1 class="logo">Poultrix</h1>
+                            </div>
+                            <div class="content">
+                                <h2 style="color: #1f2937; font-size: 24px;">Password Reset Request</h2>
+                                <p>You recently requested a password reset for your Poultrix account. Use the verification code below to proceed.</p>
+                                <div class="code-box">
+                                    ' . $verification_code . '
+                                </div>
+                                <p>If you did not request a password reset, please ignore this email. Your password will remain unchanged.</p>
+                                <p style="font-size: 14px; margin-top: 30px;">This code is valid for a single use and will expire shortly.</p>
+                            </div>
+                            <div class="footer">
+                                &copy; ' . date("Y") . ' Poultrix. All rights reserved.
+                            </div>
+                        </div>
+                    </body>
+                    </html>
+                ';
 
-                } catch (Exception $e) {
-                    $error_message = "Failed to send email. Please try again later.";
-                    // Log detailed error for debugging, but don't show it to the user.
-                    error_log("PHPMailer Error with Mailtrap: " . $mail->ErrorInfo);
-                }
-                // --- END OF PHPMailer LOGIC ---
+                $mail->Body = $html_body;
+                // Add a plain-text version for email clients that don't support HTML
+                $mail->AltBody = 'Your password reset verification code is: ' . $verification_code . '. If you did not request this, please ignore this email.';
 
-            } else {
-                // Security: Don't reveal if an email exists.
-                // Display a generic message.
-                $error_message = "If an account with that email exists, a verification code has been sent.";
+
+                $mail->send();
+
+                // Redirect to the verification page
+                header("Location: verify-email.php?email=" . urlencode($email));
+                exit();
+
+            } catch (Exception $e) {
+                $error_message = "Message could not be sent. Mailer Error: {$mail->ErrorInfo}";
             }
-            $stmt->close();
+        } else {
+            $error_message = "No user found with that email address.";
         }
+        $stmt->close();
     }
     $conn->close();
 }
@@ -138,7 +161,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             <?php if (!empty($error_message)): ?>
             <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative my-4" role="alert">
-              <span class="block sm:inline"><?php echo htmlspecialchars($error_message); ?></span>
+              <span class="block sm:inline"><?php echo $error_message; ?></span>
             </div>
             <?php endif; ?>
             
@@ -162,4 +185,3 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     </main>
 </body>
 </html>
-

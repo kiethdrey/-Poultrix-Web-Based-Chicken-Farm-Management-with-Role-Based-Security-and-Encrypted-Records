@@ -82,7 +82,6 @@ $conn->close();
             </div>
           <?php endif; ?>
 
-          <!-- Add 'novalidate' to disable default browser validation and allow custom script to run -->
           <form id="login-form" class="space-y-5" method="POST" action="login.php" novalidate>
             <div>
               <label class="block text-sm font-medium text-gray-700 mb-1" for="login-email">Email</label>
@@ -92,9 +91,11 @@ $conn->close();
               <label class="block text-sm font-medium text-gray-700 mb-1" for="login-password">Password</label>
               <div class="relative">
                 <input class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 pr-10 focus:outline-none focus:ring-2 focus:ring-poultrix-green" placeholder="Enter your password" type="password" id="login-password" name="password" required/>
-                <div class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500">
+                
+                <div id="toggle-password" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 cursor-pointer">
                   <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
                 </div>
+
               </div>
             </div>
             <div class="text-right">
@@ -108,12 +109,35 @@ $conn->close();
       </section>
     </main>
 
-    <!-- Script updated to handle custom validation messages -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const loginForm = document.getElementById('login-form');
             const emailInput = document.getElementById('login-email');
             const passwordInput = document.getElementById('login-password');
+            
+            // --- NEW: Password Toggle ---
+            const togglePassword = document.getElementById('toggle-password');
+            
+            // Define the SVGs for the icons
+            const eyeIconSVG = `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>`;
+            const eyeSlashIconSVG = `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7 1.274-4.057 5.064-7 9.542-7 .847 0 1.669.13 2.458.38M5.12 5.12A10.02 10.02 0 0112 5c4.478 0 8.268 2.943 9.542 7a10.02 10.02 0 01-3.376 4.88M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1l22 22" /></svg>`;
+
+            togglePassword.addEventListener('click', function() {
+                // Toggle the input type
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                
+                // Toggle the icon
+                if (type === 'password') {
+                    // Show the 'eye' icon
+                    this.innerHTML = eyeIconSVG;
+                } else {
+                    // Show the 'eye-slash' icon
+                    this.innerHTML = eyeSlashIconSVG;
+                }
+            });
+            // --- End of Password Toggle ---
+
 
             // Clear custom validation message when the user starts typing
             emailInput.addEventListener('input', () => {
