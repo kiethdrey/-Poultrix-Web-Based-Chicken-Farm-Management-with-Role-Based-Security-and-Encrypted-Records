@@ -104,7 +104,7 @@ if ($expense_chart_result = $conn->query($expense_query)) {
     </style>
 </head>
 
-<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
+<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased dark:bg-gray-800 dark:text-gray-200">
     <?php require_once __DIR__ . '/../../components_main/sidebar.php'; ?>
 
     <div id="main-content" class="flex-1 flex flex-col h-screen ml-64 transition-all duration-300 ease-in-out">

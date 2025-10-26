@@ -71,7 +71,7 @@ $sales_records_result = $conn->query("SELECT * FROM SALES WHERE IsDeleted = FALS
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
-      tailwind.config = { theme: { extend: { fontFamily: { 'sans': ['Inter', 'sans-serif'] }, colors: { 'poultrix-green': '#10B981', 'poultrix-red': '#EF4444', 'poultrix-sidebar': '#F0FDF4', 'poultrix-content-bg': '#F9FAFB' } } } }
+      tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { 'sans': ['Inter', 'sans-serif'] }, colors: { 'poultrix-green': '#10B981', 'poultrix-red': '#EF4444', 'poultrix-sidebar': '#F0FDF4', 'poultrix-content-bg': '#F9FAFB' } } } }
     </script>
     <style>
         .modal {
@@ -82,7 +82,7 @@ $sales_records_result = $conn->query("SELECT * FROM SALES WHERE IsDeleted = FALS
         }
     </style>
 </head>
-<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
+<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased dark:bg-gray-800 dark:text-gray-200">
     <?php require_once __DIR__ . '/../../components_main/sidebar.php'; ?>
 
     <div id="main-content" class="flex-1 flex flex-col h-screen ml-64 transition-all duration-300 ease-in-out">
