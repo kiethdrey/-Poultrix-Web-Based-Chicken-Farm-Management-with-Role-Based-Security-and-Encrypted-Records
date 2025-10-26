@@ -5,8 +5,8 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Updated paths for PHP components
     const componentPaths = {
-        sidebar: '/Poultrix/assets/components_main/sidebar.php',
-        navbar: '/Poultrix/assets/components_main/header.php', // renamed for clarity
+        sidebar: '/assets/components_main/sidebar.php',
+        navbar: '/assets/components_main/header.php', // renamed for clarity
     };
 
     async function loadComponent(url, placeholder) {
