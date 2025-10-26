@@ -129,10 +129,7 @@ function handleThemeToggle() {
             }
         };
 
-        let savedTheme = localStorage.getItem('theme');
-        if (!savedTheme) {
-             savedTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        }
+        let savedTheme = localStorage.getItem('theme') || 'light';
 
         applyTheme(savedTheme);
 
