@@ -159,8 +159,8 @@ function getStatusClass($status) {
 <body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
     <?php require_once __DIR__ . '/../../components_main/sidebar.php'; ?>
 
-    <div id="main-content" class="flex-1 flex flex-col h-screen">
-        <?php require_once __DIR__ . '/../../components_main/navbar.php'; ?>
+<div id="main-content" class="flex-1 flex flex-col h-screen ml-64 transition-all duration-300 ease-in-out">
+            <?php require_once __DIR__ . '/../../components_main/navbar.php'; ?>
         
         <main class="flex-1 p-6 overflow-y-auto">
             
@@ -235,7 +235,7 @@ function getStatusClass($status) {
                     
                     <div class="flex flex-col items-start md:items-center text-sm">
                         <span class="px-3 py-1 text-xs font-semibold rounded-full <?php echo getStatusClass($item['Status']); ?>"><?php echo htmlspecialchars($item['Status']); ?></span>
-                        <div class="text-xs text-gray-400 mt-1">Updated: <?php echo date('Y-m-d', strtotime($item['UpdatedAt'])); ?></div>
+                        <div class="text-xs text-gray-400 mt-1">Updated: <?php echo date('M d, Y', strtotime($item['UpdatedAt'])); ?></div>
                     </div>
                     
                     <button onclick="openUpdateStockModal(<?php echo htmlspecialchars(json_encode($item)); ?>)" class="w-full md:w-auto px-4 py-2 text-sm font-semibold text-white bg-poultrix-green rounded-lg hover:bg-green-700 transition-colors">Update Stock</button>
