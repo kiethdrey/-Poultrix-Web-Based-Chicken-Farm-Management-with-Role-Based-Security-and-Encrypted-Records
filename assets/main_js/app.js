@@ -107,6 +107,47 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+function handleThemeToggle() {
+        const themeToggleBtn = document.getElementById('theme-toggle-btn');
+        const darkIcon = document.getElementById('theme-toggle-dark-icon');
+        const lightIcon = document.getElementById('theme-toggle-light-icon');
+
+        if (!themeToggleBtn || !darkIcon || !lightIcon) {
+            setTimeout(handleThemeToggle, 50); 
+            return;
+        }
+
+        const applyTheme = (theme) => {
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark');
+                darkIcon.classList.add('hidden');
+                lightIcon.classList.remove('hidden');
+            } else {
+                document.documentElement.classList.remove('dark');
+                darkIcon.classList.remove('hidden');
+                lightIcon.classList.add('hidden');
+            }
+        };
+
+        let savedTheme = localStorage.getItem('theme');
+        if (!savedTheme) {
+             savedTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+
+        applyTheme(savedTheme);
+
+        themeToggleBtn.addEventListener('click', () => {
+            let newTheme;
+            if (document.documentElement.classList.contains('dark')) {
+                newTheme = 'light';
+            } else {
+                newTheme = 'dark';
+            }
+            localStorage.setItem('theme', newTheme);
+            applyTheme(newTheme);
+        });
+    }
+
     async function initializeLayout() {
         await Promise.all([
             loadComponent(componentPaths.sidebar, sidebarPlaceholder),
@@ -114,8 +155,9 @@ document.addEventListener('DOMContentLoaded', function() {
         ]);
         
         highlightActiveSidebarLink();
-        handleSidebarToggle(); // This will now work correctly
+        handleSidebarToggle(); 
         handleLogout();
+        handleThemeToggle();
         
         const pageTitleEl = document.getElementById('page-title');
         if (pageTitleEl) {

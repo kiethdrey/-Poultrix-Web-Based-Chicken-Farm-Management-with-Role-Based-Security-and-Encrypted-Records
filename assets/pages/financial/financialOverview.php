@@ -80,6 +80,7 @@ if ($expense_chart_result = $conn->query($expense_query)) {
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
       tailwind.config = {
+        darkMode: 'class',
         theme: {
           extend: {
             fontFamily: { 'sans': ['Inter', 'sans-serif'] },
