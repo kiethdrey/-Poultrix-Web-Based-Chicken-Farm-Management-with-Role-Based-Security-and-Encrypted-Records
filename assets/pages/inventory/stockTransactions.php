@@ -156,7 +156,7 @@ if ($transactions_result && $transactions_result->num_rows > 0) {
                 <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex justify-between items-center">
                     <div>
                         <p class="font-semibold text-gray-800"><?php echo htmlspecialchars($transaction['ItemName']); ?></p>
-                        <p class="text-xs text-gray-500"><?php echo date('Y-m-d', strtotime($transaction['transaction_date'])); ?></p>
+                        <p class="text-xs text-gray-500"><?php echo date('M d, Y', strtotime($transaction['transaction_date'])); ?></p>
                     </div>
                     <div class="flex items-center gap-6 text-sm text-right">
                         <?php if ($transaction['transaction_type'] == 'in'): ?>
