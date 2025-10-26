@@ -88,7 +88,7 @@ if ($item['Quantity'] <= $item['MinStock'] * 0.5) {
 
         <div>
           <p class="text-gray-500 font-medium">Last Updated</p>
-          <p class="text-gray-800"><?php echo date('M d, Y', strtotime($item['UpdatedAt'])); ?></p>
+          <p class="text-gray-800"><?php echo date('Y-m-d', strtotime($item['UpdatedAt'])); ?></p>
         </div>
       </div>
 
