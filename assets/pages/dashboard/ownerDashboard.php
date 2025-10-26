@@ -285,6 +285,6 @@ $medicine_units = ($medicine_result && $medicine_result->num_rows > 0) ? $medici
         }
     });
     </script> 
-    <script src="/Poultrix/assets/main_js/app.js"></script>
+    <script src="<?php echo BASE_URL; ?>/assets/main_js/app.js"></script>
 </body>
 </html>

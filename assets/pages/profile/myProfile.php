@@ -168,6 +168,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['update_profile'])) {
     
     <?php $conn->close(); // <<< MOVE THE CLOSE CALL HERE ?>
     
-    <script src="/Poultrix/assets/main_js/app.js"></script>
+    <script src="<?php echo BASE_URL; ?>/assets/main_js/app.js"></script>
 </body>
 </html>

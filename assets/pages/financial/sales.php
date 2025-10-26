@@ -343,6 +343,6 @@ $sales_records_result = $conn->query("SELECT * FROM SALES WHERE IsDeleted = FALS
         }
     });
     </script>
-    <script src="/Poultrix/assets/main_js/app.js"></script>
+    <script src="<?php echo BASE_URL; ?>/assets/main_js/app.js"></script>
 </body>
 </html>

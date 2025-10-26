@@ -362,7 +362,7 @@ function getStatusClass($status) {
         </div>
     </div>
 
-    <script src="/Poultrix/assets/main_js/app.js"></script>
+    <script src="<?php echo BASE_URL; ?>/assets/main_js/app.js"></script>
     <script>
         const addItemModal = document.getElementById('addItemModal');
         const addItemModalContent = addItemModal.querySelector('.modal-content');
