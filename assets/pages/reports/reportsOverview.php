@@ -143,7 +143,7 @@ $recent_reports_result = $conn->query($recent_reports_sql);
                     <div>
                         <div class="flex items-center justify-between mb-3">
                             <div class="w-10 h-10 flex items-center justify-center bg-green-100 rounded-full text-2xl">📊</div>
-                            <span class="text-xs text-gray-500">📅 <?php echo $production_data['last_production_date'] ? date("Y-m-d", strtotime($production_data['last_production_date'])) : 'N/A'; ?></span>
+                            <span class="text-xs text-gray-500">📅 <?php echo $production_data['last_production_date'] ? date("mm-dd-yyyy", strtotime($production_data['last_production_date'])) : 'N/A'; ?></span>
                         </div>
                         <h4 class="text-lg font-semibold text-gray-900 mb-2">Production Report</h4>
                         <p class="text-sm text-gray-500 mb-4">Total Eggs: <?php echo number_format($production_data['total_eggs'] ?? 0); ?>, Total Mortality: <?php echo number_format($production_data['total_mortality'] ?? 0); ?></p>
@@ -155,7 +155,7 @@ $recent_reports_result = $conn->query($recent_reports_sql);
                     <div>
                         <div class="flex items-center justify-between mb-3">
                             <div class="w-10 h-10 flex items-center justify-center bg-blue-100 rounded-full text-2xl">💰</div>
-                            <span class="text-xs text-gray-500">📅 <?php echo $financial_data['last_financial_date'] ? date("Y-m-d", strtotime($financial_data['last_financial_date'])) : 'N/A'; ?></span>
+                            <span class="text-xs text-gray-500">📅 <?php echo $financial_data['last_financial_date'] ? date("mm-dd-yyyy", strtotime($financial_data['last_financial_date'])) : 'N/A'; ?></span>
                         </div>
                         <h4 class="text-lg font-semibold text-gray-900 mb-2">Financial Report</h4>
                         <p class="text-sm text-gray-500 mb-4">Sales: ₱<?php echo number_format($financial_data['total_sales'] ?? 0, 2); ?>, Expenses: ₱<?php echo number_format($financial_data['total_expenses'] ?? 0, 2); ?></p>
@@ -167,7 +167,7 @@ $recent_reports_result = $conn->query($recent_reports_sql);
                     <div>
                         <div class="flex items-center justify-between mb-3">
                             <div class="w-10 h-10 flex items-center justify-center bg-purple-100 rounded-full text-2xl">📈</div>
-                            <span class="text-xs text-gray-500">📅 <?php echo $health_data['last_health_date'] ? date("Y-m-d", strtotime($health_data['last_health_date'])) : 'N/A'; ?></span>
+                            <span class="text-xs text-gray-500">📅 <?php echo $health_data['last_health_date'] ? date("mm-dd-yyyy", strtotime($health_data['last_health_date'])) : 'N/A'; ?></span>
                         </div>
                         <h4 class="text-lg font-semibold text-gray-900 mb-2">Health Report</h4>
                         <p class="text-sm text-gray-500 mb-4">Vaccinations: <?php echo $health_data['total_vaccinations'] ?? 0; ?>, Medications: <?php echo $health_data['total_medications'] ?? 0; ?></p>
