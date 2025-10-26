@@ -151,7 +151,7 @@ foreach ($inventory_items as $item) {
 <body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
     <?php require_once __DIR__ . '/../../components_main/sidebar.php'; ?>
     
-    <div id="main-content" class="flex-1 flex flex-col h-screen">
+    <div id="main-content" class="flex-1 flex flex-col h-screen ml-64 transition-all duration-300 ease-in-out">
         <?php require_once __DIR__ . '/../../components_main/navbar.php'; ?>
         
         <main class="flex-1 p-6 overflow-y-auto">

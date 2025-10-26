@@ -108,7 +108,7 @@ if ($transactions_result && $transactions_result->num_rows > 0) {
 <body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
     <?php require_once __DIR__ . '/../../components_main/sidebar.php'; ?>
     
-    <div id="main-content" class="flex-1 flex flex-col h-screen">
+    <div id="main-content" class="flex-1 flex flex-col h-screen ml-64 transition-all duration-300 ease-in-out">
         <?php require_once __DIR__ . '/../../components_main/navbar.php'; ?>
         
         <main class="flex-1 p-6 overflow-y-auto">
@@ -156,7 +156,7 @@ if ($transactions_result && $transactions_result->num_rows > 0) {
                 <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex justify-between items-center">
                     <div>
                         <p class="font-semibold text-gray-800"><?php echo htmlspecialchars($transaction['ItemName']); ?></p>
-                        <p class="text-xs text-gray-500"><?php echo date('M d, Y', strtotime($transaction['transaction_date'])); ?></p>
+                        <p class="text-xs text-gray-500"><?php echo date('Y-m-d', strtotime($transaction['transaction_date'])); ?></p>
                     </div>
                     <div class="flex items-center gap-6 text-sm text-right">
                         <?php if ($transaction['transaction_type'] == 'in'): ?>
