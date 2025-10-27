@@ -99,25 +99,25 @@ while($row = $expense_result->fetch_assoc()) {
             </div>
 
             <div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-6">
-                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm dark:border-gray-700">
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm dark:bg-gray-900 dark:border-gray-700">
                     <p class="text-sm text-gray-500 font-medium dark:text-gray-400">Total Revenue</p>
                     <p class="text-3xl font-bold text-poultrix-green mt-1" id="total-revenue">₱<?php echo number_format($total_sales, 2); ?></p>
                     <p class="text-xs text-gray-400 mt-1 dark:text-gray-500">This month</p>
                 </div>
 
-                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm dark:border-gray-700">
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm dark:bg-gray-900 dark:border-gray-700">
                     <p class="text-sm text-gray-500 font-medium dark:text-gray-400">Total Expenses</p>
                     <p class="text-3xl font-bold text-red-600 mt-1" id="total-expenses">₱<?php echo number_format($total_expenses, 2); ?></p>
                     <p class="text-xs text-gray-400 mt-1 dark:text-gray-500">This month</p>
                 </div>
 
-                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm dark:border-gray-700">
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm dark:bg-gray-900 dark:border-gray-700">
                     <p class="text-sm text-gray-500 font-medium dark:text-gray-400">Net Profit</p>
                     <p class="text-3xl font-bold text-blue-600 mt-1" id="net-profit">₱<?php echo number_format($net_profit, 2); ?></p>
                     <p class="text-xs text-gray-400 mt-1 dark:text-gray-500">This month</p>
                 </div>
 
-                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm dark:border-gray-700">
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm dark:bg-gray-900 dark:border-gray-700">
                     <p class="text-sm text-gray-500 font-medium dark:text-gray-400">Profit Margin</p>
                     <p class="text-3xl font-bold text-purple-600 mt-1" id="profit-margin"><?php echo number_format($profit_margin, 1); ?>%</p>
                     <p class="text-xs text-gray-400 mt-1 dark:text-gray-500">This month</p>

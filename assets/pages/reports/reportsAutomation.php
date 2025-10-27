@@ -86,19 +86,19 @@ require_once __DIR__ . '/../../../config.php';
                 </div>
 
                 <div class="grid grid-cols-3 gap-6">
-                    <div class="bg-green-50 p-4 rounded-lg flex flex-col justify-between h-24 dark:border-gray-800">
+                    <div class="bg-green-50 p-4 rounded-lg flex flex-col justify-between h-24 dark:bg-gray-900 dark:border-gray-800">
                         <div class="text-2xl text-status-active dark:text-green-400">🕐</div>
                         <p class="text-xs text-gray-500 dark:text-gray-400">Auto Archive</p>
                         <p class="text-lg font-bold text-status-active dark:text-green-400">Active</p>
                     </div>
 
-                    <div class="bg-red-50 p-4 rounded-lg flex flex-col justify-between h-24 dark:border-gray-800">
+                    <div class="bg-red-50 p-4 rounded-lg flex flex-col justify-between h-24 dark:bg-gray-900 dark:border-gray-800">
                         <div class="text-2xl text-status-deleted dark:text-green-400">🗑️</div>
                         <p class="text-xs text-gray-500 dark:text-gray-400">Auto Delete</p>
                         <p class="text-lg font-bold text-status-deleted dark:text-green-400">Active</p>
                     </div>
 
-                    <div class="bg-blue-50 p-4 rounded-lg flex flex-col justify-between h-24 dark:border-gray-800">
+                    <div class="bg-blue-50 p-4 rounded-lg flex flex-col justify-between h-24 dark:bg-gray-900 dark:border-gray-800">
                         <div class="text-2xl text-status-running dark:text-green-400">⚙️</div>
                         <p class="text-xs text-gray-500 dark:text-gray-400">Scheduled Cleanup</p>
                         <p class="text-lg font-bold text-status-running dark:text-green-400">Daily 2:00 AM</p>
