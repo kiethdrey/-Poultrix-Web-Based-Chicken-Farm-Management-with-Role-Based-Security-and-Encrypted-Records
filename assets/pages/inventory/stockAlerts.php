@@ -171,7 +171,7 @@ foreach ($inventory_items as $item) {
             <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
                 <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4 dark:bg-gray-900 dark:border-gray-700">
                     <div class="p-3 bg-gray-100 rounded-full text-xl dark:bg-gray-700 dark:text-gray-300">📦</div>
-                    <div><h3 class="text-sm text-gray-500 font-medium dark:text-gray-400">Total Items</h3><p class="text-2xl font-bold text-gray-900"><?php echo $total_items; ?></p></div>
+                    <div><h3 class="text-sm text-gray-500 font-medium dark:text-gray-400">Total Items</h3><p class="text-2xl font-bold text-gray-900 dark:text-gray-100"><?php echo $total_items; ?></p></div>
                 </div>
                 <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4 dark:bg-gray-900 dark:border-gray-700">
                     <div class="p-3 bg-green-100 rounded-full text-xl dark:bg-gray-700 dark:text-gray-300">📈</div>
@@ -194,12 +194,12 @@ foreach ($inventory_items as $item) {
                     <a href="stockAlerts.php" class="py-4 px-1 border-b-2 border-poultrix-green text-poultrix-green font-semibold text-sm">Stock Alerts</a>
                 </nav>
             </div>
-
+        
             <div class="mt-6 space-y-4">
                 <?php foreach ($alert_items as $item): ?>
                 <div class="bg-white p-4 rounded-xl border <?php echo $item['alert_type'] == 'Low' ? 'border-status-low' : 'border-status-critical'; ?> shadow-sm flex justify-between items-center dark:bg-gray-900 dark:border-gray-700 dark:<?php echo $item['alert_type'] == 'Low' ? 'border-yellow-600' : 'border-red-600'; ?>">
                     <div class="flex items-center gap-4">
-                        <span class="text-2xl p-2 <?php echo $item['alert_type'] == 'Low' ? 'bg-yellow-100 text-status-low' : 'bg-red-100 text-status-critical'; ?> rounded-lg dark:bg-yellow-900/50 dark:text-yellow-300' : 'bg-red-100 text-status-critical dark:bg-red-900/50 dark:text-red-300'; ?> rounded-lg">
+                        <span class="text-2xl p-2 <?php echo $item['alert_type'] == 'Low' ? 'bg-yellow-100 text-status-low dark:bg-yellow-900/50 dark:text-yellow-300' : 'bg-red-100 text-status-critical dark:bg-red-900/50 dark:text-red-300'; ?> rounded-lg">
                             <?php echo $item['alert_type'] == 'Low' ? '⚠️' : '❗'; ?>
                         </span>
                         <div>
@@ -211,10 +211,12 @@ foreach ($inventory_items as $item) {
                         <button onclick="openItemDetailsModal(<?php echo htmlspecialchars(json_encode($item)); ?>)" class="px-3 py-1 text-sm font-medium border border-gray-300 rounded-lg hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700">View Details</button>
                         <button onclick="openUpdateStockModal(<?php echo htmlspecialchars(json_encode($item)); ?>)" class="px-3 py-1 text-sm font-medium text-white bg-poultrix-green rounded-lg hover:bg-green-700">Restock</button>
                     </div>
-                <?php if (empty($alert_items)): ?>
-                    <p class="text-center text-gray-500 py-6 dark:text-gray-400">No stock alerts currently.</p> 
+                </div>
+                <?php endforeach; ?>
+                 <?php if (empty($alert_items)): ?>
+                    <p class="text-center text-gray-500 py-6 dark:text-gray-400">No stock alerts currently.</p>
                  <?php endif; ?>
-                 </div>
+            </div>
 
         </main>
     </div>
