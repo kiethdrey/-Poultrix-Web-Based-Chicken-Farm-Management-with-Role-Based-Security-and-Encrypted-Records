@@ -111,16 +111,25 @@ $medicine_units = ($medicine_result && $medicine_result->num_rows > 0) ? $medici
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
+    
+    <script>
+        tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: { 'sans': ['Inter', 'sans-serif'] },
+            colors: {
+                'poultrix-green': '#10B981',
+                'poultrix-sidebar': '#F0FDF4',
+                'poultrix-content-bg': '#F9FAFB',
+            }
+          }
         }
-        main::-webkit-scrollbar { width: 8px; }
-        main::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
-        main::-webkit-scrollbar-thumb { background: #888; border-radius: 10px; }
-        main::-webkit-scrollbar-thumb:hover { background: #555; }
-    </style>
+      }
+    </script>
+        <style>
 </head>
-<body class="bg-[#F9FAFB] text-gray-800 flex antialiased">
+<body class="bg-[#F9FAFB] text-gray-800 flex antialiased dark:bg-gray-800 dark:text-gray-200">
 
     <?php require_once __DIR__ . '/../../components_main/sidebar.php'; ?>
 
@@ -130,45 +139,45 @@ $medicine_units = ($medicine_result && $medicine_result->num_rows > 0) ? $medici
         
         <main class="flex-1 p-6 overflow-y-auto">
             <div>
-                <h1 class="text-3xl font-bold text-gray-900">Dashboard</h1>
-                <p class="text-gray-500 mt-1">Overview of your farm operations</p>
+                <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Dashboard</h1>
+                <p class="text-gray-500 mt-1 dark:text-gray-400">Overview of your farm operations</p>
             </div>
             
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
-                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
-                    <h3 class="font-semibold text-gray-600">Flock Status</h3>
-                    <p class="text-3xl font-bold mt-2 text-gray-900"><span><?php echo $active_flocks; ?></span> Active</p>
-                    <p class="text-sm text-gray-500"><span><?php echo number_format($total_birds); ?></span> total birds</p>
-                    <p class="text-sm text-gray-500 font-medium mt-1"><?php echo $birds_change_text; ?></p>
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm dark:bg-gray-900 dark:border-gray-700">
+                    <h3 class="font-semibold text-gray-600 dark:text-gray-400">Flock Status</h3>
+                    <p class="text-3xl font-bold mt-2 text-gray-900 dark:text-gray-100"><span><?php echo $active_flocks; ?></span> Active</p>
+                    <p class="text-sm text-gray-500 dark:text-gray-400"><span><?php echo number_format($total_birds); ?></span> total birds</p>
+                    <p class="text-sm text-gray-500 font-medium mt-1 dark:text-gray-400"><?php echo $birds_change_text; ?></p>
                 </div>
-                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
-                    <h3 class="font-semibold text-gray-600">Inventory Levels</h3>
-                    <p class="text-3xl font-bold mt-2 text-gray-900"><span><?php echo $in_stock_percentage; ?></span>%</p>
-                    <p class="text-sm text-gray-500">Stock capacity</p>
-                    <p class="text-sm text-gray-500 font-medium mt-1"><?php echo $low_stock_alert_text; ?></p>
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm dark:bg-gray-900 dark:border-gray-700">
+                    <h3 class="font-semibold text-gray-600 dark:text-gray-400">Inventory Levels</h3>
+                    <p class="text-3xl font-bold mt-2 text-gray-900 dark:text-gray-100"><span><?php echo $in_stock_percentage; ?></span>%</p>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Stock capacity</p>
+                    <p class="text-sm text-gray-500 font-medium mt-1 dark:text-gray-400"><?php echo $low_stock_alert_text; ?></p>
                 </div>
-                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
-                    <h3 class="font-semibold text-gray-600">Financial Overview</h3>
-                    <p class="text-3xl font-bold mt-2 text-gray-900">₱<?php echo number_format($monthly_revenue, 2); ?></p>
-                    <p class="text-sm text-gray-500">Monthly revenue</p>
-                    <p class="text-sm text-gray-500 font-medium mt-1"><?php echo $revenue_change_text; ?></p>
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm dark:bg-gray-900 dark:border-gray-700">
+                    <h3 class="font-semibold text-gray-600 dark:text-gray-400">Financial Overview</h3>
+                    <p class="text-3xl font-bold mt-2 text-gray-900 dark:text-gray-100">₱<?php echo number_format($monthly_revenue, 2); ?></p>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Monthly revenue</p>
+                    <p class="text-sm text-gray-500 font-medium mt-1 dark:text-gray-400"><?php echo $revenue_change_text; ?></p>
                 </div>
-                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
-                    <h3 class="font-semibold text-gray-600">Alerts & Issues</h3>
-                    <p class="text-3xl font-bold mt-2 text-gray-900"><?php echo $alert_count; ?></p>
-                    <p class="text-sm text-gray-500">Require attention</p>
-                    <p class="text-sm text-gray-500 font-medium mt-1"><?php echo $alert_details_text; ?></p>
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm dark:bg-gray-900 dark:border-gray-700">
+                    <h3 class="font-semibold text-gray-600 dark:text-gray-400">Alerts & Issues</h3>
+                    <p class="text-3xl font-bold mt-2 text-gray-900 dark:text-gray-100"><?php echo $alert_count; ?></p>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Require attention</p>
+                    <p class="text-sm text-gray-500 font-medium mt-1 dark:text-gray-400"><?php echo $alert_details_text; ?></p>
                 </div>
             </div>
             
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
-                <div class="lg:col-span-2 bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                <div class="lg:col-span-2 bg-white p-6 rounded-xl border border-gray-200 shadow-sm dark:bg-gray-900 dark:border-gray-700">
                     <div class="flex justify-between items-center">
                         <div>
-                            <h3 class="font-semibold text-gray-900">Production Trend</h3>
-                            <p id="chart-subtitle" class="text-sm text-gray-500">Eggs (last 14 days)</p>
+                            <h3 class="font-semibold text-gray-900 dark:text-gray-100">Production Trend</h3>
+                            <p id="chart-subtitle" class="text-sm text-gray-500 dark:text-gray-400">Eggs (last 14 days)</p>
                         </div>
-                        <div class="flex gap-1 bg-gray-100 p-1 rounded-lg">
+                        <div class="flex gap-1 bg-gray-100 p-1 rounded-lg dark:bg-gray-800">
                             <button id="btn-7d" class="px-2 py-0.5 rounded-md text-sm text-gray-600 hover:bg-gray-200 transition-colors">7d</button>
                             <button id="btn-14d" class="bg-white shadow-sm rounded-md px-2 py-0.5 text-sm font-semibold text-gray-800 transition-colors">14d</button>
                         </div>
@@ -178,22 +187,22 @@ $medicine_units = ($medicine_result && $medicine_result->num_rows > 0) ? $medici
                     </div>
                 </div>
                 <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-                    <h3 class="font-semibold text-gray-900">Inventory & Finance</h3>
+                    <h3 class="font-semibold text-gray-900 dark:bg-gray-900 dark:border-gray-700">Inventory & Finance</h3>
                     <div class="mt-4 space-y-4">
                         <div class="flex justify-between p-3 bg-green-50 rounded-lg">
-                            <div><p class="text-sm text-gray-700">Layer Feed</p><p class="font-bold text-gray-900"><span><?php echo number_format($layer_feed_kg); ?></span> kg</p></div>
-                            <span class="text-xs font-bold text-green-800 bg-green-200 px-2 py-1 rounded-md self-center">Status: Good</span>
+                            <div><p class="text-sm text-gray-700 dark:bg-gray-800">Layer Feed</p><p class="font-bold text-gray-900 dark:text-gray-100"><span><?php echo number_format($layer_feed_kg); ?></span> kg</p></div>
+                            <span class="text-xs font-bold text-green-800 bg-green-200 px-2 py-1 rounded-md self-center dark:text-green-200 dark:bg-green-900/50">Status: Good</span>
                         </div>
-                        <div class="flex justify-between p-3 bg-blue-50 rounded-lg">
-                            <div><p class="text-sm text-gray-700">Medicine</p><p class="font-bold text-gray-900"><span><?php echo number_format($medicine_units); ?></span> units</p></div>
-                            <span class="text-xs font-bold text-blue-800 bg-blue-200 px-2 py-1 rounded-md self-center">Status: OK</span>
+                        <div class="flex justify-between p-3 bg-blue-50 rounded-lg dark:bg-gray-800">
+                            <div><p class="text-sm text-gray-700 dark:text-gray-400">Medicine</p><p class="font-bold text-gray-900 dark:text-gray-100"><span><?php echo number_format($medicine_units); ?></span> units</p></div>
+                            <span class="text-xs font-bold text-blue-800 bg-blue-200 px-2 py-1 rounded-md self-center rk:text-blue-200 dark:bg-blue-900/50">Status: OK</span>
                         </div>
-                        <div class="pt-4 border-t border-gray-200">
-                            <p class="text-sm font-medium mb-2 text-gray-700">This Month</p>
+                        <div class="pt-4 border-t border-gray-200 dark:border-gray-700">
+                            <p class="text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">This Month</p>
                             <div class="space-y-2 text-sm">
-                                <div class="flex justify-between"><span>Sales</span><strong class="text-gray-900">₱<?php echo number_format($monthly_revenue, 2); ?></strong></div>
-                                <div class="flex justify-between"><span>Expenses</span><strong class="text-gray-900">₱<?php echo number_format($monthly_expenses, 2); ?></strong></div>
-                                <div class="flex justify-between border-t border-gray-200 pt-2 mt-2"><span class="font-semibold text-gray-900">Net</span><strong class="<?php echo ($monthly_net >= 0) ? 'text-green-600' : 'text-red-600'; ?>">₱<?php echo number_format($monthly_net, 2); ?></strong></div>
+                                <div class="flex justify-between"><span>Sales</span><strong class="text-gray-900 dark:text-gray-100">₱<?php echo number_format($monthly_revenue, 2); ?></strong></div>
+                                <div class="flex justify-between"><span>Expenses</span><strong class="text-gray-900 dark:text-gray-100">₱<?php echo number_format($monthly_expenses, 2); ?></strong></div>
+                                <div class="flex justify-between border-t border-gray-200 dark:border-gray-700 pt-2 mt-2"><span class="font-semibold text-gray-900 dark:text-gray-100">Net</span><strong class="<?php echo ($monthly_net >= 0) ? 'text-green-600' : 'text-red-600'; ?>">₱<?php echo number_format($monthly_net, 2); ?></strong></div>
                             </div>
                         </div>
                     </div>
@@ -228,6 +237,10 @@ $medicine_units = ($medicine_result && $medicine_result->num_rows > 0) ? $medici
         };
 
         function updateChart(days) {
+            const isDarkMode = document.documentElement.classList.contains('dark');
+            const tickColor = isDarkMode ? 'rgba(255, 255, 255, 0.7)' : 'rgba(0, 0, 0, 0.7)';
+            const gridColor = isDarkMode ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)';
+
             const period = `${days}d`;
             const dataToShow = chartData[period].data;
             const labelsToShow = chartData[period].labels;
@@ -255,8 +268,14 @@ $medicine_units = ($medicine_result && $medicine_result->num_rows > 0) ? $medici
                     responsive: true, maintainAspectRatio: false,
                     plugins: { legend: { display: false } },
                     scales: {
-                        y: { beginAtZero: true },
-                        x: { grid: { display: false } }
+                        y: { 
+                            beginAtZero: true ,
+                            ticks: { color: tickColor },
+                            grid: { color: gridColor }
+                        },
+                        x: { 
+                            grid: { display: false },
+                            ticks: { color: tickColor }
                     }
                 }
             });
@@ -265,11 +284,11 @@ $medicine_units = ($medicine_result && $medicine_result->num_rows > 0) ? $medici
         function updateButtons(activeButton) {
             if (!btn7d || !btn14d) return;
             if (activeButton === '7d') {
-                btn7d.className = 'bg-white shadow-sm rounded-md px-2 py-0.5 text-sm font-semibold text-gray-800 transition-colors';
-                btn14d.className = 'px-2 py-0.5 rounded-md text-sm text-gray-600 hover:bg-gray-200 transition-colors';
+                btn7d.className = 'bg-white shadow-sm rounded-md px-2 py-0.5 text-sm font-semibold text-gray-800 transition-colors dark:bg-gray-700 dark:text-gray-100';
+                btn14d.className = 'px-2 py-0.5 rounded-md text-sm text-gray-600 hover:bg-gray-200 transition-colors dark:text-gray-400 dark:hover:bg-gray-700';
             } else {
-                btn14d.className = 'bg-white shadow-sm rounded-md px-2 py-0.5 text-sm font-semibold text-gray-800 transition-colors';
-                btn7d.className = 'px-2 py-0.5 rounded-md text-sm text-gray-600 hover:bg-gray-200 transition-colors';
+                btn14d.className = 'bg-white shadow-sm rounded-md px-2 py-0.5 text-sm font-semibold text-gray-800 transition-colors dark:bg-gray-700 dark:text-gray-100';
+                btn7d.className = 'px-2 py-0.5 rounded-md text-sm text-gray-600 hover:bg-gray-200 transition-colors dark:text-gray-400 dark:hover:bg-gray-700';
             }
         }
         
@@ -283,6 +302,15 @@ $medicine_units = ($medicine_result && $medicine_result->num_rows > 0) ? $medici
             updateChart(14);
             updateButtons('14d');
         }
+
+        document.addEventListener('themeChanged', () => {
+            if (document.getElementById('eggProductionChart')) {
+                // Find out which button is active to re-render the chart
+                const is7dActive = btn7d.className.includes('bg-white');
+                updateChart(is7dActive ? 7 : 14);
+            }
+        });
+
     });
     </script> 
     <script src="<?php echo BASE_URL; ?>/assets/main_js/app.js"></script>
