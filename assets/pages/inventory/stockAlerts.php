@@ -438,6 +438,9 @@ foreach ($inventory_items as $item) {
         }, 250);
     }
 
+    const itemDetailsModal = document.getElementById('itemDetailsModal');
+    const itemDetailsModalContent = itemDetailsModal.querySelector('.modal-content');
+
     function openItemDetailsModal(item) {
         document.getElementById('detailsItemName').textContent = item.ItemName;
         document.getElementById('detailsCategory').textContent = item.Category;
@@ -448,13 +451,21 @@ foreach ($inventory_items as $item) {
         document.getElementById('detailsLastUpdated').textContent = new Date(item.UpdatedAt).toLocaleDateString();
         
         const statusBadge = document.getElementById('detailsStatusBadge');
-        statusBadge.textContent = item.Status;
-        statusBadge.className = 'inline-flex items-center px-2 py-1 text-xs font-medium rounded-md ' + getStatusClass(item.Status);
+        let statusText = 'Unknown'; // Determine status text based on alert_type or calculate again
+        if(item.alert_type === 'Critical') { statusText = 'Critical'; }
+        else if(item.alert_type === 'Low') { statusText = 'Low'; }
+        else { statusText = 'Good'; } // Assume good if not in alerts
+        statusBadge.textContent = statusText;
+        statusBadge.className = 'inline-flex items-center px-2 py-1 text-xs font-medium rounded-md ' + getStatusClass(statusText); // Use getStatusClass
 
         const stockBar = document.getElementById('detailsStockBar');
-        const stockPercent = (item.Quantity / item.MaxStock) * 100;
+        const stockPercent = (item.MaxStock > 0 ? (item.Quantity / item.MaxStock) * 100 : 0); // Avoid division by zero
         stockBar.style.width = stockPercent + '%';
-        stockBar.className = 'absolute top-0 left-0 h-3 rounded-full ' + (stockPercent < 30 ? 'bg-yellow-500' : 'bg-green-500');
+         // Set bar color based on status
+        if (statusText === 'Critical') { stockBar.className = 'absolute top-0 left-0 h-3 rounded-full bg-red-500'; }
+        else if (statusText === 'Low') { stockBar.className = 'absolute top-0 left-0 h-3 rounded-full bg-yellow-500'; }
+        else { stockBar.className = 'absolute top-0 left-0 h-3 rounded-full bg-green-500'; }
+
 
         document.getElementById('detailsMaxStockLabel').textContent = item.MaxStock + ' ' + item.Unit;
 
