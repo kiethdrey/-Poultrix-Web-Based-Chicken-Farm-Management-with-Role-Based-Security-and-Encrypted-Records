@@ -3,8 +3,7 @@ require_once __DIR__ . '/../../../includes/auth_check.php';
 check_permission([1, 2, 3]);
 
 // Initialize variables
-$flock_id = '';
-$record_date = date('Y-m-d');
+$flock_id = isset($_GET['flock_id']) ? (int)$_GET['flock_id'] : '';$record_date = date('m-y-d');
 $record_type = '';
 $medication = '';
 $notes = '';
@@ -92,14 +91,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   </script>
   </head>
 
-<body class="bg-poultrix-gray flex dark:bg-gray-800">
+<body class="bg-poultrix-gray flex dark:bg-gray-800 dark:text-gray-200">
 
 <?php require_once __DIR__ . '/../../components_main/sidebar.php'; ?>
 
-<div class="flex-1 flex flex-col h-screen ml-64">
+<div class="flex-1 flex flex-col h-screen ml-64 transition-all duration-300 ease-in-out">
     <?php require_once __DIR__ . '/../../components_main/navbar.php'; ?>
 
-    <main class="flex-1 p-6">
+    <main class="flex-1 p-6 overflow-y-auto">
         <div class="bg-white p-8 rounded-2xl shadow-md w-full max-w-2xl mx-auto dark:bg-gray-900 dark:border-gray-700">
             <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Add Health Record</h2>
             <p class="text-gray-500 text-sm mb-6 dark:text-gray-400">Record health treatments and veterinary activities.</p>
