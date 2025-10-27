@@ -176,7 +176,7 @@ if (isset($stmt)) {
     <div id="addLogModal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center hidden z-50 opacity-0 transition-opacity duration-300 ease-in-out">
         <div id="addLogModalPanel" class="bg-white p-8 rounded-2xl shadow-md w-full max-w-lg mx-auto m-4 opacity-0 scale-95 transform transition-all duration-300 ease-in-out dark:bg-gray-800">
             <div class="flex justify-between items-center mb-4">
-                <h3 class="font-semibold text-xl text-gray-800 dark:text-gray-100">Add New Log Entry</h3>
+                <h3 class="font-semibold text-xl text-gray-800 dark:text-gray-300">Add New Log Entry</h3>
                 <button id="closeModalBtn" class="text-gray-500 hover:text-gray-800 text-3xl leading-none dark:text-gray-500 dark:hover:text-gray-300">&times;</button>
             </div>
             <form action="dailyLogs.php" method="POST" class="space-y-4">
