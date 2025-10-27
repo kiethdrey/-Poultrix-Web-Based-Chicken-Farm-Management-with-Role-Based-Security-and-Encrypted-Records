@@ -72,7 +72,7 @@ if ($trends_result) {
     </script>
 </head>
 
-<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
+<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased dark:bg-gray-800 dark:text-gray-200">
 
     <?php require_once __DIR__ . '/../../components_main/sidebar.php'; ?>
 
@@ -84,8 +84,8 @@ if ($trends_result) {
 
             <div class="flex justify-between items-start mb-6">
                 <div>
-                    <h1 class="text-3xl font-bold text-gray-900">Reports & Analytics</h1>
-                    <p class="text-gray-500 mt-1">Generate and view farm performance reports</p>
+                    <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Reports & Analytics</h1>
+                    <p class="text-gray-500 mt-1 dark:text-gray-400">Generate and view farm performance reports</p>
                 </div>
                 <div class="flex gap-3 items-center">
                     <button onclick="openExportModal('Health')" class="text-sm font-semibold text-white bg-poultrix-green px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
@@ -94,45 +94,45 @@ if ($trends_result) {
                 </div>
             </div>
 
-            <div class="mt-4 border-b border-gray-200">
+            <div class="mt-4 border-b border-gray-200 dark:border-gray-700">
                 <nav class="flex gap-6 -mb-px">
-                    <a href="reportsOverview.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Overview</a>
-                    <a href="reportsProduction.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Production</a>
-                    <a href="reportsFinancial.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Financial</a>
+                    <a href="reportsOverview.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Overview</a>
+                    <a href="reportsProduction.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Production</a>
+                    <a href="reportsFinancial.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Financial</a>
                     <a href="reportsHealth.php" class="py-4 px-1 border-b-2 border-poultrix-green text-poultrix-green font-semibold text-sm">Health</a>
-                    <a href="reportsArchived.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Archived</a>
-                    <a href="reportsAutomation.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Automation</a>
+                    <a href="reportsArchived.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Archived</a>
+                    <a href="reportsAutomation.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Automation</a>
                 </nav>
             </div>
 
             <div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-6">
-                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
-                    <p class="text-sm text-gray-500 font-medium">Healthy Flocks</p>
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm dark:bg-gray-900 dark:border-gray-700">
+                    <p class="text-sm text-gray-500 font-medium dark:text-gray-400">Healthy Flocks</p>
                     <p class="text-3xl font-bold text-poultrix-green mt-1" id="healthy-flocks"><?php echo $health_data['healthy_flocks'] ?? 0; ?></p>
-                    <p class="text-xs text-gray-400 mt-1">of <?php echo $health_data['total_flocks'] ?? 0; ?> total</p>
+                    <p class="text-xs text-gray-400 mt-1 dark:text-gray-500">of <?php echo $health_data['total_flocks'] ?? 0; ?> total</p>
                 </div>
 
-                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
-                    <p class="text-sm text-gray-500 font-medium">Medications</p>
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm dark:bg-gray-900 dark:border-gray-700">
+                    <p class="text-sm text-gray-500 font-medium dark:text-gray-400">Medications</p>
                     <p class="text-3xl font-bold text-yellow-600 mt-1" id="treatments-count"><?php echo $health_data['total_treatments'] ?? 0; ?></p>
-                    <p class="text-xs text-gray-400 mt-1">recorded (all time)</p>
+                    <p class="text-xs text-gray-400 mt-1 dark:text-gray-500">recorded (all time)</p>
                 </div>
 
-                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
-                    <p class="text-sm text-gray-500 font-medium">Vaccinations</p>
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm dark:bg-gray-900 dark:border-gray-700">
+                    <p class="text-sm text-gray-500 font-medium dark:text-gray-400">Vaccinations</p>
                     <p class="text-3xl font-bold text-blue-600 mt-1" id="vaccinations-count"><?php echo $health_data['total_vaccinations'] ?? 0; ?></p>
-                    <p class="text-xs text-gray-400 mt-1">administered (all time)</p>
+                    <p class="text-xs text-gray-400 mt-1 dark:text-gray-500">administered (all time)</p>
                 </div>
 
-                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
-                    <p class="text-sm text-gray-500 font-medium">Mortality Rate</p>
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm dark:bg-gray-900 dark:border-gray-700">
+                    <p class="text-sm text-gray-500 font-medium dark:text-gray-400">Mortality Rate</p>
                     <p class="text-3xl font-bold text-red-600 mt-1" id="mortality-rate"><?php echo number_format($mortality_rate, 2); ?>%</p>
-                    <p class="text-xs text-gray-400 mt-1">last 30 days</p>
+                    <p class="text-xs text-gray-400 mt-1 dark:text-gray-500">last 30 days</p>
                 </div>
             </div>
 
-            <div class="mt-8 bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
-                <h3 class="text-xl font-semibold text-gray-800 mb-4">Health Trends</h3>
+            <div class="mt-8 bg-white border border-gray-200 rounded-xl p-6 shadow-sm dark:bg-gray-900 dark:border-gray-700">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4 dark:text-gray-100">Health Trends</h3>
                 <div class="h-80">
                     <canvas id="healthChart"></canvas>
                 </div>
@@ -141,25 +141,25 @@ if ($trends_result) {
     </div>
 
     <div id="exportModal" class="fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center z-50 hidden">
-        <div class="bg-white rounded-lg shadow-xl p-6 w-full max-w-md transform transition-all duration-300 ease-in-out scale-95">
-            <div class="flex justify-between items-center border-b pb-3">
-                <h3 class="text-xl font-semibold">Export Report</h3>
-                <button onclick="closeExportModal()" class="text-gray-500 hover:text-gray-800 text-2xl">&times;</button>
+        <div class="bg-white rounded-lg shadow-xl p-6 w-full max-w-md transform transition-all duration-300 ease-in-out scale-95 dark:bg-gray-800">
+            <div class="flex justify-between items-center border-b pb-3 dark:border-gray-700">
+                <h3 class="text-xl font-semibold dark:text-gray-100">Export Report</h3>
+                <button onclick="closeExportModal()" class="text-gray-500 hover:text-gray-800 text-2xl dark:text-gray-400 dark:hover:text-gray-200">&times;</button>
             </div>
             <div class="mt-4">
-                <p class="text-sm text-gray-600 mb-4">Select the format to export the <span id="reportType" class="font-semibold"></span> report.</p>
+                <p class="text-sm text-gray-600 mb-4 dark:text-gray-300">Select the format to export the <span id="reportType" class="font-semibold dark:text-gray-100"></span> report.</p>
                 <div class="flex justify-around">
-                    <button onclick="exportReport('csv')" class="flex flex-col items-center justify-center p-4 rounded-lg hover:bg-gray-100 transition-colors">
+                    <button onclick="exportReport('csv')" class="flex flex-col items-center justify-center p-4 rounded-lg hover:bg-gray-100 transition-colors dark:hover:bg-gray-700">
                         <img src="https://img.icons8.com/color/48/000000/csv.png" alt="CSV" class="w-12 h-12">
-                        <span class="mt-2 text-sm font-medium">CSV</span>
+                        <span class="mt-2 text-sm font-medium dark:text-gray-300">CSV</span>
                     </button>
-                    <button onclick="exportReport('excel')" class="flex flex-col items-center justify-center p-4 rounded-lg hover:bg-gray-100 transition-colors">
+                    <button onclick="exportReport('excel')" class="flex flex-col items-center justify-center p-4 rounded-lg hover:bg-gray-100 transition-colors dark:hover:bg-gray-700">
                         <img src="https://img.icons8.com/color/48/000000/ms-excel.png" alt="Excel" class="w-12 h-12">
-                        <span class="mt-2 text-sm font-medium">Excel</span>
+                        <span class="mt-2 text-sm font-medium dark:text-gray-300">Excel</span>
                     </button>
-                    <button onclick="exportReport('pdf')" class="flex flex-col items-center justify-center p-4 rounded-lg hover:bg-gray-100 transition-colors">
-                        <img src="https://img.icons8.com/color/48/000000/pdf.png" alt="PDF" class="w-12 h-12">
-                        <span class="mt-2 text-sm font-medium">PDF</span>
+                    <button onclick="exportReport('pdf')" class="flex flex-col items-center justify-center p-4 rounded-lg hover:bg-gray-100 transition-colors dark:hover:bg-gray-700">
+                        <img src="httpsG://img.icons8.com/color/48/000000/pdf.png" alt="PDF" class="w-12 h-12">
+                        <span class="mt-2 text-sm font-medium dark:text-gray-300">PDF</span>
                     </button>
                 </div>
             </div>
@@ -203,6 +203,11 @@ if ($trends_result) {
         // Chart.js script (getContext is already corrected)
         const ctx = document.getElementById('healthChart').getContext('2d');
 
+        const isDarkMode = document.documentElement.classList.contains('dark');
+        const tickColor = isDarkMode ? 'rgba(255, 255, 255, 0.7)' : 'rgba(0, 0, 0, 0.7)';
+        const gridColor = isDarkMode ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)';
+        const legendColor = isDarkMode ? '#E5E7EB' : '#374151';
+
         new Chart(ctx, {
             type: 'bar',
             data: {
@@ -238,6 +243,21 @@ if ($trends_result) {
                         position: 'top',
                     }
                 }
+            }
+        });
+
+        document.addEventListener('themeChanged', (e) => {
+            const isDarkModeUpdate = e.detail.theme === 'dark';
+            const newTickColor = isDarkModeUpdate ? 'rgba(255, 255, 255, 0.7)' : 'rgba(0, 0, 0, 0.7)';
+            const newGridColor = isDarkModeUpdate ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)';
+            const newLegendColor = isDarkModeUpdate ? '#E5E7EB' : '#374151';
+
+            if (healthChart) { // Check if chart exists
+                healthChart.options.scales.y.ticks.color = newTickColor;
+                healthChart.options.scales.x.ticks.color = newTickColor;
+                healthChart.options.scales.y.grid.color = newGridColor;
+                healthChart.options.plugins.legend.labels.color = newLegendColor;
+                healthChart.update();
             }
         });
     </script>

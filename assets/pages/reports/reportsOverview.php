@@ -90,7 +90,7 @@ $recent_reports_result = $conn->query($recent_reports_sql);
     
     <script>
       tailwind.config = {
-        darkMode: 'class'
+        darkMode: 'class',
         theme: {
           extend: {
             fontFamily: { 'sans': ['Inter', 'sans-serif'] },
@@ -319,7 +319,7 @@ $recent_reports_result = $conn->query($recent_reports_sql);
         document.addEventListener('keydown', function (event) {
             if (event.key === "Escape") {
                 closeExportModal();
-                closeDeleteModal(); // Also close delete modal on escape
+                closeDeleteModal();
             }
         });
     </script>
