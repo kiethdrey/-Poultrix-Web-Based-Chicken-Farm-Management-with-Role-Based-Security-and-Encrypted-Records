@@ -62,8 +62,6 @@ if ($item['Quantity'] <= $item['MinStock'] * 0.5) {
           }
       }
   </script>
-   <link rel="stylesheet" href="global.css" />
-  <link rel="stylesheet" href="style.css" />
 
   <script>
       if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {

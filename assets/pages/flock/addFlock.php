@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // If no errors, insert into database
     if (empty($errors)) {
         // Calculate StartDate from age in weeks
-        $startDate = date('Y-m-d', strtotime("-$ageWeeks weeks"));
+        $startDate = date('m-y-d', strtotime("-$ageWeeks weeks"));
 
         $stmt = $conn->prepare("INSERT INTO FLOCK (FlockName, Breed, StartDate, Quantity, FarmID, HealthStatus) VALUES (?, ?, ?, ?, ?, ?)");
         $stmt->bind_param('sssiis', $flockName, $breed, $startDate, $birdCount, $farmId, $healthStatus);
