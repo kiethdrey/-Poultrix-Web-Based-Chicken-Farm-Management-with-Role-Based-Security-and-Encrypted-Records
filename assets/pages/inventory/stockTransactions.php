@@ -128,7 +128,7 @@ if ($transactions_result && $transactions_result->num_rows > 0) {
             <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
                 <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4 dark:bg-gray-900 dark:border-gray-700">
                     <div class="p-3 bg-gray-100 rounded-full text-xl dark:bg-gray-700 dark:text-gray-300">📦</div>
-                    <div><h3 class="text-sm text-gray-500 font-medium dark:text-gray-400">Total Items</h3><p class="text-2xl font-bold text-gray-900"><?php echo $total_items; ?></p></div>
+                    <div><h3 class="text-sm text-gray-500 font-medium dark:text-gray-400">Total Items</h3><p class="text-2xl font-bold text-gray-900 dark:text-gray-100"><?php echo $total_items; ?></p></div>
                 </div>
                 <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4 dark:bg-gray-900 dark:border-gray-700">
                     <div class="p-3 bg-green-100 rounded-full text-xl dark:bg-gray-700 dark:text-gray-300">📈</div>
