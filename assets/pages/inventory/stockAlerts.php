@@ -194,12 +194,14 @@ foreach ($inventory_items as $item) {
                     <a href="stockAlerts.php" class="py-4 px-1 border-b-2 border-poultrix-green text-poultrix-green font-semibold text-sm">Stock Alerts</a>
                 </nav>
             </div>
+
         
             <div class="mt-6 space-y-4">
                 <?php foreach ($alert_items as $item): ?>
                 <div class="bg-white p-4 rounded-xl border <?php echo $item['alert_type'] == 'Low' ? 'border-status-low' : 'border-status-critical'; ?> shadow-sm flex justify-between items-center dark:bg-gray-900 dark:border-gray-700 dark:<?php echo $item['alert_type'] == 'Low' ? 'border-yellow-600' : 'border-red-600'; ?>">
                     <div class="flex items-center gap-4">
-                        <span class="text-2xl p-2 <?php echo $item['alert_type'] == 'Low' ? 'bg-yellow-100 text-status-low dark:bg-yellow-900/50 dark:text-yellow-300' : 'bg-red-100 text-status-critical dark:bg-red-900/50 dark:text-red-300'; ?> rounded-lg">                            <?php echo $item['alert_type'] == 'Low' ? '⚠️' : '❗'; ?>
+                    <span class="text-2xl p-2 <?php echo $item['alert_type'] == 'Low' ? 'bg-yellow-100 text-status-low dark:bg-yellow-900/50 dark:text-yellow-300' : 'bg-red-100 text-status-critical dark:bg-red-900/50 dark:text-red-300'; ?> rounded-lg">
+                    <?php echo $item['alert_type'] == 'Low' ? '⚠️' : '❗'; ?>
                         </span>
                         <div>
                             <p class="font-semibold text-gray-800 dark:text-gray-100"><?php echo htmlspecialchars($item['ItemName']); ?> - <?php echo $item['alert_type']; ?> Stock</p>
@@ -437,9 +439,6 @@ foreach ($inventory_items as $item) {
         }, 250);
     }
 
-    const itemDetailsModal = document.getElementById('itemDetailsModal');
-    const itemDetailsModalContent = itemDetailsModal.querySelector('.modal-content');
-
     function openItemDetailsModal(item) {
         document.getElementById('detailsItemName').textContent = item.ItemName;
         document.getElementById('detailsCategory').textContent = item.Category;
@@ -450,21 +449,13 @@ foreach ($inventory_items as $item) {
         document.getElementById('detailsLastUpdated').textContent = new Date(item.UpdatedAt).toLocaleDateString();
         
         const statusBadge = document.getElementById('detailsStatusBadge');
-        let statusText = 'Unknown'; // Determine status text based on alert_type or calculate again
-        if(item.alert_type === 'Critical') { statusText = 'Critical'; }
-        else if(item.alert_type === 'Low') { statusText = 'Low'; }
-        else { statusText = 'Good'; } // Assume good if not in alerts
-        statusBadge.textContent = statusText;
-        statusBadge.className = 'inline-flex items-center px-2 py-1 text-xs font-medium rounded-md ' + getStatusClass(statusText); // Use getStatusClass
+        statusBadge.textContent = item.Status;
+        statusBadge.className = 'inline-flex items-center px-2 py-1 text-xs font-medium rounded-md ' + getStatusClass(item.Status);
 
         const stockBar = document.getElementById('detailsStockBar');
-        const stockPercent = (item.MaxStock > 0 ? (item.Quantity / item.MaxStock) * 100 : 0); // Avoid division by zero
+        const stockPercent = (item.Quantity / item.MaxStock) * 100;
         stockBar.style.width = stockPercent + '%';
-         // Set bar color based on status
-        if (statusText === 'Critical') { stockBar.className = 'absolute top-0 left-0 h-3 rounded-full bg-red-500'; }
-        else if (statusText === 'Low') { stockBar.className = 'absolute top-0 left-0 h-3 rounded-full bg-yellow-500'; }
-        else { stockBar.className = 'absolute top-0 left-0 h-3 rounded-full bg-green-500'; }
-
+        stockBar.className = 'absolute top-0 left-0 h-3 rounded-full ' + (stockPercent < 30 ? 'bg-yellow-500' : 'bg-green-500');
 
         document.getElementById('detailsMaxStockLabel').textContent = item.MaxStock + ' ' + item.Unit;
 
