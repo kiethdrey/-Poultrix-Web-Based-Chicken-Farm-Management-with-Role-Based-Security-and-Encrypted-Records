@@ -80,7 +80,7 @@ $admin_count = count(array_filter($users, fn($user) => $user['RoleName'] == 'Adm
       tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { 'sans': ['Inter', 'sans-serif'] }, colors: { 'poultrix-green': '#10B981', 'poultrix-sidebar': '#F0FDF4', 'poultrix-content-bg': '#F9FAFB', 'poultrix-red': '#EF4444' } } } }
     </script>
 </head>
-<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
+<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased dark:bg-gray-800 dark:text-gray-200">
     <?php require_once __DIR__ . '/../../components_main/sidebar.php'; ?>
     
     <div id="main-content" class="flex-1 flex flex-col h-screen ml-64 transition-all duration-300 ease-in-out">
@@ -88,51 +88,142 @@ $admin_count = count(array_filter($users, fn($user) => $user['RoleName'] == 'Adm
         
         <main class="flex-1 p-6 overflow-y-auto">
             <div class="flex justify-between items-start mb-6">
-                <div><h1 class="text-3xl font-bold text-gray-900">User Management</h1><p class="text-gray-500 mt-1">Manage farm staff and access permissions</p></div>
+                <div><h1 class="text-3xl font-bold text-gray-900 dark:text-white">User Management</h1><p class="text-gray-500 mt-1 dark:text-gray-400">Manage farm staff and access permissions</p></div>
                 <button id="addUserBtn" class="text-sm font-semibold text-white bg-poultrix-green px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">+ Add New User</button>
             </div>
 
             <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
-                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4"><div class="p-3 bg-green-100 rounded-full text-xl text-green-700">👥</div><div><p class="text-sm text-gray-500 font-medium">Total Users</p><p class="text-2xl font-bold text-gray-900"><?php echo $total_users; ?></p></div></div>
-                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4"><div class="p-3 bg-blue-100 rounded-full text-xl text-blue-700">✓</div><div><p class="text-sm text-gray-500 font-medium">Active Users</p><p class="text-2xl font-bold text-blue-600"><?php echo $active_users; ?></p></div></div>
-                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4"><div class="p-3 bg-red-100 rounded-full text-xl text-red-700">✗</div><div><p class="text-sm text-gray-500 font-medium">Inactive Users</p><p class="text-2xl font-bold text-red-600"><?php echo $inactive_users; ?></p></div></div>
-                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4"><div class="p-3 bg-yellow-100 rounded-full text-xl text-yellow-700">👑</div><div><p class="text-sm text-gray-500 font-medium">Administrators</p><p class="text-2xl font-bold text-yellow-600"><?php echo $admin_count; ?></p></div></div>
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4 dark:bg-gray-900 dark:border-gray-700"><div class="p-3 bg-green-100 rounded-full text-xl text-green-700 dark:bg-green-900/50 dark:text-green-300">👥</div><div><p class="text-sm text-gray-500 font-medium dark:text-gray-400">Total Users</p><p class="text-2xl font-bold text-gray-900 dark:text-gray-100"><?php echo $total_users; ?></p></div></div>
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4 dark:bg-gray-900 dark:border-gray-700"><div class="p-3 bg-blue-100 rounded-full text-xl text-blue-700 dark:bg-blue-900/50 dark:text-blue-300">✓</div><div><p class="text-sm text-gray-500 font-medium dark:text-gray-400">Active Users</p><p class="text-2xl font-bold text-blue-600"><?php echo $active_users; ?></p></div></div>
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4 dark:bg-gray-900 dark:border-gray-700"><div class="p-3 bg-red-100 rounded-full text-xl text-red-700 dark:bg-red-900/50 dark:text-red-300">✗</div><div><p class="text-sm text-gray-500 font-medium dark:text-gray-400">Inactive Users</p><p class="text-2xl font-bold text-red-600"><?php echo $inactive_users; ?></p></div></div>
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4 dark:bg-gray-900 dark:border-gray-700"><div class="p-3 bg-yellow-100 rounded-full text-xl text-yellow-700 dark:bg-yellow-900/50 dark:text-yellow-300">👑</div><div><p class="text-sm text-gray-500 font-medium dark:text-gray-400">Administrators</p><p class="text-2xl font-bold text-yellow-600"><?php echo $admin_count; ?></p></div></div>
             </div>
 
-            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm mb-8">
-                <div class="flex justify-between items-center mb-4 border-b border-gray-100 pb-4"><h3 class="text-xl font-semibold text-gray-800">All Users</h3></div>
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm mb-8 dark:bg-gray-900 dark:border-gray-700">
+                <div class="flex justify-between items-center mb-4 border-b border-gray-100 pb-4 dark:border-gray-800"><h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100">All Users</h3></div>
                 <?php foreach ($users as $user): ?>
-                <div class="flex justify-between items-center p-4 border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                <div class="flex justify-between items-center p-4 border-b border-gray-100 hover:bg-gray-50 transition-colors dark:border-gray-800 dark:hover:bg-gray-800">
                     <div class="flex items-center gap-4 flex-1">
-                        <div class="w-10 h-10 rounded-full bg-<?php echo $user['IsDeleted'] == 0 ? 'green' : 'red'; ?>-50 flex items-center justify-center text-lg text-<?php echo $user['IsDeleted'] == 0 ? 'green' : 'red'; ?>-700">👤</div>
+                        <div class="w-10 h-10 rounded-full bg-<?php echo $user['IsDeleted'] == 0 ? 'green' : 'red'; ?>-50 flex items-center justify-center text-lg text-<?php echo $user['IsDeleted'] == 0 ? 'green' : 'red'; ?>-700 dark:bg-<?php echo $user['IsDeleted'] == 0 ? 'green' : 'red'; ?>-900/50 dark:text-<?php echo $user['IsDeleted'] == 0 ? 'green' : 'red'; ?>-300">👤</div>
                         <div class="min-w-0">
                             <div class="flex items-center gap-2">
-                                <span class="font-semibold text-gray-900 truncate"><?php echo htmlspecialchars($user['Name']); ?></span>
-                                <?php if($user['RoleName'] == 'Admin'): ?><span class="text-lg text-yellow-600" title="Admin">👑</span><?php endif; ?>
-                                <span class="px-2 py-0.5 text-xs font-medium rounded-full <?php echo $user['IsDeleted'] == 0 ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'; ?>"><?php echo $user['IsDeleted'] == 0 ? 'Active' : 'Inactive'; ?></span>
+                                <span class="font-semibold text-gray-900 truncate dark:text-gray-100"><?php echo htmlspecialchars($user['Name']); ?></span>
+                                <?php if($user['RoleName'] == 'Admin'): ?><span class="text-lg text-yellow-600 dark:text-yellow-400" title="Admin">👑</span><?php endif; ?>
+                                <span class="px-2 py-0.5 text-xs font-medium rounded-full <?php echo $user['IsDeleted'] == 0 ? 'bg-green-100 text-green-700 dark:bg-green-200 dark:text-green-900' : 'bg-red-100 text-red-700 dark:bg-red-200 dark:text-red-900''; ?>"><?php echo $user['IsDeleted'] == 0 ? 'Active' : 'Inactive'; ?></span>
                             </div>
-                            <p class="text-xs text-gray-500 truncate"><?php echo htmlspecialchars($user['Email']); ?></p>
-                            <p class="text-xs text-gray-400 mt-1"><?php echo htmlspecialchars($user['RoleName']); ?> • Joined <?php echo date('Y-m-d', strtotime($user['CreatedAt'])); ?></p>
+                            <p class="text-xs text-gray-500 truncate dark:text-gray-400"><?php echo htmlspecialchars($user['Email']); ?></p>
+                            <p class="text-xs text-gray-400 mt-1 dark:text-gray-500"><?php echo htmlspecialchars($user['RoleName']); ?> • Joined <?php echo date('Y-m-d', strtotime($user['CreatedAt'])); ?></p>
                         </div>
                     </div>
                     <div class="flex gap-2">
-                        <button class="edit-btn w-8 h-8 flex items-center justify-center rounded-full text-sm text-gray-500 hover:bg-gray-200" title="Edit" data-id="<?php echo $user['UserID']; ?>" data-name="<?php echo htmlspecialchars($user['Name']); ?>" data-email="<?php echo htmlspecialchars($user['Email']); ?>" data-role-id="<?php echo $user['RoleID']; ?>">✏️</button>
-                        <button class="toggle-status-btn w-8 h-8 flex items-center justify-center rounded-full text-sm <?php echo $user['IsDeleted'] == 0 ? 'text-red-500 hover:bg-red-100' : 'text-green-500 hover:bg-green-100'; ?>" title="<?php echo $user['IsDeleted'] == 0 ? 'Deactivate' : 'Activate'; ?>" data-id="<?php echo $user['UserID']; ?>" data-name="<?php echo htmlspecialchars($user['Name']); ?>" data-current-status="<?php echo $user['IsDeleted']; ?>">
+                        <button class="edit-btn w-8 h-8 flex items-center justify-center rounded-full text-sm text-gray-500 hover:bg-gray-200 dark:text-gray-400 dark:hover:bg-gray-700" title="Edit" data-id="<?php echo $user['UserID']; ?>" data-name="<?php echo htmlspecialchars($user['Name']); ?>" data-email="<?php echo htmlspecialchars($user['Email']); ?>" data-role-id="<?php echo $user['RoleID']; ?>">✏️</button>
+                        <button class="toggle-status-btn w-8 h-8 flex items-center justify-center rounded-full text-sm <?php echo $user['IsDeleted'] == 0 ? 'text-red-500 hover:bg-red-100 dark:text-red-400 dark:hover:bg-red-900/50' : 'text-green-500 hover:bg-green-100 dark:text-green-400 dark:hover:bg-green-900/50'; ?>" title="<?php echo $user['IsDeleted'] == 0 ? 'Deactivate' : 'Activate'; ?>" data-id="<?php echo $user['UserID']; ?>" data-name="<?php echo htmlspecialchars($user['Name']); ?>" data-current-status="<?php echo $user['IsDeleted']; ?>">
                             <?php echo $user['IsDeleted'] == 0 ? '🚫' : '✓'; ?> </button>
                     </div>
                 </div>
                 <?php endforeach; ?>
-                <?php if (empty($users)): ?><p class="text-center text-gray-500 py-4">No users found.</p><?php endif; ?>
+                <?php if (empty($users)): ?><p class="text-center text-gray-500 py-4 dark:text-gray-400">No users found.</p><?php endif; ?>
             </div>
             
-            <div class="mt-8"> <h3 class="text-xl font-semibold text-gray-800 mb-4">Role Permissions</h3><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"><div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm"><div class="flex items-center gap-3 mb-2"><span class="text-2xl text-yellow-600">👑</span><h4 class="text-lg font-semibold text-gray-900">Admin</h4></div><p class="text-sm text-gray-500 mb-3">Full system access</p><ul class="text-sm text-gray-700 space-y-1"><li>• All modules</li><li>• User management</li><li>• Financials</li><li>• Settings</li></ul></div><div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm"><div class="flex items-center gap-3 mb-2"><span class="text-2xl text-blue-600">👨‍💼</span><h4 class="text-lg font-semibold text-gray-900">Farm Manager</h4></div><p class="text-sm text-gray-500 mb-3">Daily operations</p><ul class="text-sm text-gray-700 space-y-1"><li>• Flock management</li><li>• Inventory control</li><li>• Production reports</li><li>• Staff coordination</li></ul></div><div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm"><div class="flex items-center gap-3 mb-2"><span class="text-2xl text-gray-600">👷</span><h4 class="text-lg font-semibold text-gray-900">Worker</h4></div><p class="text-sm text-gray-500 mb-3">Basic tasks</p><ul class="text-sm text-gray-700 space-y-1"><li>• Daily log entries</li><li>• Basic reporting</li><li>• View assignments</li><li>• Limited access</li></ul></div><div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm"><div class="flex items-center gap-3 mb-2"><span class="text-2xl text-purple-600">👁️</span><h4 class="text-lg font-semibold text-gray-900">Viewer</h4></div><p class="text-sm text-gray-500 mb-3">Read-only</p><ul class="text-sm text-gray-700 space-y-1"><li>• View dashboards</li><li>• View reports</li><li>• Cannot edit data</li></ul></div></div></div>
-        </main>
+            <div class="mt-8"> <h3 class="text-xl font-semibold text-gray-800 mb-4 dark:text-gray-100">Role Permissions</h3><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm dark:bg-gray-900 dark:border-gray-700"><div class="flex items-center gap-3 mb-2"><span class="text-2xl text-yellow-600 dark:text-yellow-400">👑</span><h4 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Admin</h4></div><p class="text-sm text-gray-500 mb-3 dark:text-gray-400">Full system access</p><ul class="text-sm text-gray-700 space-y-1 dark:text-gray-300"><li>• All modules</li><li>• User management</li><li>• Financials</li><li>• Settings</li></ul></div>
+                <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm dark:bg-gray-900 dark:border-gray-700"><div class="flex items-center gap-3 mb-2"><span class="text-2xl text-blue-600 dark:text-blue-400">👨‍💼</span><h4 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Farm Manager</h4></div><p class="text-sm text-gray-500 mb-3 dark:text-gray-400">Daily operations</p><ul class="text-sm text-gray-700 space-y-1 dark:text-gray-300"><li>• Flock management</li><li>• Inventory control</li><li>• Production reports</li><li>• Staff coordination</li></ul></div>
+                <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm dark:bg-gray-900 dark:border-gray-700"><div class="flex items-center gap-3 mb-2"><span class="text-2xl text-gray-600 dark:text-gray-400">👷</span><h4 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Worker</h4></div><p class="text-sm text-gray-500 mb-3 dark:text-gray-400">Basic tasks</p><ul class="text-sm text-gray-700 space-y-1 dark:text-gray-300"><li>• Daily log entries</li><li>• Basic reporting</li><li>• View assignments</li><li>• Limited access</li></ul></div>
+                <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm dark:bg-gray-900 dark:border-gray-700"><div class="flex items-center gap-3 mb-2"><span class="text-2xl text-purple-600 dark:text-purple-400">👁️</span><h4 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Viewer</h4></div><p class="text-sm text-gray-500 mb-3 dark:text-gray-400">Read-only</p><ul class="text-sm text-gray-700 space-y-1 dark:text-gray-300"><li>• View dashboards</li><li>• View reports</li><li>• Cannot edit data</li></ul></div>
+        </div></div>
+
+    <div id="addUserModal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center hidden z-50 opacity-0 transition-opacity duration-300 ease-in-out">
+        <div id="addUserModalPanel" class="bg-white p-8 rounded-2xl shadow-md w-full max-w-lg mx-auto m-4 opacity-0 scale-95 transform transition-all duration-300 ease-in-out dark:bg-gray-800">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-bold text-gray-900 text-gray-900 dark:text-gray-100">Add New User</h2>
+                <button class="close-modal-btn text-gray-400 hover:text-gray-600 text-3xl leading-none dark:text-gray-500 dark:hover:text-gray-300">&times;</button>
+                </div>
+                <?php if (isset($add_error)): ?>
+                    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4" role="alert"><strong class="font-bold">Error!</strong><span class="block sm:inline"><?php echo $add_error; ?></span></div>
+                <?php endif; ?>
+                    <form action="userManagement.php" method="POST" class="space-y-4 mt-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">Full Name</label>
+                        <input type="text" name="name" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">Email Address</label>
+                        <input type="email" name="email" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">Password</label>
+                        <input type="password" name="password" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">Role</label>
+                        <select name="role_id" required class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200">
+                            <option value="">Select a role</option>
+                            <?php foreach($roles as $role) { echo "<option value='{$role['RoleID']}'>".htmlspecialchars($role['RoleName'])."</option>"; } ?>
+                            </select>
+                        </div>
+                        <div class="flex justify-end gap-3 pt-4">
+                            <button type="button" class="cancel-modal-btn px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500">Cancel</button>
+                            <button type="submit" name="add_user" class="px-4 py-2 bg-poultrix-green text-white rounded-lg hover:bg-green-700">Add User</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+        <div id="editUserModal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center hidden z-50 opacity-0 transition-opacity duration-300 ease-in-out">
+            <div id="editUserModalPanel" class="bg-white p-8 rounded-2xl shadow-md w-full max-w-lg mx-auto m-4 opacity-0 scale-95 transform transition-all duration-300 ease-in-out dark:bg-gray-800 dark:border-gray-700">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Edit User</h2>
+                    <button class="close-modal-btn text-gray-400 hover:text-gray-600 text-3xl leading-none dark:text-gray-500 dark:hover:text-gray-300">&times;</button>
+                </div>
+                <?php if (isset($edit_error)): ?>
+                    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4" role="alert"><strong class="font-bold">Error!</strong><span class="block sm:inline"><?php echo $edit_error; ?></span></div>
+                <?php endif; ?>
+                <form action="userManagement.php" method="POST" class="space-y-4 mt-6">
+                    <input type="hidden" name="user_id" id="edit_user_id">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">Full Name</label>
+                        <input type="text" name="name" id="edit_name" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">Email Address</label>
+                        <input type="email" name="email" id="edit_email" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">New Password (optional)</label>
+                        <input type="password" name="password" placeholder="Leave blank to keep current password" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">Role</label>
+                        <select name="role_id" id="edit_role_id" required class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200">
+                            <option value="">Select a role</option>
+                            <?php foreach($roles as $role) { echo "<option value='{$role['RoleID']}'>".htmlspecialchars($role['RoleName'])."</option>"; } ?>
+                        </select>
+                    </div>
+                    <div class="flex justify-end gap-3 pt-4">
+                        <button type="button" class="cancel-modal-btn px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500">Cancel</button>
+                        <button type="submit" name="edit_user" class="px-4 py-2 bg-poultrix-green text-white rounded-lg hover:bg-green-700">Update User</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    <div id="toggleStatusModal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center hidden z-50 opacity-0 transition-opacity duration-300 ease-in-out">
+        <div id="toggleStatusModalPanel" class="bg-white p-8 rounded-2xl shadow-md w-full max-w-lg mx-auto m-4 opacity-0 scale-95 transform transition-all duration-300 ease-in-out dark:bg-gray-800 dark:border-gray-700">
+            <div class="text-center">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100" id="toggleStatusTitle">Confirm Action</h2>
+                <p class="text-gray-500 mt-2 dark:text-gray-400" id="toggleStatusMessage">Are you sure?</p>
+                <p id="userToToggle" class="font-semibold text-gray-800 mt-1 dark:text-gray-200"></p>
+                <form action="userManagement.php" method="POST" class="mt-6">
+                    <input type="hidden" name="user_id" id="user_id_to_toggle">
+                    <div class="flex justify-center gap-4">
+                        <button type="button" class="cancel-modal-btn px-6 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500 dark:border-gray-600">Cancel</button>
+                        <button type="submit" name="toggle_user_status" id="toggleStatusConfirmBtn" class="px-6 py-2 rounded-lg text-white font-semibold">Yes</button> 
+                        </div>
+                </form>
+            </div>
+        </div>
     </div>
 
-    <div id="addUserModal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center hidden z-50 opacity-0 transition-opacity duration-300 ease-in-out"><div id="addUserModalPanel" class="bg-white p-8 rounded-2xl shadow-md w-full max-w-lg mx-auto m-4 opacity-0 scale-95 transform transition-all duration-300 ease-in-out"><div class="flex justify-between items-center mb-4"><h2 class="text-2xl font-bold text-gray-900">Add New User</h2><button class="close-modal-btn text-gray-400 hover:text-gray-600 text-3xl leading-none">&times;</button></div><?php if (isset($add_error)): ?><div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4" role="alert"><strong class="font-bold">Error!</strong><span class="block sm:inline"><?php echo $add_error; ?></span></div><?php endif; ?><form action="userManagement.php" method="POST" class="space-y-4 mt-6"><div><label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label><input type="text" name="name" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-poultrix-green"></div><div><label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label><input type="email" name="email" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-poultrix-green"></div><div><label class="block text-sm font-medium text-gray-700 mb-1">Password</label><input type="password" name="password" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-poultrix-green"></div><div><label class="block text-sm font-medium text-gray-700 mb-1">Role</label><select name="role_id" required class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-poultrix-green"><option value="">Select a role</option><?php foreach($roles as $role) { echo "<option value='{$role['RoleID']}'>".htmlspecialchars($role['RoleName'])."</option>"; } ?></select></div><div class="flex justify-end gap-3 pt-4"><button type="button" class="cancel-modal-btn px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">Cancel</button><button type="submit" name="add_user" class="px-4 py-2 bg-poultrix-green text-white rounded-lg hover:bg-green-700">Add User</button></div></form></div></div>
-    <div id="editUserModal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center hidden z-50 opacity-0 transition-opacity duration-300 ease-in-out"><div id="editUserModalPanel" class="bg-white p-8 rounded-2xl shadow-md w-full max-w-lg mx-auto m-4 opacity-0 scale-95 transform transition-all duration-300 ease-in-out"><div class="flex justify-between items-center mb-4"><h2 class="text-2xl font-bold text-gray-900">Edit User</h2><button class="close-modal-btn text-gray-400 hover:text-gray-600 text-3xl leading-none">&times;</button></div><?php if (isset($edit_error)): ?><div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4" role="alert"><strong class="font-bold">Error!</strong><span class="block sm:inline"><?php echo $edit_error; ?></span></div><?php endif; ?><form action="userManagement.php" method="POST" class="space-y-4 mt-6"><input type="hidden" name="user_id" id="edit_user_id"><div><label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label><input type="text" name="name" id="edit_name" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-poultrix-green"></div><div><label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label><input type="email" name="email" id="edit_email" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-poultrix-green"></div><div><label class="block text-sm font-medium text-gray-700 mb-1">New Password (optional)</label><input type="password" name="password" placeholder="Leave blank to keep current password" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-poultrix-green"></div><div><label class="block text-sm font-medium text-gray-700 mb-1">Role</label><select name="role_id" id="edit_role_id" required class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-poultrix-green"><option value="">Select a role</option><?php foreach($roles as $role) { echo "<option value='{$role['RoleID']}'>".htmlspecialchars($role['RoleName'])."</option>"; } ?></select></div><div class="flex justify-end gap-3 pt-4"><button type="button" class="cancel-modal-btn px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">Cancel</button><button type="submit" name="edit_user" class="px-4 py-2 bg-poultrix-green text-white rounded-lg hover:bg-green-700">Update User</button></div></form></div></div>
-    <div id="toggleStatusModal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center hidden z-50 opacity-0 transition-opacity duration-300 ease-in-out"><div id="toggleStatusModalPanel" class="bg-white p-8 rounded-2xl shadow-md w-full max-w-lg mx-auto m-4 opacity-0 scale-95 transform transition-all duration-300 ease-in-out"><div class="text-center"><h2 class="text-2xl font-bold text-gray-900" id="toggleStatusTitle">Confirm Action</h2><p class="text-gray-500 mt-2" id="toggleStatusMessage">Are you sure?</p><p id="userToToggle" class="font-semibold text-gray-800 mt-1"></p><form action="userManagement.php" method="POST" class="mt-6"><input type="hidden" name="user_id" id="user_id_to_toggle"><div class="flex justify-center gap-4"><button type="button" class="cancel-modal-btn px-6 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50">Cancel</button><button type="submit" name="toggle_user_status" id="toggleStatusConfirmBtn" class="px-6 py-2 rounded-lg text-white font-semibold">Yes</button></div></form></div></div></div>
-    
     <?php $conn->close(); ?>
     
     <script>
