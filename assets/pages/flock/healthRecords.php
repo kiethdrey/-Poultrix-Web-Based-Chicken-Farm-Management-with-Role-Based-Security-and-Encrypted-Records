@@ -126,6 +126,7 @@ if (isset($stmt)) {
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
       tailwind.config = {
+        darkMode: 'class',
         theme: {
           extend: {
             fontFamily: { 'sans': ['Inter', 'sans-serif'] },
@@ -140,7 +141,7 @@ if (isset($stmt)) {
       }
     </script>
 </head>
-<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
+<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased dark:bg-gray-800 dark:text-gray-200">
     <?php require_once __DIR__ . '/../../components_main/sidebar.php'; ?>
 
     <div id="main-content" class="flex-1 flex flex-col h-screen ml-64 transition-all duration-300 ease-in-out">
@@ -148,25 +149,25 @@ if (isset($stmt)) {
         <main class="flex-1 p-6 overflow-y-auto">
             <div class="flex justify-between items-start mb-6">
                 <div>
-                    <h1 class="text-3xl font-bold text-gray-900">Flock Management</h1>
-                    <p class="text-gray-500 mt-1">View and manage flock health records</p>
+                    <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Flock Management</h1>
+                    <p class="text-gray-500 mt-1 dark:text-gray-400">View and manage flock health records</p>
                 </div>
             </div>
 
-            <div class="border-b border-gray-200">
+            <div class="border-b border-gray-200 dark:border-gray-700">
                 <nav class="flex gap-6 -mb-px">
-                    <a href="flockDetails.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Flock Overview</a>
-                    <a href="dailyLogs.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Daily Logs</a>
+                    <a href="flockDetails.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Flock Overview</a>
+                    <a href="dailyLogs.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Daily Logs</a>
                     <a href="healthRecords.php" class="py-4 px-1 border-b-2 border-poultrix-green text-poultrix-green font-semibold text-sm">Health Records</a>
                 </nav>
             </div>
 
-            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm mt-6">
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm mt-6 dark:bg-gray-900 dark:border-gray-700">
                 <div class="flex justify-between items-center mb-4">
                     <div>
-                        <h3 class="font-semibold text-lg text-gray-800">Health Records for <?php echo htmlspecialchars($flock_name); ?></h3>
+                        <h3 class="font-semibold text-lg text-gray-800 xt-gray-100 dark:text-gray-100">Health Records for <?php echo htmlspecialchars($flock_name); ?></h3>
                         <form class="inline-block ml-4" method="GET" action="healthRecords.php">
-                            <select name="flock_id" onchange="this.form.submit()" class="text-sm border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-1 focus:ring-poultrix-green py-1 px-2">
+                            <select name="flock_id" onchange="this.form.submit()" class="text-sm border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-1 focus:ring-poultrix-green py-1 px-2 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200">
                                 <option value="0">All Flocks</option>
                                 <?php foreach ($flocks as $f): ?>
                                     <option value="<?php echo $f['FlockID']; ?>" <?php if ($f['FlockID'] == $flock_id_filter) echo 'selected'; ?>><?php echo htmlspecialchars($f['FlockName']); ?></option>
@@ -178,7 +179,7 @@ if (isset($stmt)) {
                 </div>
                 <div class="space-y-3">
                     <?php if (empty($health_records)): ?>
-                        <p class="text-gray-500 p-4 text-center">No health records found for this selection.</p>
+                        <p class="text-gray-500 p-4 text-center dark:text-gray-400">No health records found for this selection.</p>
                     <?php else: ?>
                         <?php foreach ($health_records as $record):
                             // Combine relevant info for display, prioritizing medication/notes
@@ -191,12 +192,12 @@ if (isset($stmt)) {
                             
                             $display_details = !empty($details) ? implode(' | ', $details) : 'N/A';
                         ?>
-                            <div class="flex items-center p-4 rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors">
-                                <div class="text-lg p-2 bg-red-50 text-red-600 rounded-lg mr-4">❤️</div>
+                            <div class="flex items-center p-4 rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors dark:border-gray-800 dark:hover:bg-gray-800">
+                                <div class="text-lg p-2 bg-red-50 text-red-600 rounded-lg mr-4 dark:bg-red-900/50 dark:text-red-300">❤️</div>
                                 <div class="flex-1 min-w-0">
-                                    <p class="font-semibold text-gray-800 truncate"><?php echo htmlspecialchars($record['RecordType']); ?></p>
-                                    <p class="text-xs text-gray-500"><?php echo htmlspecialchars($record['FlockName']); ?> • <?php echo date('M d, Y', strtotime($record['Date'])); ?></p>
-                                    <p class="text-sm text-gray-700 mt-1 truncate" title="<?php echo $display_details; ?>"><?php echo $display_details; ?></p>
+                                    <p class="font-semibold text-gray-800 truncate dark:text-gray-100"><?php echo htmlspecialchars($record['RecordType']); ?></p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400"><?php echo htmlspecialchars($record['FlockName']); ?> • <?php echo date('M d, Y', strtotime($record['Date'])); ?></p>
+                                    <p class="text-sm text-gray-700 mt-1 truncate dark:text-gray-300" title="<?php echo $display_details; ?>"><?php echo $display_details; ?></p>
                                 </div>
                                 </div>
                         <?php endforeach; ?>
@@ -207,12 +208,12 @@ if (isset($stmt)) {
     </div>
 
     <div id="addHealthModal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center hidden z-50 opacity-0 transition-opacity duration-300 ease-in-out">
-        <div id="addHealthModalPanel" class="bg-white p-8 rounded-2xl shadow-md w-full max-w-2xl mx-auto m-4 opacity-0 scale-95 transform transition-all duration-300 ease-in-out">
+        <div id="addHealthModalPanel" class="bg-white p-8 rounded-2xl shadow-md w-full max-w-2xl mx-auto m-4 opacity-0 scale-95 transform transition-all duration-300 ease-in-out dark:bg-gray-800">
             <div class="flex justify-between items-center">
-                <h2 class="text-2xl font-bold text-gray-900">Add Health Record</h2>
-                <button id="closeModalBtn" class="text-gray-500 hover:text-gray-800 text-3xl leading-none">&times;</button>
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Add Health Record</h2>
+                <button id="closeModalBtn" class="text-gray-500 hover:text-gray-800 text-3xl leading-none dark:text-gray-500 dark:hover:text-gray-300">&times;</button>
             </div>
-            <p class="text-gray-500 text-sm mb-6">Record health treatments and veterinary activities.</p>
+            <p class="text-gray-500 text-sm mb-6 dark:text-gray-400">Record health treatments and veterinary activities.</p>
 
             <?php if (!empty($errors)): ?>
                 <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative my-4" role="alert">
@@ -228,8 +229,9 @@ if (isset($stmt)) {
             <form action="healthRecords.php<?php echo $flock_id_filter ? '?flock_id='.$flock_id_filter : ''; ?>" method="POST" class="space-y-5 mt-6">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                        <label for="flock_id" class="block text-sm font-semibold text-gray-900 mb-2">Flock *</label>
-                        <select id="flock_id" name="flock_id" class="w-full border border-gray-300 rounded-lg p-2.5 bg-gray-50 focus:ring-poultrix-green focus:border-poultrix-green text-gray-700" required>
+                        <label for="flock_id" class="block text-sm font-semibold text-gray-900 mb-2 dark:text-gray-100">Flock *</label>
+                        <select id="flock_id" name="flock_id" class="w-full border border-gray-300 rounded-lg p-2.5 bg-gray-50 focus:ring-poultrix-green focus:border-poultrix-green text-gray-700 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200" required>
+                            </select>
                             <option value="">Select flock</option>
                             <?php foreach ($flocks as $f): ?>
                                 <option value="<?php echo $f['FlockID']; ?>" <?php if ($f['FlockID'] == $form_flock_id) echo 'selected'; ?>><?php echo htmlspecialchars($f['FlockName']); ?></option>
@@ -237,15 +239,15 @@ if (isset($stmt)) {
                         </select>
                     </div>
                     <div>
-                        <label for="record_date" class="block text-sm font-semibold text-gray-900 mb-2">Date *</label>
-                        <input type="date" id="record_date" name="record_date" class="w-full border border-gray-300 rounded-lg p-2.5 bg-gray-50 focus:ring-poultrix-green focus:border-poultrix-green text-gray-700" value="<?php echo htmlspecialchars($record_date); ?>" required>
+                        <label for="record_date" class="block text-sm font-semibold text-gray-900 mb-2 dark:text-gray-100">Date *</label>
+                        <input type="date" id="record_date" name="record_date" class="w-full border border-gray-300 rounded-lg p-2.5 bg-gray-50 focus:ring-poultrix-green focus:border-poultrix-green text-gray-700 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200" value="<?php echo htmlspecialchars($record_date); ?>" required>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
-                        <label for="record_type" class="block text-sm font-semibold text-gray-900 mb-2">Type *</label>
-                        <select id="record_type" name="record_type" class="w-full border border-gray-300 rounded-lg p-2.5 bg-gray-50 focus:ring-poultrix-green focus:border-poultrix-green text-gray-700" required>
+                        <label for="record_type" class="block text-sm font-semibold text-gray-900 mb-2 dark:text-gray-100">Type *</label>
+                        <select id="record_type" name="record_type" class="w-full border border-gray-300 rounded-lg p-2.5 bg-gray-50 focus:ring-poultrix-green focus:border-poultrix-green text-gray-700 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200" required>
                             <option value="">Select type</option>
                             <option <?php if ($record_type === 'Vaccination') echo 'selected'; ?>>Vaccination</option>
                             <option <?php if ($record_type === 'Treatment') echo 'selected'; ?>>Treatment</option>
@@ -257,33 +259,33 @@ if (isset($stmt)) {
                         </select>
                     </div>
                     <div>
-                        <label for="quantity" class="block text-sm font-semibold text-gray-900 mb-2">Quantity</label>
-                        <input type="number" id="quantity" name="quantity" placeholder="e.g., 500 (birds)" class="w-full border border-gray-300 rounded-lg p-2.5 bg-gray-50 focus:ring-poultrix-green focus:border-poultrix-green text-gray-700" value="<?php echo htmlspecialchars($quantity); ?>">
+                        <label for="quantity" class="block text-sm font-semibold text-gray-900 mb-2 dark:text-gray-100">Quantity</label>
+                        <input type="number" id="quantity" name="quantity" placeholder="e.g., 500 (birds)" class="w-full border border-gray-300 rounded-lg p-2.5 bg-gray-50 focus:ring-poultrix-green focus:border-poultrix-green text-gray-700 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" value="<?php echo htmlspecialchars($quantity); ?>">
                     </div>
                     <div>
-                        <label for="cost" class="block text-sm font-semibold text-gray-900 mb-2">Cost (₱)</label>
-                        <input type="number" step="0.01" id="cost" name="cost" placeholder="e.g., 250.00" class="w-full border border-gray-300 rounded-lg p-2.5 bg-gray-50 focus:ring-poultrix-green focus:border-poultrix-green text-gray-700" value="<?php echo htmlspecialchars($cost); ?>">
+                        <label for="cost" class="block text-sm font-semibold text-gray-900 mb-2 dark:text-gray-100">Cost (₱)</label>
+                        <input type="number" step="0.01" id="cost" name="cost" placeholder="e.g., 250.00" class="w-full border border-gray-300 rounded-lg p-2.5 bg-gray-50 focus:ring-poultrix-green focus:border-poultrix-green text-gray-700 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" value="<?php echo htmlspecialchars($cost); ?>">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                      <div>
-                        <label for="condition" class="block text-sm font-semibold text-gray-900 mb-2">Condition</label>
-                        <input type="text" id="condition" name="condition" placeholder="e.g., Healthy, Minor respiratory issues" class="w-full border border-gray-300 rounded-lg p-2.5 bg-gray-50 focus:ring-poultrix-green focus:border-poultrix-green text-gray-700" value="<?php echo htmlspecialchars($condition); ?>">
+                        <label for="condition" class="block text-sm font-semibold text-gray-900 mb-2 dark:text-gray-100">Condition</label>
+                        <input type="text" id="condition" name="condition" placeholder="e.g., Healthy, Minor respiratory issues" class="w-full border border-gray-300 rounded-lg p-2.5 bg-gray-50 focus:ring-poultrix-green focus:border-poultrix-green text-gray-700 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" value="<?php echo htmlspecialchars($condition); ?>">
                     </div>
                     <div>
-                        <label for="medication" class="block text-sm font-semibold text-gray-900 mb-2">Medication / Vaccine</label>
-                        <input type="text" id="medication" name="medication" placeholder="e.g., Newcastle Disease Vaccine" class="w-full border border-gray-300 rounded-lg p-2.5 bg-gray-50 focus:ring-poultrix-green focus:border-poultrix-green text-gray-700" value="<?php echo htmlspecialchars($medication); ?>">
+                        <label for="medication" class="block text-sm font-semibold text-gray-900 mb-2 dark:text-gray-100">Medication / Vaccine</label>
+                        <input type="text" id="medication" name="medication" placeholder="e.g., Newcastle Disease Vaccine" class="w-full border border-gray-300 rounded-lg p-2.5 bg-gray-50 focus:ring-poultrix-green focus:border-poultrix-green text-gray-700 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" value="<?php echo htmlspecialchars($medication); ?>">
                     </div>
                 </div>
 
                 <div>
-                    <label for="notes" class="block text-sm font-semibold text-gray-900 mb-2">Notes</label>
-                    <textarea id="notes" name="notes" placeholder="Administered to all birds in the flock..." class="w-full border border-gray-300 rounded-lg p-2.5 bg-gray-50 focus:ring-poultrix-green focus:border-poultrix-green text-gray-700 h-24 resize-none"><?php echo htmlspecialchars($notes); ?></textarea>
+                    <label for="notes" class="block text-sm font-semibold text-gray-900 mb-2 dark:text-gray-100">Notes</label>
+                    <textarea id="notes" name="notes" placeholder="Administered to all birds in the flock..." class="w-full border border-gray-300 rounded-lg p-2.5 bg-gray-50 focus:ring-poultrix-green focus:border-poultrix-green text-gray-700 h-24 resize-none dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400"><?php echo htmlspecialchars($notes); ?></textarea>
                 </div>
                 
                 <div class="flex justify-end gap-3 pt-4">
-                    <button type="button" id="cancelModalBtn" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50">Cancel</button>
+                    <button type="button" id="cancelModalBtn" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700">Cancel</button>
                     <button type="submit" class="px-6 py-2 rounded-lg bg-poultrix-green text-white font-semibold hover:bg-green-700">Add Record</button>
                 </div>
             </form>

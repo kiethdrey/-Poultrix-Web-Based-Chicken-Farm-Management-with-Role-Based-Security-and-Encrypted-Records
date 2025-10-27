@@ -95,6 +95,7 @@ if (isset($stmt)) {
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
       tailwind.config = {
+        darkMode: 'class',
         theme: {
           extend: {
             fontFamily: { 'sans': ['Inter', 'sans-serif'] },
@@ -108,7 +109,7 @@ if (isset($stmt)) {
       }
     </script>
 </head>
-<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
+<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased dark:bg-gray-800 dark:text-gray-200">
     <?php require_once __DIR__ . '/../../components_main/sidebar.php'; ?>
     
     <div id="main-content" class="flex-1 flex flex-col h-screen ml-64 transition-all duration-300 ease-in-out">
@@ -116,8 +117,8 @@ if (isset($stmt)) {
         <main class="flex-1 p-6 overflow-y-auto">
             <div class="flex justify-between items-start mb-6">
                 <div>
-                    <h1 class="text-3xl font-bold text-gray-900">Flock Management</h1>
-                    <p class="text-gray-500 mt-1">Record and view daily production logs</p>
+                    <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Flock Management</h1>
+                    <p class="text-gray-500 mt-1 dark:text-gray-400">Record and view daily production logs</p>
                 </div>
                 <button id="addLogBtn" class="flex items-center gap-2 text-sm font-semibold text-white bg-poultrix-green px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
                     <span>+</span>
@@ -127,18 +128,18 @@ if (isset($stmt)) {
 
             <div class="border-b border-gray-200">
                 <nav class="flex gap-6 -mb-px">
-                    <a href="flockDetails.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Flock Overview</a>
+                    <a href="flockDetails.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Flock Overview</a>
                     <a href="dailyLogs.php" class="py-4 px-1 border-b-2 border-poultrix-green text-poultrix-green font-semibold text-sm">Daily Logs</a>
-                    <a href="healthRecords.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Health Records</a>
+                    <a href="healthRecords.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Health Records</a>
                 </nav>
             </div>
 
             <div class="mt-6">
-                <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm dark:bg-gray-900 dark:border-gray-700">
                     <div class="flex justify-between items-center mb-4">
-                        <h3 class="font-semibold text-lg text-gray-800">Daily Production Logs for: <?php echo htmlspecialchars($flock_name); ?></h3>
+                        <h3 class="font-semibold text-lg text-gray-800 dark:text-gray-100">Daily Production Logs for: <?php echo htmlspecialchars($flock_name); ?></h3>
                         <form>
-                            <select name="flock_id" onchange="this.form.submit()" class="text-sm border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-1 focus:ring-poultrix-green">
+                            <select name="flock_id" onchange="this.form.submit()" class="text-sm border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-1 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200">
                                 <option value="0">All Flocks</option>
                                 <?php foreach ($flocks as $f):
                                     $selected = ($f['FlockID'] == $flock_id) ? 'selected' : '';
@@ -147,17 +148,18 @@ if (isset($stmt)) {
                             </select>
                         </form>
                     </div>
+
                     <div class="space-y-4" id="daily-logs-container">
                         <?php if (empty($logs)): ?>
-                            <p class="text-gray-500 p-4 text-center">No daily logs found for this selection.</p>
+                            <p class="text-gray-500 p-4 text-center dark:text-gray-400">No daily logs found for this selection.</p>
                         <?php else:
                             foreach ($logs as $log): ?>
-                                <div class="p-4 rounded-lg border border-gray-200">
+                                <div class="p-4 rounded-lg border border-gray-200 dark:border-gray-700 dark:bg-gray-800 ">
                                     <div class="flex justify-between items-center mb-2">
-                                        <span class="font-bold text-poultrix-green bg-green-50 px-3 py-1 rounded-md text-sm"><?php echo htmlspecialchars($log['FlockName']); ?></span>
-                                        <span class="text-xs text-gray-500"><?php echo date('M d, Y', strtotime($log['Date'])); ?></span>
+                                        <span class="font-bold text-poultrix-green bg-green-50 px-3 py-1 rounded-md text-sm dark:bg-green-900/50 dark:text-green-300"><?php echo htmlspecialchars($log['FlockName']); ?></span>
+                                        <span class="text-xs text-gray-500 dark:text-gray-400"><?php echo date('M d, Y', strtotime($log['Date'])); ?></span>
                                     </div>
-                                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm mt-2">
+                                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm mt-2 dark:text-gray-300">
                                         <div><strong>Eggs:</strong> <?php echo htmlspecialchars($log['EggCount']); ?></div>
                                         <div><strong>Mortality:</strong> <?php echo htmlspecialchars($log['MortalityCount']); ?></div>
                                         <div class="col-span-2 md:col-span-1"><strong>Notes:</strong> <?php echo htmlspecialchars($log['Notes'] ?? 'N/A'); ?></div>
@@ -172,15 +174,15 @@ if (isset($stmt)) {
     </div>
 
     <div id="addLogModal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center hidden z-50 opacity-0 transition-opacity duration-300 ease-in-out">
-        <div id="addLogModalPanel" class="bg-white p-8 rounded-2xl shadow-md w-full max-w-lg mx-auto m-4 opacity-0 scale-95 transform transition-all duration-300 ease-in-out">
+        <div id="addLogModalPanel" class="bg-white p-8 rounded-2xl shadow-md w-full max-w-lg mx-auto m-4 opacity-0 scale-95 transform transition-all duration-300 ease-in-out dark:bg-gray-800">
             <div class="flex justify-between items-center mb-4">
-                <h3 class="font-semibold text-xl text-gray-800">Add New Log Entry</h3>
-                <button id="closeModalBtn" class="text-gray-500 hover:text-gray-800 text-3xl leading-none">&times;</button>
+                <h3 class="font-semibold text-xl text-gray-800 dark:text-gray-100">Add New Log Entry</h3>
+                <button id="closeModalBtn" class="text-gray-500 hover:text-gray-800 text-3xl leading-none dark:text-gray-500 dark:hover:text-gray-300">&times;</button>
             </div>
             <form action="dailyLogs.php" method="POST" class="space-y-4">
                 <div>
-                    <label for="flock_id_form" class="block text-sm font-medium text-gray-700">Flock</label>
-                    <select id="flock_id_form" name="flock_id" class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green" required>
+                    <label for="flock_id_form" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Flock</label>
+                    <select id="flock_id_form" name="flock_id" class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green dark:border-gray-600 dark:text-gray-200" required>
                         <option value="">Select a flock</option>
                         <?php foreach ($flocks as $f):
                             // Pre-select the flock if viewing a specific flock's logs
@@ -190,25 +192,25 @@ if (isset($stmt)) {
                     </select>
                 </div>
                 <div>
-                    <label for="log_date" class="block text-sm font-medium text-gray-700">Date</label>
-                    <input type="date" id="log_date" name="log_date" class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green" value="<?php echo date('Y-m-d'); ?>" required>
+                    <label for="log_date" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Date</label>
+                    <input type="date" id="log_date" name="log_date" class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200" value="<?php echo date('Y-m-d'); ?>" required>
                 </div>
                 <div class="grid grid-cols-2 gap-4">
                     <div>
-                        <label for="egg_count" class="block text-sm font-medium text-gray-700">Egg Count</label>
-                        <input type="number" id="egg_count" name="egg_count" min="0" placeholder="e.g., 450" class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green" required>
+                        <label for="egg_count" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Egg Count</label>
+                        <input type="number" id="egg_count" name="egg_count" min="0" placeholder="e.g., 450" class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" required>
                     </div>
                     <div>
-                        <label for="mortality_count" class="block text-sm font-medium text-gray-700">Mortality</label>
-                        <input type="number" id="mortality_count" name="mortality_count" min="0" placeholder="e.g., 1" class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green" required>
+                        <label for="mortality_count" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Mortality</label>
+                        <input type="number" id="mortality_count" name="mortality_count" min="0" placeholder="e.g., 1" class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" required>
                     </div>
                 </div>
                 <div>
-                    <label for="notes" class="block text-sm font-medium text-gray-700">Notes (Optional)</label>
-                    <textarea id="notes" name="notes" rows="3" placeholder="Any observations..." class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green"></textarea>
+                    <label for="notes" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Notes (Optional)</label>
+                    <textarea id="notes" name="notes" rows="3" placeholder="Any observations..." class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400"></textarea>
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" id="cancelModalBtn" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50">Cancel</button>
+                    <button type="button" id="cancelModalBtn" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700">Cancel</button>
                     <button type="submit" name="add_log" class="px-4 py-2 rounded-lg bg-poultrix-green text-white font-semibold hover:bg-green-700">Save Log</button>
                 </div>
             </form>

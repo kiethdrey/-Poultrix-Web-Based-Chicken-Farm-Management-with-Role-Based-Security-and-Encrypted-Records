@@ -91,6 +91,7 @@ if ($result && $result->num_rows > 0) {
     
     <script>
       tailwind.config = {
+        darkMode: 'class',
         theme: {
           extend: {
             fontFamily: { 'sans': ['Inter', 'sans-serif'] },
@@ -106,7 +107,7 @@ if ($result && $result->num_rows > 0) {
     </script> 
 </head>
 
-<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
+<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased dark:bg-gray-800 dark:text-gray-200">
     <?php require_once __DIR__ . '/../../components_main/sidebar.php'; ?>
 
     <div id="main-content" class="flex-1 flex flex-col h-screen ml-64 transition-all duration-300 ease-in-out">
@@ -114,8 +115,8 @@ if ($result && $result->num_rows > 0) {
         <main class="flex-1 p-6 overflow-y-auto">
             <div class="flex justify-between items-start mb-6">
                 <div>
-                    <h1 class="text-3xl font-bold text-gray-900">Flock Management</h1>
-                    <p class="text-gray-500 mt-1">Monitor and manage your poultry flocks</p>
+                    <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Flock Management</h1>
+                    <p class="text-gray-500 mt-1 dark:text-gray-400">Monitor and manage your poultry flocks</p>
                 </div>
                 <button id="addFlockBtn" class="flex items-center gap-2 text-sm font-semibold text-white bg-poultrix-green px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
                     <span>+</span>
@@ -123,11 +124,11 @@ if ($result && $result->num_rows > 0) {
                 </button>
             </div>
 
-            <div class="border-b border-gray-200">
+            <div class="border-b border-gray-200 dark:border-gray-700">
                 <nav class="flex gap-6 -mb-px">
                     <a href="flockDetails.php" class="py-4 px-1 border-b-2 border-poultrix-green text-poultrix-green font-semibold text-sm">Flock Overview</a>
-                    <a href="dailyLogs.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Daily Logs</a>
-                    <a href="healthRecords.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Health Records</a>
+                    <a href="dailyLogs.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Daily Logs</a>
+                    <a href="healthRecords.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Health Records</a>
                 </nav>
             </div>
             <div class="flex justify-between items-center mt-6">
@@ -135,32 +136,32 @@ if ($result && $result->num_rows > 0) {
                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                         <span class="text-gray-400">🔍</span>
                     </div>
-                    <input type="search" id="flock-search" placeholder="Search flocks by name..." class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green"/>
+                    <input type="search" id="flock-search" placeholder="Search flocks by name..." class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400"/>
                 </div>
                 <div class="flex gap-4">
-                    <select id="health-filter" class="text-sm border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-1 focus:ring-poultrix-green"><option>All Health</option><option>Excellent</option><option>Good</option><option>Fair</option><option>Poor</option></select>
-                    <select id="age-filter" class="text-sm border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-1 focus:ring-poultrix-green"><option>All Ages</option><option>Chicks</option><option>Layers</option><option>Broilers</option></select>
+                    <select id="health-filter" class="text-sm border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-1 focus:ring-poultrix-green dark:border-gray-600 dark:text-gray-200"><option>All Health</option><option>Excellent</option><option>Good</option><option>Fair</option><option>Poor</option></select>
+                    <select id="age-filter" class="text-sm border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-1 focus:ring-poultrix-green dark:border-gray-600 dark:text-gray-200"><option>All Ages</option><option>Chicks</option><option>Layers</option><option>Broilers</option></select>
                 </div>
             </div>
 
             <div class="mt-6 space-y-4" id="flock-cards-container">
                 <?php if (empty($flocks)): ?>
-                    <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm text-center">
-                        <p class="text-gray-500">No active flocks found. <button id="addFirstFlockBtn" class="text-poultrix-green font-semibold">Add a new flock</a> to get started.</p>
+                    <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm text-cente dark:bg-gray-900 dark:border-gray-700">
+                        <p class="text-gray-500 dark:text-gray-400">No active flocks found. <button id="addFirstFlockBtn" class="text-poultrix-green font-semibold">Add a new flock</a> to get started.</p>
                     </div>
                 <?php else: ?>
                     <?php foreach ($flocks as $flock): ?>
-                        <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flock-card" 
+                        <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flock-card dark:bg-gray-900 dark:border-gray-700" 
                              data-flock-id="<?php echo htmlspecialchars($flock['FlockID']); ?>"
                              data-flock-name="<?php echo htmlspecialchars(strtolower($flock['FlockName'])); ?>"
                              data-health-status="<?php echo htmlspecialchars($flock['HealthStatus']); ?>"
                              data-age-weeks="<?php echo htmlspecialchars($flock['AgeWeeks']); ?>">
                             <div class="flex justify-between items-start">
                                 <div class="flex gap-4">
-                                    <div class="w-10 h-10 bg-green-100 flex items-center justify-center rounded-lg text-lg">🐔</div>
+                                    <div class="w-10 h-10 bg-green-100 flex items-center justify-center rounded-lg text-lg dark:bg-green-900/50 dark:text-green-300">🐔</div>
                                     <div>
-                                        <h3 class="font-bold text-lg text-gray-900"><?php echo htmlspecialchars($flock['FlockName']); ?></h3>
-                                        <div class="grid grid-cols-2 gap-x-6 gap-y-1 text-sm text-gray-500 mt-1">
+                                        <h3 class="font-bold text-lg text-gray-900 dark:text-gray-100"><?php echo htmlspecialchars($flock['FlockName']); ?></h3>
+                                        <div class="grid grid-cols-2 gap-x-6 gap-y-1 text-sm text-gray-500 mt-1 dark:text-gray-400">
                                             <span><strong>Count:</strong> <?php echo htmlspecialchars($flock['Quantity']); ?> birds</span>
                                             <span><strong>Age:</strong> <?php echo htmlspecialchars($flock['AgeWeeks']); ?> weeks</span>
                                             <span><strong>Breed:</strong> <?php echo htmlspecialchars($flock['Breed']); ?></span>
@@ -171,17 +172,17 @@ if ($result && $result->num_rows > 0) {
                                 <div class="text-right">
                                     <span class="text-xs font-bold <?php 
                                         switch (strtolower($flock['HealthStatus'])) {
-                                            case 'excellent': echo 'text-green-800 bg-green-200'; break;
-                                            case 'good': echo 'text-blue-800 bg-blue-200'; break;
-                                            case 'fair': echo 'text-yellow-800 bg-yellow-200'; break;
-                                            case 'poor': echo 'text-red-800 bg-red-200'; break;
-                                            default: echo 'text-gray-800 bg-gray-200';
+                                            case 'excellent': echo 'text-green-800 bg-green- dark:text-green-200 dark:bg-green-800'; break;
+                                            case 'good': echo 'text-blue-800 bg-blue-200 dark:text-blue-200 dark:bg-blue-800'; break;
+                                            case 'fair': echo 'text-yellow-800 bg-yellow-200 dark:text-yellow-200 dark:bg-yellow-800'; break;
+                                            case 'poor': echo 'text-red-800 bg-red-200 dark:text-red-200 dark:bg-red-800'; break;
+                                            default: echo 'text-gray-800 bg-gray-200 dark:text-gray-200 dark:bg-gray-700';
                                         }
                                     ?> px-2 py-1 rounded-md"><?php echo htmlspecialchars($flock['HealthStatus']); ?></span>
-                                    <p class="text-xs text-gray-400 mt-1">Last checkup:<br><span><?php echo htmlspecialchars($flock['LastCheckupDate'] ? date('Y-m-d', strtotime($flock['LastCheckupDate'])) : 'N/A'); ?></span></p>
+                                    <p class="text-xs text-gray-400 mt-1 dark:text-gray-500">Last checkup:<br><span><?php echo htmlspecialchars($flock['LastCheckupDate'] ? date('Y-m-d', strtotime($flock['LastCheckupDate'])) : 'N/A'); ?></span></p>
                                 </div>
                             </div>
-                            <div class="border-t border-gray-200 mt-4 pt-4 flex gap-6 text-sm font-medium text-gray-600">
+                            <div class="border-t border-gray-200 mt-4 pt-4 flex gap-6 text-sm font-medium text-gray-600 dark:border-gray-700 dark:text-gray-400">
                                 <a href="#" class="flex items-center gap-2 hover:text-poultrix-green">👁️ View Details</a>
                                 <a href="dailyLogs.php?flock_id=<?php echo htmlspecialchars($flock['FlockID']); ?>" class="flex items-center gap-2 hover:text-poultrix-green">➕ Add Log Entry</a>
                                 <a href="healthRecords.php?flock_id=<?php echo htmlspecialchars($flock['FlockID']); ?>" class="flex items-center gap-2 hover:text-poultrix-green">❤️ Health Record</a>
@@ -194,12 +195,12 @@ if ($result && $result->num_rows > 0) {
     </div>
 
     <div id="addFlockModal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center hidden z-50 opacity-0 transition-opacity duration-300 ease-in-out">
-        <div id="addFlockModalPanel" class="bg-white p-8 rounded-2xl shadow-md w-full max-w-2xl mx-auto m-4 opacity-0 scale-95 transform transition-all duration-300 ease-in-out">
+        <div id="addFlockModalPanel" class="bg-white p-8 rounded-2xl shadow-md w-full max-w-2xl mx-auto m-4 opacity-0 scale-95 transform transition-all duration-300 ease-in-out dark:bg-gray-800">
             <div class="flex justify-between items-center mb-4">
-                <h2 class="text-2xl font-bold text-gray-900">Add New Flock</h2>
-                <button id="closeModalBtn" class="text-gray-500 hover:text-gray-800 text-3xl leading-none">&times;</button>
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Add New Flock</h2>
+                <button id="closeModalBtn" class="text-gray-500 hover:text-gray-800 text-3xl leading-none dark:text-gray-500 dark:hover:text-gray-300">&times;</button>
             </div>
-            <p class="text-gray-500 text-sm mb-6">Create a new flock for your poultry farm.</p>
+            <p class="text-gray-500 text-sm mb-6 dark:text-gray-400">Create a new flock for your poultry farm.</p>
 
             <?php if (!empty($errors)): ?>
                 <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4" role="alert">
@@ -214,24 +215,24 @@ if ($result && $result->num_rows > 0) {
 
             <form action="flockDetails.php" method="POST" class="space-y-4">
                 <div>
-                    <label for="flock_name" class="block text-sm font-medium text-gray-700">Flock Name</label>
-                    <input type="text" id="flock_name" name="flock_name" placeholder="e.g., Flock D - Broilers" class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green" value="<?php echo htmlspecialchars($flockName); ?>" required>
+                    <label for="flock_name" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Flock Name</label>
+                    <input type="text" id="flock_name" name="flock_name" placeholder="e.g., Flock D - Broilers" class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" value="<?php echo htmlspecialchars($flockName); ?>" required>
                 </div>
 
                 <div class="grid grid-cols-2 gap-4">
                     <div>
-                        <label for="bird_count" class="block text-sm font-medium text-gray-700">Bird Count</label>
-                        <input type="number" id="bird_count" name="bird_count" placeholder="500" class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green" value="<?php echo htmlspecialchars($birdCount); ?>" required>
+                        <label for="bird_count" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Bird Count</label>
+                        <input type="number" id="bird_count" name="bird_count" placeholder="500" class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" value="<?php echo htmlspecialchars($birdCount); ?>" required>
                     </div>
                     <div>
-                        <label for="age_weeks" class="block text-sm font-medium text-gray-700">Age (weeks)</label>
-                        <input type="number" id="age_weeks" name="age_weeks" placeholder="12" class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green" value="<?php echo htmlspecialchars($ageWeeks); ?>" required>
+                        <label for="age_weeks" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Age (weeks)</label>
+                        <input type="number" id="age_weeks" name="age_weeks" placeholder="12" class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" value="<?php echo htmlspecialchars($ageWeeks); ?>" required>
                     </div>
                 </div>
 
                 <div>
-                    <label for="breed" class="block text-sm font-medium text-gray-700">Breed</label>
-                    <select id="breed" name="breed" class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green" required>
+                    <label for="breed" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Breed</label>
+                    <select id="breed" name="breed" class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200" required>
                         <option value="">Select breed</option>
                         <option <?php if ($breed === 'Rhode Island Red') echo 'selected'; ?>>Rhode Island Red</option>
                         <option <?php if ($breed === 'Leghorn') echo 'selected'; ?>>Leghorn</option>
@@ -242,8 +243,8 @@ if ($result && $result->num_rows > 0) {
                 </div>
 
                 <div>
-                    <label for="health_status" class="block text-sm font-medium text-gray-700">Health Status</label>
-                    <select id="health_status" name="health_status" class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green" required>
+                    <label for="health_status" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Health Status</label>
+                    <select id="health_status" name="health_status" class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200" required>
                         <option value="">Select status</option>
                         <option <?php if ($healthStatus === 'Excellent') echo 'selected'; ?>>Excellent</option>
                         <option <?php if ($healthStatus === 'Good') echo 'selected'; ?>>Good</option>
@@ -253,7 +254,7 @@ if ($result && $result->num_rows > 0) {
                 </div>
 
                 <div class="flex justify-end gap-2 pt-4">
-                    <button type="button" id="cancelModalBtn" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50">Cancel</button>
+                    <button type="button" id="cancelModalBtn" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700">Cancel</button>
                     <button type="submit" class="px-4 py-2 rounded-lg bg-poultrix-green text-white font-semibold hover:bg-green-700">Add Flock</button>
                 </div>
             </form>
