@@ -109,7 +109,7 @@ $admin_count = count(array_filter($users, fn($user) => $user['RoleName'] == 'Adm
                             <div class="flex items-center gap-2">
                                 <span class="font-semibold text-gray-900 truncate dark:text-gray-100"><?php echo htmlspecialchars($user['Name']); ?></span>
                                 <?php if($user['RoleName'] == 'Admin'): ?><span class="text-lg text-yellow-600 dark:text-yellow-400" title="Admin">👑</span><?php endif; ?>
-                                <span class="px-2 py-0.5 text-xs font-medium rounded-full <?php echo $user['IsDeleted'] == 0 ? 'bg-green-100 text-green-700 dark:bg-green-200 dark:text-green-900' : 'bg-red-100 text-red-700 dark:bg-red-200 dark:text-red-900''; ?>"><?php echo $user['IsDeleted'] == 0 ? 'Active' : 'Inactive'; ?></span>
+                                <span class="px-2 py-0.5 text-xs font-medium rounded-full <?php echo $user['IsDeleted'] == 0 ? 'bg-green-100 text-green-700 dark:bg-green-200 dark:text-green-900' : 'bg-red-100 text-red-700 dark:bg-red-200 dark:text-red-900'; ?>"><?php echo $user['IsDeleted'] == 0 ? 'Active' : 'Inactive'; ?></span>
                             </div>
                             <p class="text-xs text-gray-500 truncate dark:text-gray-400"><?php echo htmlspecialchars($user['Email']); ?></p>
                             <p class="text-xs text-gray-400 mt-1 dark:text-gray-500"><?php echo htmlspecialchars($user['RoleName']); ?> • Joined <?php echo date('Y-m-d', strtotime($user['CreatedAt'])); ?></p>
