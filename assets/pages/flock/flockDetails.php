@@ -146,8 +146,7 @@ if ($result && $result->num_rows > 0) {
 
             <div class="mt-6 space-y-4" id="flock-cards-container">
                 <?php if (empty($flocks)): ?>
-                    <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm text-cente dark:bg-gray-900 dark:border-gray-700">
-                        <p class="text-gray-500 dark:text-gray-400">No active flocks found. <button id="addFirstFlockBtn" class="text-poultrix-green font-semibold">Add a new flock</a> to get started.</p>
+                    <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm text-center dark:bg-gray-900 dark:border-gray-700"> <p class="text-gray-500 dark:text-gray-400">No active flocks found. <button id="addFirstFlockBtn" class="text-poultrix-green font-semibold">Add a new flock</button> to get started.</p>
                     </div>
                 <?php else: ?>
                     <?php foreach ($flocks as $flock): ?>
@@ -172,7 +171,7 @@ if ($result && $result->num_rows > 0) {
                                 <div class="text-right">
                                     <span class="text-xs font-bold <?php 
                                         switch (strtolower($flock['HealthStatus'])) {
-                                            case 'excellent': echo 'text-green-800 bg-green- dark:text-green-200 dark:bg-green-800'; break;
+                                            case 'excellent': echo 'text-green-800 bg-green-200 dark:text-green-200 dark:bg-green-800'; break; // Fixed typo: bg-green- -> bg-green-200
                                             case 'good': echo 'text-blue-800 bg-blue-200 dark:text-blue-200 dark:bg-blue-800'; break;
                                             case 'fair': echo 'text-yellow-800 bg-yellow-200 dark:text-yellow-200 dark:bg-yellow-800'; break;
                                             case 'poor': echo 'text-red-800 bg-red-200 dark:text-red-200 dark:bg-red-800'; break;
@@ -183,7 +182,7 @@ if ($result && $result->num_rows > 0) {
                                 </div>
                             </div>
                             <div class="border-t border-gray-200 mt-4 pt-4 flex gap-6 text-sm font-medium text-gray-600 dark:border-gray-700 dark:text-gray-400">
-                                <button onclick='openFlockDetailsModal(<?php echo json_encode($flock); ?>)' class="flex items-center gap-2 hover:text-poultrix-green">👁️ View Details</button>                                
+                                <button onclick='openFlockDetailsModal(<?php echo json_encode($flock); ?>)' class="flex items-center gap-2 hover:text-poultrix-green">👁️ View Details</button>
                                 <a href="dailyLogs.php?flock_id=<?php echo htmlspecialchars($flock['FlockID']); ?>" class="flex items-center gap-2 hover:text-poultrix-green">➕ Add Log Entry</a>
                                 <a href="healthRecords.php?flock_id=<?php echo htmlspecialchars($flock['FlockID']); ?>" class="flex items-center gap-2 hover:text-poultrix-green">❤️ Health Record</a>
                             </div>
@@ -260,7 +259,44 @@ if ($result && $result->num_rows > 0) {
             </form>
         </div>
     </div>
-    
+
+    <div id="flockDetailsModal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center hidden z-50 opacity-0 transition-opacity duration-300 ease-in-out">
+        <div id="flockDetailsModalPanel" class="bg-white p-8 rounded-2xl shadow-md w-full max-w-lg mx-auto m-4 opacity-0 scale-95 transform transition-all duration-300 ease-in-out dark:bg-gray-800">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100" id="detailsFlockName">Flock Details</h2>
+                <button onclick="closeFlockDetailsModal()" class="text-gray-500 hover:text-gray-800 text-3xl leading-none dark:text-gray-500 dark:hover:text-gray-300">&times;</button>
+            </div>
+            <div class="grid grid-cols-2 gap-4 text-sm mb-4">
+                <div>
+                    <p class="text-gray-500 font-medium dark:text-gray-400">Breed</p>
+                    <p class="text-gray-800 dark:text-gray-200" id="detailsBreed"></p>
+                </div>
+                <div>
+                    <p class="text-gray-500 font-medium dark:text-gray-400">Current Health Status</p>
+                    <p class="text-gray-800 dark:text-gray-200" id="detailsHealthStatus"></p>
+                </div>
+                <div>
+                    <p class="text-gray-500 font-medium dark:text-gray-400">Current Count</p>
+                    <p class="text-gray-800 font-semibold dark:text-gray-100" id="detailsQuantity"></p>
+                </div>
+                <div>
+                    <p class="text-gray-500 font-medium dark:text-gray-400">Age</p>
+                    <p class="text-gray-800 dark:text-gray-200" id="detailsAge"></p>
+                </div>
+                <div>
+                    <p class="text-gray-500 font-medium dark:text-gray-400">Start Date</p>
+                    <p class="text-gray-800 dark:text-gray-200" id="detailsStartDate"></p>
+                </div>
+                <div>
+                    <p class="text-gray-500 font-medium dark:text-gray-400">Last Production Check</p>
+                    <p class="text-gray-800 dark:text-gray-200" id="detailsLastProduction"></p>
+                </div>
+            </div>
+            <div class="flex justify-end mt-6">
+                <button onclick="closeFlockDetailsModal()" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500">Close</button>
+            </div>
+        </div>
+    </div>
     <?php
         // This is the correct place to close the connection,
         // after all HTML and components have been rendered.
@@ -307,6 +343,46 @@ if ($result && $result->num_rows > 0) {
                 openModal();
             <?php endif; ?>
 
+            const detailsModal = document.getElementById('flockDetailsModal');
+            const detailsModalPanel = document.getElementById('flockDetailsModalPanel');
+
+            // Make functions globally accessible by attaching to window
+            window.openFlockDetailsModal = function(flock) {
+                // Format dates
+                const startDate = new Date(flock.StartDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+                const lastProdDate = flock.LastProductionDate ? new Date(flock.LastProductionDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'N/A';
+
+                // Populate modal
+                document.getElementById('detailsFlockName').textContent = flock.FlockName;
+                document.getElementById('detailsBreed').textContent = flock.Breed;
+                document.getElementById('detailsHealthStatus').textContent = flock.HealthStatus;
+                document.getElementById('detailsQuantity').textContent = flock.Quantity + ' birds';
+                document.getElementById('detailsAge').textContent = flock.AgeWeeks + ' weeks old';
+                document.getElementById('detailsStartDate').textContent = startDate;
+                document.getElementById('detailsLastProduction').textContent = lastProdDate;
+
+                // Open the modal
+                detailsModal.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    detailsModal.classList.remove('opacity-0');
+                    detailsModalPanel.classList.remove('opacity-0', 'scale-95');
+                });
+            }
+
+            window.closeFlockDetailsModal = function() {
+                detailsModal.classList.add('opacity-0');
+                detailsModalPanel.classList.add('opacity-0', 'scale-95');
+                setTimeout(() => {
+                    detailsModal.classList.add('hidden');
+                }, 300);
+            }
+
+            // Add event listener to close modal on outside click
+            if (detailsModal) {
+                detailsModal.addEventListener('click', function(event) {
+                    if (event.target === detailsModal) closeFlockDetailsModal();
+                });
+            }
             // Search and Filter Logic
             const searchInput = document.getElementById('flock-search');
             const healthFilter = document.getElementById('health-filter');
