@@ -61,6 +61,7 @@ $archived_count = $archived_result->num_rows;
     
     <script>
       tailwind.config = {
+        darkMode: 'class',
         theme: {
           extend: {
             fontFamily: { 'sans': ['Inter', 'sans-serif'] },
@@ -75,7 +76,7 @@ $archived_count = $archived_result->num_rows;
     </script>
 </head>
 
-<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
+<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased dark:bg-gray-800 dark:text-gray-200">
     
     <?php require_once __DIR__ . '/../../components_main/sidebar.php'; ?>
     
@@ -87,8 +88,8 @@ $archived_count = $archived_result->num_rows;
 
             <div class="flex justify-between items-start mb-6">
                 <div>
-                    <h1 class="text-3xl font-bold text-gray-900">Reports & Analytics</h1>
-                    <p class="text-gray-500 mt-1">Generate and view farm performance reports</p>
+                    <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Reports & Analytics</h1>
+                    <p class="text-gray-500 mt-1 dark:text-gray-400">Generate and view farm performance reports</p>
                 </div>
                 <div class="flex gap-3 items-center">
                     <button onclick="openExportModal('Archived')" class="text-sm font-semibold text-white bg-poultrix-green px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
@@ -97,54 +98,54 @@ $archived_count = $archived_result->num_rows;
                 </div>
             </div>
 
-            <div class="mt-4 border-b border-gray-200">
+            <div class="mt-4 border-b border-gray-200 dark:border-gray-700">
                 <nav class="flex gap-6 -mb-px">
-                    <a href="reportsOverview.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Overview</a>
-                    <a href="reportsProduction.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Production</a>
-                    <a href="reportsFinancial.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Financial</a>
-                    <a href="reportsHealth.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Health</a>
+                    <a href="reportsOverview.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Overview</a>
+                    <a href="reportsProduction.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Production</a>
+                    <a href="reportsFinancial.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Financial</a>
+                    <a href="reportsHealth.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Health</a>
                     <a href="reportsArchived.php" class="py-4 px-1 border-b-2 border-poultrix-green text-poultrix-green font-semibold text-sm">Archived</a>
-                    <a href="reportsAutomation.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Automation</a>
+                    <a href="reportsAutomation.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Automation</a>
                 </nav>
             </div>
 
-            <div class="mt-6 p-4 bg-yellow-50 border border-yellow-200 text-yellow-800 rounded-lg flex items-start gap-3">
+            <div class="mt-6 p-4 bg-yellow-50 border border-yellow-200 text-yellow-800 rounded-lg flex items-start gap-3 dark:bg-yellow-900/30 dark:border-yellow-700/50 dark:text-yellow-300">
                 <span class="text-2xl pt-0.5">⚠️</span>
                 <div>
-                    <p class="font-semibold text-sm">Archive Policy</p>
+                    <p class="font-semibold text-sm dark:text-yellow-200">Archive Policy</p>
                     <p class="text-xs">These records are marked for deletion and can be restored. Actual deletion policy can be configured in the Automation tab.</p>
                 </div>
             </div>
 
-            <div class="mt-6 bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
-                <div class="flex justify-between items-center mb-4 border-b border-gray-100 pb-3">
-                    <h3 class="text-xl font-semibold text-gray-800">Archived Records</h3>
-                    <span class="text-sm font-medium text-gray-500"><?php echo $archived_count; ?> archived</span>
+            <div class="mt-6 bg-white border border-gray-200 rounded-xl p-6 shadow-sm dark:bg-gray-900 dark:border-gray-700">
+                <div class="flex justify-between items-center mb-4 border-b border-gray-100 pb-3 dark:border-gray-800">
+                    <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100">Archived Records</h3>
+                    <span class="text-sm font-medium text-gray-500 dark:text-gray-400"><?php echo $archived_count; ?> archived</span>
                 </div>
 
                 <div class="space-y-3">
                     <?php if ($archived_count > 0): ?>
                         <?php while($row = $archived_result->fetch_assoc()): ?>
-                            <div class="flex justify-between items-center p-3 border border-gray-100 rounded-lg hover:bg-gray-50 transition-colors">
+                            <div class="flex justify-between items-center p-3 border border-gray-100 rounded-lg hover:bg-gray-50 transition-colors dark:border-gray-800 dark:hover:bg-gray-800">
                                 <div class="flex items-center gap-4 flex-1">
-                                    <div class="text-2xl text-gray-600">📄</div>
+                                    <div class="text-2xl text-gray-600 dark:text-gray-400">📄</div>
                                     <div class="min-w-0">
-                                        <p class="font-medium text-gray-800 truncate"><?php echo htmlspecialchars($row['description']); ?></p>
-                                        <p class="text-xs text-gray-500"><?php echo htmlspecialchars($row['type']); ?> • <?php echo date('M d, Y', strtotime($row['date'])); ?></p>
+                                        <p class="font-medium text-gray-800 truncate dark:text-gray-100"><?php echo htmlspecialchars($row['description']); ?></p>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400"><?php echo htmlspecialchars($row['type']); ?> • <?php echo date('M d, Y', strtotime($row['date'])); ?></p>
                                     </div>
                                 </div>
                                 <div class="flex items-center gap-2">
-                                    <span class="px-3 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-700">Archived</span>
+                                    <span class="px-3 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300">Archived</span>
                                     <form action="reportsArchived.php" method="POST" class="m-0">
                                         <input type="hidden" name="record_id" value="<?php echo $row['id']; ?>">
                                         <input type="hidden" name="record_type" value="<?php echo $row['type']; ?>">
-                                        <button type="submit" name="restore_record" class="w-8 h-8 flex items-center justify-center rounded-full text-lg text-poultrix-green hover:bg-green-100" title="Restore">🔄</button>
+                                        <button type="submit" name="restore_record" class="w-8 h-8 flex items-center justify-center rounded-full text-lg text-poultrix-green hover:bg-green-100 dark:text-green-400 dark:hover:bg-green-900/50" title="Restore">🔄</button>
                                     </form>
                                 </div>
                             </div>
                         <?php endwhile; ?>
                     <?php else: ?>
-                        <p class="text-center text-gray-500 py-8">No archived records found.</p>
+                        <p class="text-center text-gray-500 py-8 dark:text-gray-400">No archived records found.</p>
                     <?php endif; ?>
                 </div>
             </div>
@@ -152,25 +153,25 @@ $archived_count = $archived_result->num_rows;
     </div>
 
     <div id="exportModal" class="fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center z-50 hidden">
-        <div class="bg-white rounded-lg shadow-xl p-6 w-full max-w-md transform transition-all duration-300 ease-in-out scale-95">
-            <div class="flex justify-between items-center border-b pb-3">
-                <h3 class="text-xl font-semibold">Export Report</h3>
-                <button onclick="closeExportModal()" class="text-gray-500 hover:text-gray-800 text-2xl">&times;</button>
+        <div class="bg-white rounded-lg shadow-xl p-6 w-full max-w-md transform transition-all duration-300 ease-in-out scale-95 dark:bg-gray-800">
+            <div class="flex justify-between items-center border-b pb-3 dark:border-gray-700">
+                <h3 class="text-xl font-semibold dark:text-gray-100">Export Report</h3>
+                <button onclick="closeExportModal()" class="text-gray-500 hover:text-gray-800 text-2xl dark:text-gray-400 dark:hover:text-gray-200">&times;</button>
             </div>
             <div class="mt-4">
-                <p class="text-sm text-gray-600 mb-4">Select the format to export the <span id="reportType" class="font-semibold"></span> report.</p>
+                <p class="text-sm text-gray-600 mb-4 dark:text-gray-300">Select the format to export the <span id="reportType" class="font-semibold dark:text-gray-100"></span> report.</p>
                 <div class="flex justify-around">
-                    <button onclick="exportReport('csv')" class="flex flex-col items-center justify-center p-4 rounded-lg hover:bg-gray-100 transition-colors">
+                    <button onclick="exportReport('csv')" class="flex flex-col items-center justify-center p-4 rounded-lg hover:bg-gray-100 transition-colors dark:hover:bg-gray-700">
                         <img src="https://img.icons8.com/color/48/000000/csv.png" alt="CSV" class="w-12 h-12">
-                        <span class="mt-2 text-sm font-medium">CSV</span>
+                        <span class="mt-2 text-sm font-medium dark:text-gray-300">CSV</span>
                     </button>
-                    <button onclick="exportReport('excel')" class="flex flex-col items-center justify-center p-4 rounded-lg hover:bg-gray-100 transition-colors">
+                    <button onclick="exportReport('excel')" class="flex flex-col items-center justify-center p-4 rounded-lg hover:bg-gray-100 transition-colors dark:hover:bg-gray-700">
                         <img src="https://img.icons8.com/color/48/000000/ms-excel.png" alt="Excel" class="w-12 h-12">
-                        <span class="mt-2 text-sm font-medium">Excel</span>
+                        <span class="mt-2 text-sm font-medium dark:text-gray-300">Excel</span>
                     </button>
-                    <button onclick="exportReport('pdf')" class="flex flex-col items-center justify-center p-4 rounded-lg hover:bg-gray-100 transition-colors">
-                        <img src="https://img.icons8.com/color/48/000000/pdf.png" alt="PDF" class="w-12 h-12">
-                        <span class="mt-2 text-sm font-medium">PDF</span>
+                    <button onclick="exportReport('pdf')" class="flex flex-col items-center justify-center p-4 rounded-lg hover:bg-gray-100 transition-colors dark:hover:bg-gray-700">
+                        <img src="httpsG://img.icons8.com/color/48/000000/pdf.png" alt="PDF" class="w-12 h-12">
+                        <span class="mt-2 text-sm font-medium dark:text-gray-300">PDF</span>
                     </button>
                 </div>
             </div>
