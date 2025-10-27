@@ -231,7 +231,6 @@ if (isset($stmt)) {
                     <div>
                         <label for="flock_id" class="block text-sm font-semibold text-gray-900 mb-2 dark:text-gray-100">Flock *</label>
                         <select id="flock_id" name="flock_id" class="w-full border border-gray-300 rounded-lg p-2.5 bg-gray-50 focus:ring-poultrix-green focus:border-poultrix-green text-gray-700 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200" required>
-                            </select>
                             <option value="">Select flock</option>
                             <?php foreach ($flocks as $f): ?>
                                 <option value="<?php echo $f['FlockID']; ?>" <?php if ($f['FlockID'] == $form_flock_id) echo 'selected'; ?>><?php echo htmlspecialchars($f['FlockName']); ?></option>
