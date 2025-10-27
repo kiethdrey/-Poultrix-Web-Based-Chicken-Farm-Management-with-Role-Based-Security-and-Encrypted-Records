@@ -69,6 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: { 'sans': ['Inter', 'sans-serif'] },
@@ -81,8 +82,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       }
     }
   </script>
-</head>
-<body class="bg-poultrix-gray flex">
+  
+  <script>
+      if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+      } else {
+          document.documentElement.classList.remove('dark');
+      }
+  </script>
+  </head>
+
+<body class="bg-poultrix-gray flex dark:bg-gray-800">
 
 <?php require_once __DIR__ . '/../../components_main/sidebar.php'; ?>
 
@@ -90,9 +100,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php require_once __DIR__ . '/../../components_main/navbar.php'; ?>
 
     <main class="flex-1 p-6">
-        <div class="bg-white p-8 rounded-2xl shadow-md w-full max-w-2xl mx-auto">
-            <h2 class="text-2xl font-bold text-gray-900">Add Health Record</h2>
-            <p class="text-gray-500 text-sm mb-6">Record health treatments and veterinary activities.</p>
+        <div class="bg-white p-8 rounded-2xl shadow-md w-full max-w-2xl mx-auto dark:bg-gray-900 dark:border-gray-700">
+            <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Add Health Record</h2>
+            <p class="text-gray-500 text-sm mb-6 dark:text-gray-400">Record health treatments and veterinary activities.</p>
 
             <?php if (!empty($errors)): ?>
                 <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4" role="alert">
@@ -107,8 +117,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <form action="addHealth.php" method="POST" class="space-y-5">
                 <div>
-                    <label for="flock_id" class="block text-sm font-semibold text-gray-900 mb-2">Flock</label>
-                    <select id="flock_id" name="flock_id" class="w-full border border-gray-300 rounded-lg p-2.5 bg-poultrix-gray focus:ring-poultrix-green focus:border-poultrix-green text-gray-700" required>
+                    <label for="flock_id" class="block text-sm font-semibold text-gray-900 mb-2 dark:text-gray-100">Flock</label>
+                    <select id="flock_id" name="flock_id" class="w-full border border-gray-300 rounded-lg p-2.5 bg-poultrix-gray focus:ring-poultrix-green focus:border-poultrix-green text-gray-700 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200" required>
                         <option value="">Select flock</option>
                         <?php foreach ($flocks as $f): ?>
                             <option value="<?php echo $f['FlockID']; ?>" <?php if ($f['FlockID'] == $flock_id) echo 'selected'; ?>><?php echo htmlspecialchars($f['FlockName']); ?></option>
@@ -117,13 +127,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
 
                 <div>
-                    <label for="record_date" class="block text-sm font-semibold text-gray-900 mb-2">Date</label>
-                    <input type="date" id="record_date" name="record_date" class="w-full border border-gray-300 rounded-lg p-2.5 bg-poultrix-gray focus:ring-poultrix-green focus:border-poultrix-green text-gray-700" value="<?php echo htmlspecialchars($record_date); ?>" required>
+                    <label for="record_date" class="block text-sm font-semibold text-gray-900 mb-2 dark:text-gray-100">Date</label>
+                    <input type="date" id="record_date" name="record_date" class="w-full border border-gray-300 rounded-lg p-2.5 bg-poultrix-gray focus:ring-poultrix-green focus:border-poultrix-green text-gray-700 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200" value="<?php echo htmlspecialchars($record_date); ?>" required>
                 </div>
 
                 <div>
-                    <label for="record_type" class="block text-sm font-semibold text-gray-900 mb-2">Type</label>
-                    <select id="record_type" name="record_type" class="w-full border border-gray-300 rounded-lg p-2.5 bg-poultrix-gray focus:ring-poultrix-green focus:border-poultrix-green text-gray-700" required>
+                    <label for="record_type" class="block text-sm font-semibold text-gray-900 mb-2 dark:text-gray-100">Type</label>
+                    <select id="record_type" name="record_type" class="w-full border border-gray-300 rounded-lg p-2.5 bg-poultrix-gray focus:ring-poultrix-green focus:border-poultrix-green text-gray-700 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200" required>
                         <option value="">Select type</option>
                         <option <?php if ($record_type === 'Vaccination') echo 'selected'; ?>>Vaccination</option>
                         <option <?php if ($record_type === 'Treatment') echo 'selected'; ?>>Treatment</option>
@@ -133,16 +143,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
 
                 <div>
-                    <label for="medication" class="block text-sm font-semibold text-gray-900 mb-2">Medication</label>
-                    <input type="text" id="medication" name="medication" placeholder="e.g., Newcastle Disease Vaccine" class="w-full border border-gray-300 rounded-lg p-2.5 bg-poultrix-gray focus:ring-poultrix-green focus:border-poultrix-green text-gray-700" value="<?php echo htmlspecialchars($medication); ?>">
+                    <label for="medication" class="block text-sm font-semibold text-gray-900 mb-2 dark:text-gray-100">Medication</label>
+                    <input type="text" id="medication" name="medication" placeholder="e.g., Newcastle Disease Vaccine" class="w-full border border-gray-300 rounded-lg p-2.5 bg-poultrix-gray focus:ring-poultrix-green focus:border-poultrix-green text-gray-700 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" value="<?php echo htmlspecialchars($medication); ?>">
                 </div>
 
                 <div>
-                    <label for="notes" class="block text-sm font-semibold text-gray-900 mb-2">Notes</label>
-                    <textarea id="notes" name="notes" placeholder="Administered to all birds in the flock..." class="w-full border border-gray-300 rounded-lg p-2.5 bg-poultrix-gray focus:ring-poultrix-green focus:border-poultrix-green text-gray-700 h-24 resize-none"><?php echo htmlspecialchars($notes); ?></textarea>
+                    <label for="notes" class="block text-sm font-semibold text-gray-900 mb-2 dark:text-gray-100">Notes</label>
+                    <textarea id="notes" name="notes" placeholder="Administered to all birds in the flock..." class="w-full border border-gray-300 rounded-lg p-2.5 bg-poultrix-gray focus:ring-poultrix-green focus:border-poultrix-green text-gray-700 h-24 resize-none dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400"><?php echo htmlspecialchars($notes); ?></textarea>
                 </div>
                 <div class="flex justify-end gap-3 mt-6">
-                    <button type="button" onclick="window.location.href = 'healthRecords.php'" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50">Cancel</button>
+                    <button type="button" onclick="window.location.href = 'healthRecords.php'" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700">Cancel</button>
                     <button type="submit" class="px-6 py-2 rounded-lg bg-poultrix-green text-white font-semibold hover:bg-green-700">Add Record</button>
                 </div>
             </form>
