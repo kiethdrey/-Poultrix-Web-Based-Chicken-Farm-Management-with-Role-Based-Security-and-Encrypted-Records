@@ -12,7 +12,7 @@ $medicine_result = $conn->query("SELECT SUM(Quantity) as total_medicine FROM INV
 $medicine_units = ($medicine_result && $medicine_result->num_rows > 0) ? $medicine_result->fetch_assoc()['total_medicine'] : 0;
 ?>
 
-<div id="sidebar" class="w-64 bg-white border-r border-gray-200 flex flex-col fixed h-full shadow-sm transition-transform duration-300 ease-in-out dark:bg-gray-900 dark:border-gray-700">    
+<div id="sidebar" class="w-64 bg-white border-r border-gray-200 flex flex-col fixed h-full shadow-sm transition-transform duration-300 ease-in-out dark:bg-gray-800 dark:border-gray-700">    
     <div class="flex items-center gap-3 h-16 px-6 border-b border-gray-100 dark:border-gray-800">
         <div class="p-2 bg-green-50 rounded-lg dark:bg-green-900">
             <span class="text-2xl" role="img" aria-label="chicken emoji">🐔</span> 

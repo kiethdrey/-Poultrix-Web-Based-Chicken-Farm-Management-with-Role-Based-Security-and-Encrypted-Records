@@ -23,7 +23,7 @@ if (isset($_SESSION['user_id'])) {
 }
 ?>
 
-<header class="flex items-center justify-between h-16 px-6 bg-white border-b border-gray-200 shadow-sm dark:bg-gray-900 dark:border-gray-700">     
+<header class="flex items-center justify-between h-16 px-6 bg-white border-b border-gray-200 shadow-sm dark:bg-gray-800 dark:border-gray-700">     
     <div class="flex items-center gap-4">
         <!-- The style of this button is controlled by app.js -->
         <button id="toggle-menu-btn" class="flex items-center gap-2 p-2 rounded-md transition-colors text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800">
