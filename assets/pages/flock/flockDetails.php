@@ -139,8 +139,8 @@ if ($result && $result->num_rows > 0) {
                     <input type="search" id="flock-search" placeholder="Search flocks by name..." class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400"/>
                 </div>
                 <div class="flex gap-4">
-                    <select id="health-filter" class="text-sm border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-1 focus:ring-poultrix-green dark:border-gray-600 dark:text-gray-200"><option>All Health</option><option>Excellent</option><option>Good</option><option>Fair</option><option>Poor</option></select>
-                    <select id="age-filter" class="text-sm border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-1 focus:ring-poultrix-green dark:border-gray-600 dark:text-gray-200"><option>All Ages</option><option>Chicks</option><option>Layers</option><option>Broilers</option></select>
+                    <select id="health-filter" class="text-sm border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-1 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200"><option>All Health</option><option>Excellent</option><option>Good</option><option>Fair</option><option>Poor</option></select>
+                    <select id="age-filter" class="text-sm border border-gray-300 rounded-lg bg-gray-50 focus:outline-none focus:ring-1 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200"><option>All Ages</option><option>Chicks</option><option>Layers</option><option>Broilers</option></select>
                 </div>
             </div>
 
