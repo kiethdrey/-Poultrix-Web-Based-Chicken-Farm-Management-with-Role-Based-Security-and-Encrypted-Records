@@ -140,7 +140,7 @@ $recent_reports_result = $conn->query($recent_reports_sql);
 
             <div class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 
-                <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm flex flex-col justify-between dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">
+                <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm flex flex-col justify-between dark:bg-gray-900 dark:border-gray-700">
                     <div>
                         <div class="flex items-center justify-between mb-3">
                             <div class="w-10 h-10 flex items-center justify-center bg-green-100 rounded-full text-2xl dark:bg-green-900/50 dark:text-green-300">📊</div>
