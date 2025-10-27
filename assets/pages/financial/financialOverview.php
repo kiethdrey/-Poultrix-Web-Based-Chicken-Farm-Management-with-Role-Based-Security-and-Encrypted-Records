@@ -115,11 +115,11 @@ if ($expense_chart_result = $conn->query($expense_query)) {
             <div>
                 <div class="flex justify-between items-start mb-4">
                     <div>
-                        <h1 class="text-3xl font-bold text-gray-900">Financial Management</h1>
-                        <p class="text-gray-500 mt-1">Track sales, expenses, and financial performance</p>
+                        <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Financial Management</h1>
+                        <p class="text-gray-500 mt-1 dark:text-gray-400">Track sales, expenses, and financial performance</p>
                     </div>
                     <div class="flex gap-2 flex-shrink-0">
-                        <button id="exportReportBtn" class="text-sm font-semibold text-gray-700 bg-white border border-gray-300 px-4 py-2 rounded-lg hover:bg-gray-50">⬇ Export Report</button>
+                        <button id="exportReportBtn" class="text-sm font-semibold text-gray-700 bg-white dark:bg-gray-900 dark:border-gray-700 border border-gray-300 px-4 py-2 rounded-lg hover:bg-gray-50">⬇ Export Report</button>
                         <button id="addTransactionBtn" class="text-sm font-semibold text-white bg-poultrix-green px-4 py-2 rounded-lg hover:bg-green-700">+ Add Transaction</button>
                     </div>
                 </div>
@@ -131,45 +131,45 @@ if ($expense_chart_result = $conn->query($expense_query)) {
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
-                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
+                <div class="bg-white dark:bg-gray-900 dark:border-gray-700 p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
                     <div class="p-3 bg-green-100 rounded-full text-xl">📈</div>
                     <div>
-                        <p class="text-sm text-gray-500">Total Sales</p>
-                        <p class="text-2xl font-bold text-green-600">₱<?php echo number_format($total_sales, 2); ?></p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Total Sales</p>
+                        <p class="text-2xl font-bold text-green-600 dark:text-gray-400">₱<?php echo number_format($total_sales, 2); ?></p>
                     </div>
                 </div>
-                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
+                <div class="bg-white dark:bg-gray-900 dark:border-gray-700 p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
                     <div class="p-3 bg-red-100 rounded-full text-xl">💸</div>
                     <div>
-                        <p class="text-sm text-gray-500">Total Expenses</p>
-                        <p class="text-2xl font-bold text-red-600">₱<?php echo number_format($total_expenses, 2); ?></p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Total Expenses</p>
+                        <p class="text-2xl font-bold text-red-600 dark:text-gray-400">₱<?php echo number_format($total_expenses, 2); ?></p>
                     </div>
                 </div>
                 <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
                     <div class="p-3 bg-blue-100 rounded-full text-xl">💰</div>
                     <div>
-                        <p class="text-sm text-gray-500">Net Profit</p>
-                        <p class="text-2xl font-bold text-blue-600">₱<?php echo number_format($net_profit, 2); ?></p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Net Profit</p>
+                        <p class="text-2xl font-bold text-blue-600 dark:text-gray-400">₱<?php echo number_format($net_profit, 2); ?></p>
                     </div>
                 </div>
-                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
+                <div class="bg-white dark:bg-gray-900 dark:border-gray-700 p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
                     <div class="p-3 bg-purple-100 rounded-full text-xl">📊</div>
                     <div>
-                        <p class="text-sm text-gray-500">Profit Margin</p>
-                        <p class="text-2xl font-bold text-purple-600"><?php echo number_format($profit_margin, 1); ?>%</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Profit Margin</p>
+                        <p class="text-2xl font-bold text-purple-600 dark:text-gray-400"><?php echo number_format($profit_margin, 1); ?>%</p>
                     </div>
                 </div>
             </div>
 
             <div class="mt-8 grid grid-cols-1 lg:grid-cols-5 gap-6">
-                <div class="lg:col-span-2 bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-                    <h2 class="text-lg font-semibold text-gray-800 mb-4">Sales vs. Expenses</h2>
+                <div class="lg:col-span-2 bg-white dark:bg-gray-900 dark:border-gray-700 p-6 rounded-xl border border-gray-200 shadow-sm">
+                    <h2 class="text-lg font-semibold text-gray-800 mb-4 dark:text-gray-100 mb-4">Sales vs. Expenses</h2>
                     <div class="h-64">
                         <canvas id="revenueDoughnutChart"></canvas>
                     </div>
                 </div>
-                <div class="lg:col-span-3 bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-                    <h2 class="text-lg font-semibold text-gray-800 mb-4">Expenses by Category</h2>
+                <div class="lg:col-span-3 bg-white dark:bg-gray-900 dark:border-gray-700 p-6 rounded-xl border border-gray-200 shadow-sm">
+                    <h2 class="text-lg font-semibold text-gray-800 mb-4 dark:text-gray-100 mb-4">Expenses by Category</h2>
                      <div class="h-64">
                         <canvas id="expenseBarChart"></canvas>
                     </div>
@@ -180,9 +180,9 @@ if ($expense_chart_result = $conn->query($expense_query)) {
     </div>
     
     <div id="transactionModal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center hidden z-50 opacity-0 transition-opacity duration-300 ease-in-out">
-        <div id="transactionModalPanel" class="bg-white p-8 rounded-2xl shadow-md w-full max-w-2xl mx-auto m-4 opacity-0 scale-95 transform transition-all duration-300 ease-in-out">
+        <div id="transactionModalPanel" class="bg-white dark:bg-gray-900 dark:border-gray-700 p-8 rounded-2xl shadow-md w-full max-w-2xl mx-auto m-4 opacity-0 scale-95 transform transition-all duration-300 ease-in-out">
             <div class="flex justify-between items-center mb-4">
-                <h2 class="text-2xl font-bold text-gray-900">Add Transaction</h2>
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4">Add Transaction</h2>
                 <button id="closeModalBtn" class="text-gray-500 hover:text-gray-800 text-3xl leading-none">&times;</button>
             </div>
             
@@ -279,11 +279,11 @@ if ($expense_chart_result = $conn->query($expense_query)) {
 
     <!-- Export Report Type Modal -->
     <div id="exportReportTypeModal" class="modal fixed inset-0 bg-gray-900/40 flex items-center justify-center z-50 hidden opacity-0">
-        <div class="modal-content bg-white rounded-2xl shadow-lg w-full max-w-sm p-6 relative transform scale-95">
+        <div class="modal-content bg-white dark:bg-gray-900 dark:border-gray-700 rounded-2xl shadow-lg w-full max-w-sm p-6 relative transform scale-95">
             <div class="flex justify-between items-start mb-4">
                 <div>
-                    <h2 class="text-xl font-semibold text-gray-800">Export Report</h2>
-                    <p class="text-sm text-gray-500">Select the type of report to export.</p>
+                    <h2 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-4">Export Report</h2>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Select the type of report to export.</p>
                 </div>
                 <button onclick="closeExportReportTypeModal()" class="text-gray-400 hover:text-gray-600 text-xl font-bold">&times;</button>
             </div>
@@ -302,11 +302,11 @@ if ($expense_chart_result = $conn->query($expense_query)) {
 
     <!-- Export Report Format Modal -->
     <div id="exportModal" class="modal fixed inset-0 bg-gray-900/40 flex items-center justify-center z-50 hidden opacity-0">
-        <div class="modal-content bg-white rounded-2xl shadow-lg w-full max-w-sm p-6 relative transform scale-95">
+        <div class="modal-content bg-white dark:bg-gray-900 dark:border-gray-700 rounded-2xl shadow-lg w-full max-w-sm p-6 relative transform scale-95">
             <div class="flex justify-between items-start mb-4">
                 <div>
-                    <h2 class="text-xl font-semibold text-gray-800">Export Report</h2>
-                    <p class="text-sm text-gray-500">Select the format for your report.</p>
+                    <h2 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-4">Export Report</h2>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Select the format for your report.</p>
                 </div>
                 <button onclick="closeExportModal()" class="text-gray-400 hover:text-gray-600 text-xl font-bold">&times;</button>
             </div>

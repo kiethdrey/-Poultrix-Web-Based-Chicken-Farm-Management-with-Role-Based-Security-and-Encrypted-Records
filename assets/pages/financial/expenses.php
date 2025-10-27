@@ -87,11 +87,11 @@ $expense_records_result = $conn->query("SELECT * FROM EXPENSE WHERE IsDeleted = 
             <div>
                 <div class="flex justify-between items-start mb-4">
                     <div>
-                        <h1 class="text-3xl font-bold text-gray-900">Financial Management</h1>
-                        <p class="text-gray-500 mt-1">Track sales, expenses, and financial performance</p>
+                        <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Financial Management</h1>
+                        <p class="text-gray-500 mt-1 dark:text-gray-400">Track sales, expenses, and financial performance</p>
                     </div>
                     <div class="flex gap-2">
-                        <button id="exportReportBtn" class="text-sm font-semibold text-gray-700 bg-white border border-gray-300 px-4 py-2 rounded-lg hover:bg-gray-50">⬇ Export Report</button>
+                        <button id="exportReportBtn" class="text-sm font-semibold text-gray-700 bg-white dark:bg-gray-900 dark:border-gray-700 border border-gray-300 px-4 py-2 rounded-lg hover:bg-gray-50">⬇ Export Report</button>
                         <button id="addExpenseBtn" class="text-sm font-semibold text-white bg-poultrix-green px-4 py-2 rounded-lg hover:bg-green-700">+ Add Expense</button>
                     </div>
                 </div>
@@ -103,25 +103,25 @@ $expense_records_result = $conn->query("SELECT * FROM EXPENSE WHERE IsDeleted = 
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
-                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
+                <div class="bg-white dark:bg-gray-900 dark:border-gray-700 p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
                     <div class="p-3 bg-green-100 rounded-full text-xl">📈</div>
-                    <div><p class="text-sm text-gray-500">Total Sales</p><p class="text-2xl font-bold text-green-600">₱<?php echo number_format($total_sales, 2); ?></p></div>
+                    <div><p class="text-sm text-gray-500 dark:text-gray-400">Total Sales</p><p class="text-2xl font-bold text-green-600 dark:text-gray-400">₱<?php echo number_format($total_sales, 2); ?></p></div>
                 </div>
-                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
+                <div class="bg-white dark:bg-gray-900 dark:border-gray-700 p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
                     <div class="p-3 bg-red-100 rounded-full text-xl">💸</div>
-                    <div><p class="text-sm text-gray-500">Total Expenses</p><p class="text-2xl font-bold text-red-600">₱<?php echo number_format($total_expenses, 2); ?></p></div>
+                    <div><p class="text-sm text-gray-500 dark:text-gray-400">Total Expenses</p><p class="text-2xl font-bold text-red-600 dark:text-gray-400">₱<?php echo number_format($total_expenses, 2); ?></p></div>
                 </div>
-                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
+                <div class="bg-white dark:bg-gray-900 dark:border-gray-700 p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
                     <div class="p-3 bg-blue-100 rounded-full text-xl">💰</div>
-                    <div><p class="text-sm text-gray-500">Net Profit</p><p class="text-2xl font-bold text-blue-600">₱<?php echo number_format($net_profit, 2); ?></p></div>
+                    <div><p class="text-sm text-gray-500 dark:text-gray-400">Net Profit</p><p class="text-2xl font-bold text-blue-600 dark:text-gray-400">₱<?php echo number_format($net_profit, 2); ?></p></div>
                 </div>
-                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
+                <div class="bg-white dark:bg-gray-900 dark:border-gray-700 p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
                     <div class="p-3 bg-purple-100 rounded-full text-xl">📊</div>
-                    <div><p class="text-sm text-gray-500">Profit Margin</p><p class="text-2xl font-bold text-purple-600"><?php echo number_format($profit_margin, 1); ?>%</p></div>
+                    <div><p class="text-sm text-gray-500 dark:text-gray-400">Profit Margin</p><p class="text-2xl font-bold text-purple-600 dark:text-gray-400"><?php echo number_format($profit_margin, 1); ?>%</p></div>
                 </div>
             </div>
 
-            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm mt-6">
+            <div class="bg-white dark:bg-gray-900 dark:border-gray-700 p-6 rounded-xl border border-gray-200 shadow-sm mt-6">
                 <h3 class="font-semibold text-lg text-gray-800 mb-4">All Expense Records</h3>
                 <div class="space-y-3">
                     <?php if ($expense_records_result && $expense_records_result->num_rows > 0): ?>
@@ -129,12 +129,12 @@ $expense_records_result = $conn->query("SELECT * FROM EXPENSE WHERE IsDeleted = 
                             <div class="flex items-center p-3 rounded-lg border border-gray-200">
                                 <div class="text-lg p-2 bg-red-50 rounded-lg mr-4">💸</div>
                                 <div class="flex-1">
-                                    <p class="font-semibold text-gray-800"><?php echo htmlspecialchars($row["Description"]); ?></p>
-                                    <p class="text-xs text-gray-500"><?php echo date('M d, Y', strtotime($row["Date"])); ?></p>
+                                    <p class="font-semibold text-gray-800 dark:text-gray-400"><?php echo htmlspecialchars($row["Description"]); ?></p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400"><?php echo date('M d, Y', strtotime($row["Date"])); ?></p>
                                 </div>
                                 <div class="text-right">
-                                    <p class="font-bold text-red-600">₱<?php echo number_format($row["Amount"], 2); ?></p>
-                                    <p class="text-xs text-gray-500"><?php echo htmlspecialchars($row["Category"]); ?></p>
+                                    <p class="font-bold text-red-600 dark:text-gray-400">₱<?php echo number_format($row["Amount"], 2); ?></p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400"><?php echo htmlspecialchars($row["Category"]); ?></p>
                                 </div>
                                 <div class="flex ml-4">
                                     <button class="edit-btn text-gray-500 hover:text-blue-600"
@@ -154,7 +154,7 @@ $expense_records_result = $conn->query("SELECT * FROM EXPENSE WHERE IsDeleted = 
                             </div>
                         <?php endwhile; ?>
                     <?php else: ?>
-                        <p class='text-center text-gray-500 p-4'>No expense records found.</p>
+                        <p class='text-center text-gray-500 p-4 dark:text-gray-400'>No expense records found.</p>
                     <?php endif; ?>
                 </div>
             </div>
@@ -162,8 +162,8 @@ $expense_records_result = $conn->query("SELECT * FROM EXPENSE WHERE IsDeleted = 
     </div>
 
     <div id="addExpenseModal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center hidden z-50 opacity-0 transition-opacity duration-300 ease-in-out">
-        <div id="addExpenseModalPanel" class="bg-white p-8 rounded-2xl shadow-md w-full max-w-2xl mx-auto m-4 opacity-0 scale-95 transform transition-all duration-300 ease-in-out">
-            <div class="flex justify-between items-center mb-4"><h2 class="text-2xl font-bold text-gray-900">Record New Expense</h2><button class="close-modal-btn text-gray-500 hover:text-gray-800 text-3xl leading-none">&times;</button></div>
+        <div id="addExpenseModalPanel" class="bg-white dark:bg-gray-900 dark:border-gray-700 p-8 rounded-2xl shadow-md w-full max-w-2xl mx-auto m-4 opacity-0 scale-95 transform transition-all duration-300 ease-in-out">
+            <div class="flex justify-between items-center mb-4"><h2 class="text-2xl font-bold text-gray-900 dark:text-gray-400">Record New Expense</h2><button class="close-modal-btn text-gray-500 hover:text-gray-800 text-3xl leading-none">&times;</button></div>
              <form action="expenses.php" method="POST" class="space-y-4 text-sm mt-6">
                 <input type="hidden" name="farm_id" value="1"> <div class="grid grid-cols-2 gap-4">
                         <div><label class="font-medium text-gray-700">Date</label><input type="date" name="expense_date" value="<?php echo date('Y-m-d'); ?>" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" required/></div>
@@ -177,8 +177,8 @@ $expense_records_result = $conn->query("SELECT * FROM EXPENSE WHERE IsDeleted = 
     </div>
 
     <div id="editExpenseModal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center hidden z-50 opacity-0 transition-opacity duration-300 ease-in-out">
-        <div id="editExpenseModalPanel" class="bg-white p-8 rounded-2xl shadow-md w-full max-w-2xl mx-auto m-4 opacity-0 scale-95 transform transition-all duration-300 ease-in-out">
-            <div class="flex justify-between items-center mb-4"><h2 class="text-2xl font-bold text-gray-900">Edit Expense</h2><button class="close-modal-btn text-gray-500 hover:text-gray-800 text-3xl leading-none">&times;</button></div>
+        <div id="editExpenseModalPanel" class="bg-white dark:bg-gray-900 dark:border-gray-700 p-8 rounded-2xl shadow-md w-full max-w-2xl mx-auto m-4 opacity-0 scale-95 transform transition-all duration-300 ease-in-out">
+            <div class="flex justify-between items-center mb-4"><h2 class="text-2xl font-bold text-gray-900 dark:text-gray-400">Edit Expense</h2><button class="close-modal-btn text-gray-500 hover:text-gray-800 text-3xl leading-none">&times;</button></div>
             <form id="editForm" action="expenses.php" method="POST" class="space-y-4 text-sm mt-6">
                 <input type="hidden" name="expense_id" id="edit_expense_id">
                 <div class="grid grid-cols-2 gap-4">
@@ -193,8 +193,8 @@ $expense_records_result = $conn->query("SELECT * FROM EXPENSE WHERE IsDeleted = 
     </div>
 
     <div id="deleteExpenseModal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center hidden z-50 opacity-0 transition-opacity duration-300 ease-in-out">
-        <div id="deleteExpenseModalPanel" class="bg-white p-8 rounded-2xl shadow-md w-full max-w-lg mx-auto m-4 opacity-0 scale-95 transform transition-all duration-300 ease-in-out">
-            <div class="text-center"><h2 class="text-2xl font-bold text-gray-900">Confirm Deletion</h2><p class="text-gray-500 mt-2">Are you sure you want to delete this expense?</p><p id="expenseToDelete" class="font-semibold text-gray-800 mt-1"></p>
+        <div id="deleteExpenseModalPanel" class="bg-white dark:bg-gray-900 dark:border-gray-700 p-8 rounded-2xl shadow-md w-full max-w-lg mx-auto m-4 opacity-0 scale-95 transform transition-all duration-300 ease-in-out">
+            <div class="text-center"><h2 class="text-2xl font-bold text-gray-900 dark:text-gray-400">Confirm Deletion</h2><p class="text-gray-500 mt-2">Are you sure you want to delete this expense?</p><p id="expenseToDelete" class="font-semibold text-gray-800 mt-1"></p>
                 <form action="expenses.php" method="POST" class="mt-6">
                     <input type="hidden" name="expense_id" id="expense_id_to_delete">
                     <div class="flex justify-center gap-4"><button type="button" class="cancel-modal-btn px-6 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50">Cancel</button><button type="submit" name="delete_expense" class="px-6 py-2 rounded-lg bg-poultrix-red text-white font-semibold hover:bg-red-700">Yes, Delete</button></div>
@@ -205,11 +205,11 @@ $expense_records_result = $conn->query("SELECT * FROM EXPENSE WHERE IsDeleted = 
 
     <!-- Export Report Modal -->
     <div id="exportModal" class="modal fixed inset-0 bg-gray-900/40 flex items-center justify-center z-50 hidden opacity-0">
-        <div class="modal-content bg-white rounded-2xl shadow-lg w-full max-w-sm p-6 relative transform scale-95">
+        <div class="modal-content bg-white dark:bg-gray-900 dark:border-gray-700 rounded-2xl shadow-lg w-full max-w-sm p-6 relative transform scale-95">
             <div class="flex justify-between items-start mb-4">
                 <div>
-                    <h2 class="text-xl font-semibold text-gray-800">Export Report</h2>
-                    <p class="text-sm text-gray-500">Select the format for your report.</p>
+                    <h2 class="text-xl font-semibold text-gray-800 dark:text-gray-400">Export Report</h2>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Select the format for your report.</p>
                 </div>
                 <button onclick="closeExportModal()" class="text-gray-400 hover:text-gray-600 text-xl font-bold">&times;</button>
             </div>
