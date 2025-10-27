@@ -128,6 +128,19 @@ $medicine_units = ($medicine_result && $medicine_result->num_rows > 0) ? $medici
       }
     </script>
         <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        main::-webkit-scrollbar { width: 8px; }
+        main::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
+        main::-webkit-scrollbar-thumb { background: #888; border-radius: 10px; }
+        main::-webkit-scrollbar-thumb:hover { background: #555; }
+
+        /* Dark Mode Scrollbar Styles (Optional but recommended) */
+        .dark main::-webkit-scrollbar-track { background: #374151; } /* gray-700 */
+        .dark main::-webkit-scrollbar-thumb { background: #6b7280; } /* gray-500 */
+        .dark main::-webkit-scrollbar-thumb:hover { background: #9ca3af; } /* gray-400 */
+    </style>
 </head>
 <body class="bg-[#F9FAFB] text-gray-800 flex antialiased dark:bg-gray-800 dark:text-gray-200">
 
@@ -305,7 +318,6 @@ $medicine_units = ($medicine_result && $medicine_result->num_rows > 0) ? $medici
 
         document.addEventListener('themeChanged', () => {
             if (document.getElementById('eggProductionChart')) {
-                // Find out which button is active to re-render the chart
                 const is7dActive = btn7d.className.includes('bg-white');
                 updateChart(is7dActive ? 7 : 14);
             }
