@@ -127,6 +127,7 @@ function handleThemeToggle() {
                 darkIcon.classList.remove('hidden');
                 lightIcon.classList.add('hidden');
             }
+            document.dispatchEvent(new CustomEvent('themeChanged', { detail: { theme: theme } }));
         };
 
         let savedTheme = localStorage.getItem('theme') || 'light';

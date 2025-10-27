@@ -199,27 +199,27 @@ $medicine_units = ($medicine_result && $medicine_result->num_rows > 0) ? $medici
                        <canvas id="eggProductionChart"></canvas>
                     </div>
                 </div>
-                <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-                    <h3 class="font-semibold text-gray-900 dark:bg-gray-900 dark:border-gray-700">Inventory & Finance</h3>
+                <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm dark:bg-gray-900 dark:border-gray-700">
+                    <h3 class="font-semibold text-gray-900 dark:text-gray-100">Inventory & Finance</h3>
                     <div class="mt-4 space-y-4">
-                        <div class="flex justify-between p-3 bg-green-50 rounded-lg">
-                            <div><p class="text-sm text-gray-700 dark:bg-gray-800">Layer Feed</p><p class="font-bold text-gray-900 dark:text-gray-100"><span><?php echo number_format($layer_feed_kg); ?></span> kg</p></div>
-                            <span class="text-xs font-bold text-green-800 bg-green-200 px-2 py-1 rounded-md self-center dark:text-green-200 dark:bg-green-900/50">Status: Good</span>
-                        </div>
-                        <div class="flex justify-between p-3 bg-blue-50 rounded-lg dark:bg-gray-800">
-                            <div><p class="text-sm text-gray-700 dark:text-gray-400">Medicine</p><p class="font-bold text-gray-900 dark:text-gray-100"><span><?php echo number_format($medicine_units); ?></span> units</p></div>
-                            <span class="text-xs font-bold text-blue-800 bg-blue-200 px-2 py-1 rounded-md self-center rk:text-blue-200 dark:bg-blue-900/50">Status: OK</span>
-                        </div>
-                        <div class="pt-4 border-t border-gray-200 dark:border-gray-700">
-                            <p class="text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">This Month</p>
-                            <div class="space-y-2 text-sm">
-                                <div class="flex justify-between"><span>Sales</span><strong class="text-gray-900 dark:text-gray-100">₱<?php echo number_format($monthly_revenue, 2); ?></strong></div>
-                                <div class="flex justify-between"><span>Expenses</span><strong class="text-gray-900 dark:text-gray-100">₱<?php echo number_format($monthly_expenses, 2); ?></strong></div>
-                                <div class="flex justify-between border-t border-gray-200 dark:border-gray-700 pt-2 mt-2"><span class="font-semibold text-gray-900 dark:text-gray-100">Net</span><strong class="<?php echo ($monthly_net >= 0) ? 'text-green-600' : 'text-red-600'; ?>">₱<?php echo number_format($monthly_net, 2); ?></strong></div>
-                            </div>
-                        </div>
+                <div class="flex justify-between p-3 bg-green-50 rounded-lg dark:bg-gray-800">
+                    <div><p class="text-sm text-gray-700 dark:text-gray-400">Layer Feed</p><p class="font-bold text-gray-900 dark:text-gray-100"><span><?php echo number_format($layer_feed_kg); ?></span> kg</p></div>
+                    <span class="text-xs font-bold text-green-800 bg-green-200 px-2 py-1 rounded-md self-center dark:text-green-200 dark:bg-green-900/50">Status: Good</span>
+                </div>
+                <div class="flex justify-between p-3 bg-blue-50 rounded-lg dark:bg-gray-800">
+                    <div><p class="text-sm text-gray-700 dark:text-gray-400">Medicine</p><p class="font-bold text-gray-900 dark:text-gray-100"><span><?php echo number_format($medicine_units); ?></span> units</p></div>
+                    <span class="text-xs font-bold text-blue-800 bg-blue-200 px-2 py-1 rounded-md self-center dark:text-blue-200 dark:bg-blue-900/50">Status: OK</span>
+                </div>
+                <div class="pt-4 border-t border-gray-200 dark:border-gray-700">
+                    <p class="text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">This Month</p>
+                    <div class="space-y-2 text-sm dark:text-gray-400"> {/* Added dark:text-gray-400 here */}
+                        <div class="flex justify-between"><span>Sales</span><strong class="text-gray-900 dark:text-gray-100">₱<?php echo number_format($monthly_revenue, 2); ?></strong></div>
+                        <div class="flex justify-between"><span>Expenses</span><strong class="text-gray-900 dark:text-gray-100">₱<?php echo number_format($monthly_expenses, 2); ?></strong></div>
+                        <div class="flex justify-between border-t border-gray-200 dark:border-gray-700 pt-2 mt-2"><span class="font-semibold text-gray-900 dark:text-gray-100">Net</span><strong class="<?php echo ($monthly_net >= 0) ? 'text-green-600 dark:text-green-500' : 'text-red-600 dark:text-red-500'; ?>">₱<?php echo number_format($monthly_net, 2); ?></strong></div>
                     </div>
                 </div>
+            </div>
+        </div>
             </div>
         </main>
     </div>
