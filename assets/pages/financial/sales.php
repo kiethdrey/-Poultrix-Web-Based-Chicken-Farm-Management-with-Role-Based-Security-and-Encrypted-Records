@@ -139,7 +139,7 @@ $sales_records_result = $conn->query("SELECT * FROM SALES WHERE IsDeleted = FALS
             </div>
 
             <div class="bg-white dark:bg-gray-900 dark:border-gray-700 p-6 rounded-xl border border-gray-200 shadow-sm mt-6">
-                <h3 class="font-semibold text-lg text-gray-800 mb-4">All Sales Records</h3>
+                <h3 class="font-semibold text-lg text-gray-800 dark:text-gray-100 mb-4">All Sales Records</h3>
                 <div class="space-y-3">
                     <?php if ($sales_records_result && $sales_records_result->num_rows > 0): ?>
                         <?php while($row = $sales_records_result->fetch_assoc()): ?>
