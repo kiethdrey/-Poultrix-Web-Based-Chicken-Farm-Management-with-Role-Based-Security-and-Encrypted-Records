@@ -352,7 +352,7 @@ foreach ($inventory_items as $item) {
             <div class="grid grid-cols-2 gap-4 text-sm mb-4">
                 <div>
                     <p class="text-gray-500 font-medium dark:text-gray-400">Category</p>
-                    <p class="text-gray-800 dark:text-gray-200" id="detailsCategory "></p>
+                    <p class="text-gray-800 dark:text-gray-200" id="detailsCategory"></p>
                 </div>
                 <div>
                     <p class="text-gray-500 font-medium dark:text-gray-400">Supplier</p>
