@@ -124,6 +124,7 @@ foreach ($inventory_items as $item) {
     
     <script>
       tailwind.config = {
+        darkMode: 'class',
         theme: {
           extend: {
             fontFamily: { 'sans': ['Inter', 'sans-serif'] },
@@ -148,7 +149,7 @@ foreach ($inventory_items as $item) {
     </style>
 </head>
 
-<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
+<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased dark:bg-gray-800 dark:text-gray-200">
     <?php require_once __DIR__ . '/../../components_main/sidebar.php'; ?>
     
     <div id="main-content" class="flex-1 flex flex-col h-screen ml-64 transition-all duration-300 ease-in-out">
@@ -158,8 +159,8 @@ foreach ($inventory_items as $item) {
 
             <div class="flex justify-between items-start mb-6">
                 <div>
-                    <h1 class="text-3xl font-bold text-gray-900">Inventory Management</h1>
-                    <p class="text-gray-500 mt-1">Monitor stock levels and manage farm supplies</p>
+                    <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Inventory Management</h1>
+                    <p class="text-gray-500 mt-1 dark:text-gray-400">Monitor stock levels and manage farm supplies</p>
                 </div>
                 <button onclick="openAddItemModal()" class="flex items-center gap-2 text-sm font-semibold text-white bg-poultrix-green px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
                     <span>+</span>
@@ -168,77 +169,78 @@ foreach ($inventory_items as $item) {
             </div>
 
             <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
-                    <div class="p-3 bg-gray-100 rounded-full text-xl">📦</div>
-                    <div><h3 class="text-sm text-gray-500 font-medium">Total Items</h3><p class="text-2xl font-bold text-gray-900"><?php echo $total_items; ?></p></div>
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4 dark:bg-gray-900 dark:border-gray-700">
+                    <div class="p-3 bg-gray-100 rounded-full text-xl dark:bg-gray-700 dark:text-gray-300">📦</div>
+                    <div><h3 class="text-sm text-gray-500 font-medium dark:text-gray-400">Total Items</h3><p class="text-2xl font-bold text-gray-900"><?php echo $total_items; ?></p></div>
                 </div>
-                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
-                    <div class="p-3 bg-green-100 rounded-full text-xl">📈</div>
-                    <div><h3 class="text-sm text-gray-500 font-medium">Good Stock</h3><p class="text-2xl font-bold text-green-600"><?php echo $good_stock; ?></p></div>
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4 dark:bg-gray-900 dark:border-gray-700">
+                    <div class="p-3 bg-green-100 rounded-full text-xl dark:bg-gray-700 dark:text-gray-300">📈</div>
+                    <div><h3 class="text-sm text-gray-500 font-medium dark:text-gray-400">Good Stock</h3><p class="text-2xl font-bold text-green-600"><?php echo $good_stock; ?></p></div>
                 </div>
-                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
-                    <div class="p-3 bg-yellow-100 rounded-full text-xl">📉</div>
-                    <div><h3 class="text-sm text-gray-500 font-medium">Low Stock</h3><p class="text-2xl font-bold text-yellow-600"><?php echo $low_stock; ?></p></div>
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4 dark:bg-gray-900 dark:border-gray-700">
+                    <div class="p-3 bg-yellow-100 rounded-full text-xl dark:bg-gray-700 dark:text-gray-300">📉</div>
+                    <div><h3 class="text-sm text-gray-500 font-medium dark:text-gray-400">Low Stock</h3><p class="text-2xl font-bold text-yellow-600"><?php echo $low_stock; ?></p></div>
                 </div>
-                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
-                    <div class="p-3 bg-red-100 rounded-full text-xl">⚠️</div>
-                    <div><h3 class="text-sm text-gray-500 font-medium">Critical</h3><p class="text-2xl font-bold text-red-600"><?php echo $critical_stock; ?></p></div>
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4 dark:bg-gray-900 dark:border-gray-700">
+                    <div class="p-3 bg-red-100 rounded-full text-xl dark:bg-gray-700 dark:text-gray-300">⚠️</div>
+                    <div><h3 class="text-sm text-gray-500 font-medium dark:text-gray-400">Critical</h3><p class="text-2xl font-bold text-red-600"><?php echo $critical_stock; ?></p></div>
                 </div>
             </div>
 
-            <div class="mt-8 border-b border-gray-200">
+            <div class="mt-8 border-b border-gray-200 dark:border-gray-700">
                 <nav class="flex gap-6 -mb-px">
-                    <a href="stockOverview.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Current Stock</a>
-                    <a href="stockTransactions.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Stock Transactions</a>
+                    <a href="stockOverview.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Current Stock</a>
+                    <a href="stockTransactions.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Stock Transactions</a>
                     <a href="stockAlerts.php" class="py-4 px-1 border-b-2 border-poultrix-green text-poultrix-green font-semibold text-sm">Stock Alerts</a>
                 </nav>
             </div>
 
             <div class="mt-6 space-y-4">
                 <?php foreach ($alert_items as $item): ?>
-                <div class="bg-white p-4 rounded-xl border <?php echo $item['alert_type'] == 'Low' ? 'border-status-low' : 'border-status-critical'; ?> shadow-sm flex justify-between items-center">
+                <div class="bg-white p-4 rounded-xl border <?php echo $item['alert_type'] == 'Low' ? 'border-status-low' : 'border-status-critical'; ?> shadow-sm flex justify-between items-center dark:bg-gray-900 dark:border-gray-700 dark:<?php echo $item['alert_type'] == 'Low' ? 'border-yellow-600' : 'border-red-600'; ?>">
                     <div class="flex items-center gap-4">
-                        <span class="text-2xl p-2 <?php echo $item['alert_type'] == 'Low' ? 'bg-yellow-100 text-status-low' : 'bg-red-100 text-status-critical'; ?> rounded-lg">
+                        <span class="text-2xl p-2 <?php echo $item['alert_type'] == 'Low' ? 'bg-yellow-100 text-status-low' : 'bg-red-100 text-status-critical'; ?> rounded-lg dark:bg-yellow-900/50 dark:text-yellow-300' : 'bg-red-100 text-status-critical dark:bg-red-900/50 dark:text-red-300'; ?> rounded-lg">
                             <?php echo $item['alert_type'] == 'Low' ? '⚠️' : '❗'; ?>
                         </span>
                         <div>
-                            <p class="font-semibold text-gray-800"><?php echo htmlspecialchars($item['ItemName']); ?> - <?php echo $item['alert_type']; ?> Stock</p>
-                            <p class="text-sm text-gray-500">Current: <?php echo htmlspecialchars($item['Quantity']); ?> <?php echo htmlspecialchars($item['Unit']); ?> | Minimum: <?php echo htmlspecialchars($item['MinStock']); ?> <?php echo htmlspecialchars($item['Unit']); ?></p>
+                            <p class="font-semibold text-gray-800 dark:text-gray-100"><?php echo htmlspecialchars($item['ItemName']); ?> - <?php echo $item['alert_type']; ?> Stock</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Current: <?php echo htmlspecialchars($item['Quantity']); ?> <?php echo htmlspecialchars($item['Unit']); ?> | Minimum: <?php echo htmlspecialchars($item['MinStock']); ?> <?php echo htmlspecialchars($item['Unit']); ?></p>
                         </div>
                     </div>
                     <div class="flex gap-3">
-                        <button onclick="openItemDetailsModal(<?php echo htmlspecialchars(json_encode($item)); ?>)" class="px-3 py-1 text-sm font-medium border border-gray-300 rounded-lg hover:bg-gray-50">View Details</button>
+                        <button onclick="openItemDetailsModal(<?php echo htmlspecialchars(json_encode($item)); ?>)" class="px-3 py-1 text-sm font-medium border border-gray-300 rounded-lg hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700">View Details</button>
                         <button onclick="openUpdateStockModal(<?php echo htmlspecialchars(json_encode($item)); ?>)" class="px-3 py-1 text-sm font-medium text-white bg-poultrix-green rounded-lg hover:bg-green-700">Restock</button>
                     </div>
-                </div>
-                <?php endforeach; ?>
-            </div>
+                <?php if (empty($alert_items)): ?>
+                    <p class="text-center text-gray-500 py-6 dark:text-gray-400">No stock alerts currently.</p> 
+                 <?php endif; ?>
+                 </div>
 
         </main>
     </div>
 
     <!-- Add Item Modal -->
     <div id="addItemModal" class="modal fixed inset-0 bg-gray-900/40 flex items-center justify-center z-50 hidden opacity-0">
-        <div class="modal-content bg-white rounded-2xl shadow-lg w-full max-w-md p-6 relative transform scale-95">
+        <div class="modal-content bg-white rounded-2xl shadow-lg w-full max-w-md p-6 relative transform scale-95 dark:bg-gray-800">
             <div class="flex justify-between items-start mb-4">
                 <div>
-                    <h2 class="text-xl font-semibold text-gray-800">Add New Inventory Item</h2>
-                    <p class="text-sm text-gray-500">Add a new item to your inventory management system.</p>
+                    <h2 class="text-xl font-semibold text-gray-800 dark:text-gray-100">Add New Inventory Item</h2>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Add a new item to your inventory management system.</p>
                 </div>
-                <button onclick="closeAddItemModal()" class="text-gray-400 hover:text-gray-600 text-xl font-bold">&times;</button>
+                <button onclick="closeAddItemModal()" class="text-gray-400 hover:text-gray-600 text-xl font-bold dark:text-gray-500 dark:hover:text-gray-300">&times;</button>
             </div>
-            <form id="inventoryForm" class="space-y-4" method="POST" action="stockAlerts.php">
+            <form id="inventoryForm" class="space-y-4" method="POST" action="stockTransactions.php">
                 <input type="hidden" name="add_item" value="1">
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Item Name <span class="text-red-500">*</span></label>
+                    <label class="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">Item Name <span class="text-red-500">*</span></label>
                     <input type="text" required placeholder="Enter item name" name="item_name"
-                           class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-400">
+                           class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-400 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Category <span class="text-red-500">*</span></label>
+                        <label class="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">Category <span class="text-red-500">*</span></label>
                         <select required name="category"
-                                class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-green-400">
+                                class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-green-400 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200">
                             <option value="">Select category</option>
                             <option value="Feed">Feed</option>
                             <option value="Medicine">Medicine</option>
@@ -248,43 +250,43 @@ foreach ($inventory_items as $item) {
                         </select>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Unit <span class="text-red-500">*</span></label>
+                        <label class="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">Unit <span class="text-red-500">*</span></label>
                         <input type="text" required placeholder="kg, liters, units..." name="unit"
-                               class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-400">
+                               class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-400 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400">
                     </div>
                 </div>
                 <div class="grid grid-cols-3 gap-3">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Current Stock <span class="text-red-500">*</span></label>
+                        <label class="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">Current Stock <span class="text-red-500">*</span></label>
                         <input type="number" required min="0" value="0" name="quantity"
-                               class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-400">
+                               class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-400 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Min Threshold</label>
+                        <label class="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">Min Threshold</label>
                         <input type="number" min="0" value="0" name="min_stock"
-                               class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-400">
+                               class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-400 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Max Capacity</label>
+                        <label class="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">Max Capacity</label>
                         <input type="number" min="0" value="0" name="max_stock"
-                               class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-400">
+                               class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-400 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400">
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Cost per Unit</label>
+                        <label class="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">Cost per Unit</label>
                         <input type="number" step="0.01" min="0" value="0.00"
-                               class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-400">
+                               class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-400 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Supplier</label>
+                        <label class="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">Supplier</label>
                         <input type="text" placeholder="Supplier name" name="supplier"
-                               class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-400">
+                               class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-400 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400">
                     </div>
                 </div>
                 <div class="flex justify-end gap-3 mt-5">
                     <button type="button" onclick="closeAddItemModal()"
-                            class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">Cancel</button>
+                            class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500">Cancel</button>
                     <button type="submit"
                             class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">Add Item</button>
                 </div>
@@ -292,41 +294,41 @@ foreach ($inventory_items as $item) {
         </div>
     </div>
 
-    <!-- Update Stock Modal -->
+   <!-- Update Stock Modal -->
     <div id="updateStockModal" class="modal fixed inset-0 bg-gray-900/40 flex items-center justify-center z-50 hidden opacity-0">
-        <div class="modal-content bg-white rounded-2xl shadow-lg w-full max-w-md p-6 relative transform scale-95">
+        <div class="modal-content bg-white rounded-2xl shadow-lg w-full max-w-md p-6 relative transform scale-95 dark:bg-gray-800">
             <div class="flex justify-between items-start mb-4">
                 <div>
-                    <h2 class="text-xl font-semibold text-gray-800">Update Stock - <span id="updateItemName"></span></h2>
-                    <p class="text-sm text-gray-500">Add or remove stock for this inventory item.</p>
+                    <h2 class="text-xl font-semibold text-gray-800 dark:text-gray-100">Update Stock - <span id="updateItemName"></span></h2>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Add or remove stock for this inventory item.</p>
                 </div>
-                <button onclick="closeUpdateStockModal()" class="text-gray-400 hover:text-gray-600 text-xl font-bold">&times;</button>
+                <button onclick="closeUpdateStockModal()" class="text-gray-400 hover:text-gray-600 text-xl font-bold dark:text-gray-500 dark:hover:text-gray-300">&times;</button>
             </div>
-            <form id="updateStockForm" class="space-y-4" method="POST" action="stockAlerts.php">
+            <form id="updateStockForm" class="space-y-4" method="POST" action="stockOverview.php">
                 <input type="hidden" name="update_stock" value="1">
                 <input type="hidden" name="item_id" id="updateItemId">
-                <p class="text-gray-700 text-sm font-medium">Current Stock: <span class="font-semibold" id="updateCurrentStock"></span></p>
+                <p class="text-gray-700 text-sm font-medium dark:text-gray-300">Current Stock: <span class="font-semibold" id="updateCurrentStock"></span></p>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Operation</label>
+                    <label class="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">Operation</label>
                     <select required name="operation"
-                            class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-green-400">
+                            class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-green-400 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200">
                         <option value="add">Add Stock (Restock)</option>
                         <option value="remove">Remove Stock (Used)</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Quantity</label>
+                    <label class="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">Quantity</label>
                     <input type="number" required min="1" placeholder="Enter quantity" name="quantity"
-                           class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-400">
+                           class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-400 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400">
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Notes (Optional)</label>
+                    <label class="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">Notes (Optional)</label>
                     <textarea placeholder="Reason for stock change" name="notes"
-                              class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-400"></textarea>
+                              class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-400 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400"></textarea>
                 </div>
                 <div class="flex justify-end gap-3 mt-5">
                     <button type="button" onclick="closeUpdateStockModal()"
-                            class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">Cancel</button>
+                            class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500">Cancel</button>
                     <button type="submit"
                             class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">Update Stock</button>
                 </div>
@@ -336,56 +338,56 @@ foreach ($inventory_items as $item) {
 
     <!-- Item Details Modal -->
     <div id="itemDetailsModal" class="modal fixed inset-0 bg-gray-900/40 flex items-center justify-center z-50 hidden opacity-0">
-        <div class="modal-content bg-white rounded-2xl shadow-lg w-full max-w-lg p-6 relative transform scale-95">
+        <div class="modal-content bg-white rounded-2xl shadow-lg w-full max-w-lg p-6 relative transform scale-95 dark:bg-gray-800">
             <div class="flex justify-between items-start mb-4">
                 <div>
-                    <h2 class="text-xl font-semibold text-gray-800" id="detailsItemName"></h2>
-                    <p class="text-sm text-gray-500">Detailed information about this inventory item.</p>
+                    <h2 class="text-xl font-semibold text-gray-800 dark:text-gray-100" id="detailsItemName"></h2>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Detailed information about this inventory item.</p>
                 </div>
-                <button onclick="closeItemDetailsModal()" class="text-gray-400 hover:text-gray-600 text-xl font-bold">&times;</button>
+                <button onclick="closeItemDetailsModal()" class="text-gray-400 hover:text-gray-600 text-xl font-bold dark:text-gray-500 dark:hover:text-gray-300">&times;</button>
             </div>
             <div class="grid grid-cols-2 gap-4 text-sm mb-4">
                 <div>
-                    <p class="text-gray-500 font-medium">Category</p>
-                    <p class="text-gray-800" id="detailsCategory"></p>
+                    <p class="text-gray-500 font-medium dark:text-gray-400">Category</p>
+                    <p class="text-gray-800 dark:text-gray-200" id="detailsCategory "></p>
                 </div>
                 <div>
-                    <p class="text-gray-500 font-medium">Supplier</p>
-                    <p class="text-gray-800" id="detailsSupplier"></p>
+                    <p class="text-gray-500 font-medium dark:text-gray-400">Supplier</p>
+                    <p class="text-gray-800 dark:text-gray-200" id="detailsSupplier"></p>
                 </div>
                 <div>
-                    <p class="text-gray-500 font-medium">Current Stock</p>
-                    <p class="text-gray-800 font-semibold" id="detailsCurrentStock"></p>
+                    <p class="text-gray-500 font-medium dark:text-gray-400">Current Stock</p>
+                    <p class="text-gray-800 font-semibold dark:text-gray-200" id="detailsCurrentStock"></p>
                 </div>
                 <div>
-                    <p class="text-gray-500 font-medium">Min Threshold</p>
-                    <p class="text-gray-800" id="detailsMinStock"></p>
+                    <p class="text-gray-500 font-medium dark:text-gray-400">Min Threshold</p>
+                    <p class="text-gray-800 dark:text-gray-200" id="detailsMinStock"></p>
                 </div>
                 <div>
-                    <p class="text-gray-500 font-medium">Max Capacity</p>
-                    <p class="text-gray-800" id="detailsMaxStock"></p>
+                    <p class="text-gray-500 font-medium dark:text-gray-400">Max Capacity</p>
+                    <p class="text-gray-800 dark:text-gray-200" id="detailsMaxStock"></p>
                 </div>
                 <div>
-                    <p class="text-gray-500 font-medium">Last Updated</p>
-                    <p class="text-gray-800" id="detailsLastUpdated"></p>
+                    <p class="text-gray-500 font-medium dark:text-gray-400">Last Updated</p>
+                    <p class="text-gray-800 dark:text-gray-200" id="detailsLastUpdated"></p>
                 </div>
             </div>
             <div class="mb-4">
-                <p class="text-gray-500 font-medium">Status</p>
+                <p class="text-gray-500 font-medium dark:text-gray-400">Status</p>
                 <span id="detailsStatusBadge" class="inline-flex items-center px-2 py-1 text-xs font-medium rounded-md"></span>
             </div>
             <div>
-                <p class="text-gray-500 font-medium mb-1">Stock Level</p>
-                <div class="relative w-full h-3 bg-gray-200 rounded-full">
+                <p class="text-gray-500 font-medium mb-1 dark:text-gray-400">Stock Level</p>
+                <div class="relative w-full h-3 bg-gray-200 rounded-full dark:bg-gray-700">
                     <div id="detailsStockBar" class="absolute top-0 left-0 h-3 rounded-full"></div>
                 </div>
-                <div class="flex justify-between text-xs text-gray-500 mt-1">
+                <div class="flex justify-between text-xs text-gray-500 mt-1 dark:text-gray-400">
                     <span>0</span>
                     <span id="detailsMaxStockLabel"></span>
                 </div>
             </div>
             <div class="flex justify-end mt-6">
-                <button onclick="closeItemDetailsModal()" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">Close</button>
+                <button onclick="closeItemDetailsModal()" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500">Close</button>
             </div>
         </div>
     </div>
@@ -472,13 +474,13 @@ foreach ($inventory_items as $item) {
     function getStatusClass(status) {
         switch (status) {
             case 'Good':
-                return 'bg-green-100 text-status-good';
+                return 'bg-green-100 text-status-good dark:bg-green-900/50 dark:text-green-300';
             case 'Low':
-                return 'bg-yellow-100 text-status-low';
+                return 'bg-yellow-100 text-status-low dark:bg-yellow-900/50 dark:text-yellow-300';
             case 'Critical':
-                return 'bg-red-100 text-status-critical';
+                return 'bg-red-100 text-status-critical dark:bg-red-900/50 dark:text-red-300';
             default:
-                return 'bg-gray-100 text-gray-800';
+                return 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300';
         }
     }
 </script>
