@@ -77,7 +77,7 @@ $admin_count = count(array_filter($users, fn($user) => $user['RoleName'] == 'Adm
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
-      tailwind.config = { theme: { extend: { fontFamily: { 'sans': ['Inter', 'sans-serif'] }, colors: { 'poultrix-green': '#10B981', 'poultrix-sidebar': '#F0FDF4', 'poultrix-content-bg': '#F9FAFB', 'poultrix-red': '#EF4444' } } } }
+      tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { 'sans': ['Inter', 'sans-serif'] }, colors: { 'poultrix-green': '#10B981', 'poultrix-sidebar': '#F0FDF4', 'poultrix-content-bg': '#F9FAFB', 'poultrix-red': '#EF4444' } } } }
     </script>
 </head>
 <body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
