@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Updated paths for PHP components
     const componentPaths = {
         sidebar: '/Poultrix/assets/components_main/sidebar.php',
-        navbar: '/Poultrix/assets/components_main/navbar.php', // renamed for clarity
+        navbar: '/Poultrix/assets/components_main/header.php', // renamed for clarity
     };
 
     async function loadComponent(url, placeholder) {
@@ -127,7 +127,6 @@ function handleThemeToggle() {
                 darkIcon.classList.remove('hidden');
                 lightIcon.classList.add('hidden');
             }
-            document.dispatchEvent(new CustomEvent('themeChanged', { detail: { theme: theme } }));
         };
 
         let savedTheme = localStorage.getItem('theme') || 'light';
