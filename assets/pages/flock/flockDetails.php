@@ -183,7 +183,7 @@ if ($result && $result->num_rows > 0) {
                                 </div>
                             </div>
                             <div class="border-t border-gray-200 mt-4 pt-4 flex gap-6 text-sm font-medium text-gray-600 dark:border-gray-700 dark:text-gray-400">
-                                <button onclick="openFlockDetailsModal(<?php echo htmlspecialchars(json_encode($flock)); ?>)" class="flex items-center gap-2 hover:text-poultrix-green">👁️ View Details</button>
+                                <button onclick='openFlockDetailsModal(<?php echo json_encode($flock); ?>)' class="flex items-center gap-2 hover:text-poultrix-green">👁️ View Details</button>                                
                                 <a href="dailyLogs.php?flock_id=<?php echo htmlspecialchars($flock['FlockID']); ?>" class="flex items-center gap-2 hover:text-poultrix-green">➕ Add Log Entry</a>
                                 <a href="healthRecords.php?flock_id=<?php echo htmlspecialchars($flock['FlockID']); ?>" class="flex items-center gap-2 hover:text-poultrix-green">❤️ Health Record</a>
                             </div>
