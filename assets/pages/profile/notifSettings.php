@@ -56,6 +56,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['update_notifications']
     
     <script>
       tailwind.config = {
+        darkMode: 'class',
         theme: {
           extend: {
             fontFamily: { 'sans': ['Inter', 'sans-serif'] },
@@ -70,7 +71,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['update_notifications']
     </script>
 </head>
 
-<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
+<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased dark:bg-gray-800 dark:text-gray-200">
     
     <?php require_once __DIR__ . '/../../components_main/sidebar.php'; ?>
     
@@ -78,8 +79,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['update_notifications']
         <?php require_once __DIR__ . '/../../components_main/navbar.php'; ?>
         
         <main class="flex-1 p-6 overflow-y-auto">
-            <h1 class="text-3xl font-bold text-gray-900 mb-1">My Profile</h1>
-            <p class="text-gray-500 text-sm mb-6">Manage your personal information and settings</p>
+            <h1 class="text-3xl font-bold text-gray-900 mb-1 dark:text-white">My Profile</h1>
+            <p class="text-gray-500 text-sm mb-6 dark:text-gray-400">Manage your personal information and settings</p>
 
             <?php if ($success_message): ?>
                 <div class="mb-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded-lg">
@@ -89,54 +90,56 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['update_notifications']
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 
-                <div class="bg-white border border-gray-200 rounded-xl p-6 text-center lg:sticky lg:top-6">
+                <div class="bg-white border border-gray-200 rounded-xl p-6 text-center lg:sticky lg:top-6 dark:bg-gray-900 dark:border-gray-700">
                     <div class="flex flex-col items-center">
-                        <div class="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mb-4"><span class="text-3xl text-gray-500">👤</span></div>
-                        <h2 class="text-lg font-semibold text-gray-800"><?php echo htmlspecialchars($user['Name']); ?></h2>
-                        <p class="text-sm text-gray-500 mb-2">Member since <?php echo date('M d, Y', strtotime($user['CreatedAt'])); ?></p>
-                        <p class="text-sm text-gray-600 mb-1">Email: <span class="font-medium"><?php echo htmlspecialchars($user['Email']); ?></span></p>
-                        <p class="text-sm text-gray-600">Role: <span class="text-poultrix-green font-medium"><?php echo htmlspecialchars($user['RoleName']); ?></span></p>
+                        <div class="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mb-4 dark:bg-gray-700">
+                            <span class="text-3xl text-gray-500 dark:text-gray-400">👤</span>
+                        </div>
+                        <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100"><?php echo htmlspecialchars($user['Name']); ?></h2>
+                        <p class="text-sm text-gray-500 mb-2 dark:text-gray-400">Member since <?php echo date('M d, Y', strtotime($user['CreatedAt'])); ?></p>
+                        <p class="text-sm text-gray-600 mb-1 dark:text-gray-300">Email: <span class="font-medium dark:text-gray-100"><?php echo htmlspecialchars($user['Email']); ?></span></p>
+                        <p class="text-sm text-gray-600 dark:text-gray-300">Role: <span class="text-poultrix-green font-medium"><?php echo htmlspecialchars($user['RoleName']); ?></span></p>
                     </div>
                 </div>
 
                 <div class="lg:col-span-2 flex flex-col gap-6">
                     
-                    <div class="bg-gray-100 p-1 rounded-lg w-full max-w-md">
+                    <div class="bg-gray-100 p-1 rounded-lg w-full max-w-md dark:bg-gray-700">
                         <nav class="flex gap-1">
-                            <a href="myProfile.php" class="w-full text-center py-2 px-4 rounded-md text-sm text-gray-500 hover:text-gray-700 transition-colors">Personal Info</a>
-                            <a href="securitySettings.php" class="w-full text-center py-2 px-4 rounded-md text-sm text-gray-500 hover:text-gray-700 transition-colors">Security</a>
-                            <a href="notifSettings.php" class="w-full text-center py-2 px-4 bg-white shadow rounded-md text-sm font-semibold text-gray-800">Notifications</a>
+                            <a href="myProfile.php" class="w-full text-center py-2 px-4 rounded-md text-sm text-gray-500 hover:text-gray-700 transition-colors dark:text-gray-400 dark:hover:text-gray-200">Personal Info</a>
+                            <a href="securitySettings.php" class="w-full text-center py-2 px-4 rounded-md text-sm text-gray-500 hover:text-gray-700 transition-colors dark:text-gray-400 dark:hover:text-gray-200">Security</a>
+                            <a href="notifSettings.php" class="w-full text-center py-2 px-4 bg-white shadow rounded-md text-sm font-semibold text-gray-800 dark:bg-gray-600 dark:text-gray-100">Notifications</a>
                         </nav>
                     </div>
 
-                    <div class="bg-white border border-gray-200 rounded-xl p-6">
-                        <h3 class="text-lg font-semibold mb-4">Notification Preferences</h3>
+                    <div class="bg-white border border-gray-200 rounded-xl p-6 dark:bg-gray-900 dark:border-gray-700">
+                        <h3 class="text-lg font-semibold mb-4 dark:text-gray-100">Notification Preferences</h3>
 
                         <form method="POST" action="notifSettings.php">
                             <input type="hidden" name="update_notifications" value="1">
                             <div class="space-y-4">
-                                <div class="flex items-center justify-between border-b pb-4">
-                                    <div><p class="font-medium text-gray-700">Email Alerts</p><p class="text-sm text-gray-500">Receive important notifications via email</p></div>
+                                <div class="flex items-center justify-between border-b pb-4 dark:border-gray-700">
+                                    <div><p class="font-medium text-gray-700 dark:text-gray-200">Email Alerts</p><p class="text-sm text-gray-500 dark:text-gray-400">Receive important notifications via email</p></div>
                                     <input type="checkbox" name="email_alerts" checked class="accent-poultrix-green w-5 h-5 cursor-pointer" />
                                 </div>
-                                <div class="flex items-center justify-between border-b pb-4">
-                                    <div><p class="font-medium text-gray-700">SMS Alerts</p><p class="text-sm text-gray-500">Receive urgent notifications via SMS</p></div>
+                                <div class="flex items-center justify-between border-b pb-4 dark:border-gray-700">
+                                    <div><p class="font-medium text-gray-700 dark:text-gray-200">SMS Alerts</p><p class="text-sm text-gray-500 dark:text-gray-400">Receive urgent notifications via SMS</p></div>
                                     <input type="checkbox" name="sms_alerts" class="accent-poultrix-green w-5 h-5 cursor-pointer" />
                                 </div>
-                                <div class="flex items-center justify-between border-b pb-4">
-                                    <div><p class="font-medium text-gray-700">Stock Warnings</p><p class="text-sm text-gray-500">Get notified when inventory is running low</p></div>
+                                <div class="flex items-center justify-between border-b pb-4 dark:border-gray-700">
+                                    <div><p class="font-medium text-gray-700 dark:text-gray-200">Stock Warnings</p><p class="text-sm text-gray-500 dark:text-gray-400">Get notified when inventory is running low</p></div>
                                     <input type="checkbox" name="stock_warnings" checked class="accent-poultrix-green w-5 h-5 cursor-pointer" />
                                 </div>
-                                <div class="flex items-center justify-between border-b pb-4">
-                                    <div><p class="font-medium text-gray-700">Health Alerts</p><p class="text-sm text-gray-500">Receive notifications about flock health issues</p></div>
+                                <div class="flex items-center justify-between border-b pb-4 dark:border-gray-700">
+                                    <div><p class="font-medium text-gray-700 dark:text-gray-200">Health Alerts</p><p class="text-sm text-gray-500 dark:text-gray-400">Receive notifications about flock health issues</p></div>
                                     <input type="checkbox" name="health_alerts" checked class="accent-poultrix-green w-5 h-5 cursor-pointer" />
                                 </div>
-                                <div class="flex items-center justify-between border-b pb-4">
-                                    <div><p class="font-medium text-gray-700">Financial Reports</p><p class="text-sm text-gray-500">Get notified when new reports are ready</p></div>
+                                <div class="flex items-center justify-between border-b pb-4 dark:border-gray-700">
+                                    <div><p class="font-medium text-gray-700 dark:text-gray-200">Financial Reports</p><p class="text-sm text-gray-500 dark:text-gray-400">Get notified when new reports are ready</p></div>
                                     <input type="checkbox" name="financial_reports" checked class="accent-poultrix-green w-5 h-5 cursor-pointer" />
                                 </div>
                                 <div class="flex items-center justify-between">
-                                    <div><p class="font-medium text-gray-700">System Updates</p><p class="text-sm text-gray-500">Receive notifications about system maintenance</p></div>
+                                    <div><p class="font-medium text-gray-700 dark:text-gray-200">System Updates</p><p class="text-sm text-gray-500 dark:text-gray-400">Receive notifications about system maintenance</p></div>
                                     <input type="checkbox" name="system_updates" class="accent-poultrix-green w-5 h-5 cursor-pointer" />
                                 </div>
                             </div>
