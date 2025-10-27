@@ -57,6 +57,7 @@ if ($trends_result) {
 
     <script>
       tailwind.config = {
+        darkMode: 'class',
         theme: {
           extend: {
             fontFamily: { 'sans': ['Inter', 'sans-serif'] },

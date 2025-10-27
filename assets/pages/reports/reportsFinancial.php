@@ -50,6 +50,7 @@ while($row = $expense_result->fetch_assoc()) {
     
     <script>
       tailwind.config = {
+        darkMode: 'class',
         theme: {
           extend: {
             fontFamily: { 'sans': ['Inter', 'sans-serif'] },

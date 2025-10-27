@@ -44,6 +44,7 @@ while($row = $trends_result->fetch_assoc()) {
     
     <script>
       tailwind.config = {
+        darkMode: 'class',
         theme: {
           extend: {
             fontFamily: { 'sans': ['Inter', 'sans-serif'] },
@@ -58,7 +59,7 @@ while($row = $trends_result->fetch_assoc()) {
     </script>
 </head>
 
-<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
+<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased dark:bg-gray-800 dark:text-gray-200">
     
     <?php require_once __DIR__ . '/../../components_main/sidebar.php'; ?>
     
@@ -70,8 +71,8 @@ while($row = $trends_result->fetch_assoc()) {
 
             <div class="flex justify-between items-start mb-6">
                 <div>
-                    <h1 class="text-3xl font-bold text-gray-900">Reports & Analytics</h1>
-                    <p class="text-gray-500 mt-1">Generate and view farm performance reports</p>
+                    <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Reports & Analytics</h1>
+                    <p class="text-gray-500 mt-1 dark:text-gray-400">Generate and view farm performance reports</p>
                 </div>
                 <div class="flex gap-3 items-center">
                     <button onclick="openExportModal('Production')" class="text-sm font-semibold text-white bg-poultrix-green px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
@@ -80,51 +81,51 @@ while($row = $trends_result->fetch_assoc()) {
                 </div>
             </div>
 
-            <div class="mt-4 border-b border-gray-200">
+            <div class="mt-4 border-b border-gray-200 dark:border-gray-700">
                 <nav class="flex gap-6 -mb-px">
-                    <a href="reportsOverview.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Overview</a>
+                    <a href="reportsOverview.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Overview</a>
                     <a href="reportsProduction.php" class="py-4 px-1 border-b-2 border-poultrix-green text-poultrix-green font-semibold text-sm">Production</a>
-                    <a href="reportsFinancial.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Financial</a>
-                    <a href="reportsHealth.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Health</a>
-                    <a href="reportsArchived.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Archived</a>
-                    <a href="reportsAutomation.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Automation</a>
+                    <a href="reportsFinancial.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Financial</a>
+                    <a href="reportsHealth.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Health</a>
+                    <a href="reportsArchived.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Archived</a>
+                    <a href="reportsAutomation.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Automation</a>
                 </nav>
             </div>
 
             <div class="mt-6 grid grid-cols-2 md:grid-cols-5 gap-6">
-                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
-                    <p class="text-sm text-gray-500 font-medium">Total Eggs</p>
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm dark:bg-gray-900 dark:border-gray-700">
+                    <p class="text-sm text-gray-500 font-medium dark:text-gray-400">Total Eggs</p>
                     <p class="text-3xl font-bold text-poultrix-green mt-1" id="total-eggs"><?php echo number_format($production_data['total_eggs'] ?? 0); ?></p>
-                    <p class="text-xs text-gray-400 mt-1">This month</p>
+                    <p class="text-xs text-gray-400 mt-1 dark:text-gray-500">This month</p>
                 </div>
 
-                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
-                    <p class="text-sm text-gray-500 font-medium">Daily Average</p>
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm dark:bg-gray-900 dark:border-gray-700">
+                    <p class="text-sm text-gray-500 font-medium dark:text-gray-400">Daily Average</p>
                     <p class="text-3xl font-bold text-blue-600 mt-1" id="daily-avg"><?php echo number_format($production_data['daily_avg'] ?? 0, 0); ?></p>
-                    <p class="text-xs text-gray-400 mt-1">eggs/day</p>
+                    <p class="text-xs text-gray-400 mt-1 dark:text-gray-500">eggs/day</p>
                 </div>
 
-                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
-                    <p class="text-sm text-gray-500 font-medium">Mortality</p>
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm dark:bg-gray-900 dark:border-gray-700">
+                    <p class="text-sm text-gray-500 font-medium dark:text-gray-400">Mortality</p>
                     <p class="text-3xl font-bold text-red-600 mt-1" id="mortality-count"><?php echo number_format($production_data['total_mortality'] ?? 0); ?></p>
-                    <p class="text-xs text-gray-400 mt-1">birds</p>
+                    <p class="text-xs text-gray-400 mt-1 dark:text-gray-500">birds</p>
                 </div>
 
-                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
-                    <p class="text-sm text-gray-500 font-medium">Feed Conversion</p>
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm dark:bg-gray-900 dark:border-gray-700">
+                    <p class="text-sm text-gray-500 font-medium dark:text-gray-400">Feed Conversion</p>
                     <p class="text-3xl font-bold text-yellow-600 mt-1" id="feed-conversion"><?php echo $feed_conversion; ?></p>
-                    <p class="text-xs text-gray-400 mt-1">kg feed/kg eggs</p>
+                    <p class="text-xs text-gray-400 mt-1 dark:text-gray-500">kg feed/kg eggs</p>
                 </div>
 
-                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
-                    <p class="text-sm text-gray-500 font-medium">Production Rate</p>
+                <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm dark:bg-gray-900 dark:border-gray-700">
+                    <p class="text-sm text-gray-500 font-medium dark:text-gray-400">Production Rate</p>
                     <p class="text-3xl font-bold text-purple-600 mt-1" id="production-rate"><?php echo $production_rate; ?>%</p>
-                    <p class="text-xs text-gray-400 mt-1">efficiency</p>
+                    <p class="text-xs text-gray-400 mt-1 dark:text-gray-500">efficiency</p>
                 </div>
             </div>
 
-            <div class="mt-8 bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
-                <h3 class="text-xl font-semibold text-gray-800 mb-4">Production Trends (Last 30 Days)</h3>
+            <div class="mt-8 bg-white border border-gray-200 rounded-xl p-6 shadow-sm dark:bg-gray-900 dark:border-gray-700">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4 dark:text-gray-100">Production Trends (Last 30 Days)</h3>
                 <div class="h-80">
                     <canvas id="productionChart"></canvas>
                 </div>
@@ -133,25 +134,25 @@ while($row = $trends_result->fetch_assoc()) {
     </div>
 
     <div id="exportModal" class="fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center z-50 hidden">
-        <div class="bg-white rounded-lg shadow-xl p-6 w-full max-w-md transform transition-all duration-300 ease-in-out scale-95">
-            <div class="flex justify-between items-center border-b pb-3">
-                <h3 class="text-xl font-semibold">Export Report</h3>
-                <button onclick="closeExportModal()" class="text-gray-500 hover:text-gray-800 text-2xl">&times;</button>
+        <div class="bg-white rounded-lg shadow-xl p-6 w-full max-w-md transform transition-all duration-300 ease-in-out scale-95 dark:bg-gray-800">
+            <div class="flex justify-between items-center border-b pb-3 dark:border-gray-700">
+                <h3 class="text-xl font-semibold dark:text-gray-100">Export Report</h3>
+                <button onclick="closeExportModal()" class="text-gray-500 hover:text-gray-800 text-2xl dark:text-gray-400 dark:hover:text-gray-200">&times;</button>
             </div>
             <div class="mt-4">
-                <p class="text-sm text-gray-600 mb-4">Select the format to export the <span id="reportType" class="font-semibold"></span> report.</p>
+                <p class="text-sm text-gray-600 mb-4 dark:text-gray-300">Select the format to export the <span id="reportType" class="font-semibold dark:text-gray-100"></span> report.</p>
                 <div class="flex justify-around">
-                    <button onclick="exportReport('csv')" class="flex flex-col items-center justify-center p-4 rounded-lg hover:bg-gray-100 transition-colors">
+                    <button onclick="exportReport('csv')" class="flex flex-col items-center justify-center p-4 rounded-lg hover:bg-gray-100 transition-colors dark:hover:bg-gray-700">
                         <img src="https://img.icons8.com/color/48/000000/csv.png" alt="CSV" class="w-12 h-12">
-                        <span class="mt-2 text-sm font-medium">CSV</span>
+                        <span class="mt-2 text-sm font-medium dark:text-gray-300">CSV</span>
                     </button>
-                    <button onclick="exportReport('excel')" class="flex flex-col items-center justify-center p-4 rounded-lg hover:bg-gray-100 transition-colors">
+                    <button onclick="exportReport('excel')" class="flex flex-col items-center justify-center p-4 rounded-lg hover:bg-gray-100 transition-colors dark:hover:bg-gray-700">
                         <img src="https://img.icons8.com/color/48/000000/ms-excel.png" alt="Excel" class="w-12 h-12">
-                        <span class="mt-2 text-sm font-medium">Excel</span>
+                        <span class="mt-2 text-sm font-medium dark:text-gray-300">Excel</span>
                     </button>
-                    <button onclick="exportReport('pdf')" class="flex flex-col items-center justify-center p-4 rounded-lg hover:bg-gray-100 transition-colors">
-                        <img src="https://img.icons8.com/color/48/000000/pdf.png" alt="PDF" class="w-12 h-12">
-                        <span class="mt-2 text-sm font-medium">PDF</span>
+                    <button onclick="exportReport('pdf')" class="flex flex-col items-center justify-center p-4 rounded-lg hover:bg-gray-100 transition-colors dark:hover:bg-gray-700">
+                        <img src="httpsG://img.icons8.com/color/48/000000/pdf.png" alt="PDF" class="w-12 h-12">
+                        <span class="mt-2 text-sm font-medium dark:text-gray-300">PDF</span>
                     </button>
                 </div>
             </div>
@@ -193,7 +194,12 @@ while($row = $trends_result->fetch_assoc()) {
 
         // Chart.js script
         const ctx = document.getElementById('productionChart').getContext('2d');
-        new Chart(ctx, {
+        const isDarkMode = document.documentElement.classList.contains('dark');
+        const tickColor = isDarkMode ? 'rgba(255, 255, 255, 0.7)' : 'rgba(0, 0, 0, 0.7)';
+        const gridColor = isDarkMode ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)';
+        const legendColor = isDarkMode ? '#E5E7EB' : '#374151';
+
+        let productionChart = new Chart(ctx, {
             type: 'line',
             data: {
                 labels: <?php echo json_encode($dates); ?>,
@@ -218,16 +224,40 @@ while($row = $trends_result->fetch_assoc()) {
                 maintainAspectRatio: false,
                 scales: {
                     y: {
-                        beginAtZero: true
+                        beginAtZero: true,
+                        ticks: { color: tickColor },
+                        grid: { color: gridColor }
                     }
                 },
+                x: {
+                         ticks: { color: tickColor },
+                         grid: { display: false }
+                    }
+                }
                 plugins: {
                     legend: {
                         position: 'top',
+                        labels: { color: legendColor }
                     }
                 }
             }
         });
+
+        document.addEventListener('themeChanged', (e) => {
+            const isDarkModeUpdate = e.detail.theme === 'dark';
+            const newTickColor = isDarkModeUpdate ? 'rgba(255, 255, 255, 0.7)' : 'rgba(0, 0, 0, 0.7)';
+            const newGridColor = isDarkModeUpdate ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)';
+            const newLegendColor = isDarkModeUpdate ? '#E5E7EB' : '#374151';
+
+            if (productionChart) { // Check if chart exists
+                 productionChart.options.scales.y.ticks.color = newTickColor;
+                 productionChart.options.scales.x.ticks.color = newTickColor;
+                 productionChart.options.scales.y.grid.color = newGridColor;
+                 productionChart.options.plugins.legend.labels.color = newLegendColor;
+                 productionChart.update();
+            }
+        });
+
     </script>
 
     <script src="<?php echo BASE_URL; ?>/assets/main_js/app.js"></script>

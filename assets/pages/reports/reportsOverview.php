@@ -90,6 +90,7 @@ $recent_reports_result = $conn->query($recent_reports_sql);
     
     <script>
       tailwind.config = {
+        darkMode: 'class'
         theme: {
           extend: {
             fontFamily: { 'sans': ['Inter', 'sans-serif'] },
@@ -104,7 +105,7 @@ $recent_reports_result = $conn->query($recent_reports_sql);
     </script>
 </head>
 
-<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
+<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased dark:bg-gray-800 dark:text-gray-200">
 
     <?php require_once __DIR__ . '/../../components_main/sidebar.php'; ?>
     
@@ -116,8 +117,8 @@ $recent_reports_result = $conn->query($recent_reports_sql);
 
             <div class="flex justify-between items-start mb-6">
                 <div>
-                    <h1 class="text-3xl font-bold text-gray-900">Reports & Analytics</h1>
-                    <p class="text-gray-500 mt-1">Generate and view farm performance reports</p>
+                    <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Reports & Analytics</h1>
+                    <p class="text-gray-500 mt- dark:text-GRAY-400">Generate and view farm performance reports</p>
                 </div>
                 <div class="flex gap-3 items-center">
                     <button onclick="openExportModal('Financial')" class="text-sm font-semibold text-white bg-poultrix-green px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
@@ -126,81 +127,81 @@ $recent_reports_result = $conn->query($recent_reports_sql);
                 </div>
             </div>
 
-            <div class="mt-4 border-b border-gray-200">
+            <div class="mt-4 border-b border-gray-200 dark:border-gray-700">
                 <nav class="flex gap-6 -mb-px">
                     <a href="reportsOverview.php" class="py-4 px-1 border-b-2 border-poultrix-green text-poultrix-green font-semibold text-sm">Overview</a>
-                    <a href="reportsProduction.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Production</a>
-                    <a href="reportsFinancial.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Financial</a>
-                    <a href="reportsHealth.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Health</a>
-                    <a href="reportsArchived.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Archived</a>
-                    <a href="reportsAutomation.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Automation</a>
+                    <a href="reportsProduction.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Production</a>
+                    <a href="reportsFinancial.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Financial</a>
+                    <a href="reportsHealth.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Health</a>
+                    <a href="reportsArchived.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Archived</a>
+                    <a href="reportsAutomation.php" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Automation</a>
                 </nav>
             </div>
 
             <div class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 
-                <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm flex flex-col justify-between">
+                <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm flex flex-col justify-between dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">
                     <div>
                         <div class="flex items-center justify-between mb-3">
-                            <div class="w-10 h-10 flex items-center justify-center bg-green-100 rounded-full text-2xl">📊</div>
-                            <span class="text-xs text-gray-500">📅 <?php echo $production_data['last_production_date'] ? date("m-d-y", strtotime($production_data['last_production_date'])) : 'N/A'; ?></span>
+                            <div class="w-10 h-10 flex items-center justify-center bg-green-100 rounded-full text-2xl dark:bg-green-900/50 dark:text-green-300">📊</div>
+                            <span class="text-xs text-gray-500 dark:text-gray-400">📅 <?php echo $production_data['last_production_date'] ? date("m-d-y", strtotime($production_data['last_production_date'])) : 'N/A'; ?></span>
                         </div>
-                        <h4 class="text-lg font-semibold text-gray-900 mb-2">Production Report</h4>
-                        <p class="text-sm text-gray-500 mb-4">Total Eggs: <?php echo number_format($production_data['total_eggs'] ?? 0); ?>, Total Mortality: <?php echo number_format($production_data['total_mortality'] ?? 0); ?></p>
+                        <h4 class="text-lg font-semibold text-gray-900 mb-2 dark:text-gray-100">Production Report</h4>
+                        <p class="text-sm text-gray-500 mb-4 dark:text-gray-400">Total Eggs: <?php echo number_format($production_data['total_eggs'] ?? 0); ?>, Total Mortality: <?php echo number_format($production_data['total_mortality'] ?? 0); ?></p>
                     </div>
                     <button onclick="openExportModal('Production')" class="w-full py-2 bg-poultrix-green text-white font-semibold rounded-lg hover:bg-green-700 transition-colors">Generate Report</button>
                 </div>
 
-                <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm flex flex-col justify-between">
+                <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm flex flex-col justify-between dark:bg-gray-900 dark:border-gray-700">
                     <div>
                         <div class="flex items-center justify-between mb-3">
-                            <div class="w-10 h-10 flex items-center justify-center bg-blue-100 rounded-full text-2xl">💰</div>
-                            <span class="text-xs text-gray-500">📅 <?php echo $financial_data['last_financial_date'] ? date("m-d-y", strtotime($financial_data['last_financial_date'])) : 'N/A'; ?></span>
+                            <div class="w-10 h-10 flex items-center justify-center bg-blue-100 rounded-full text-2xl dark:bg-blue-900/50 dark:text-blue-300">💰</div>
+                            <span class="text-xs text-gray-500 dark:text-gray-400">📅 <?php echo $financial_data['last_financial_date'] ? date("m-d-y", strtotime($financial_data['last_financial_date'])) : 'N/A'; ?></span>
                         </div>
-                        <h4 class="text-lg font-semibold text-gray-900 mb-2">Financial Report</h4>
-                        <p class="text-sm text-gray-500 mb-4">Sales: ₱<?php echo number_format($financial_data['total_sales'] ?? 0, 2); ?>, Expenses: ₱<?php echo number_format($financial_data['total_expenses'] ?? 0, 2); ?></p>
+                        <h4 class="text-lg font-semibold text-gray-900 mb-2 dark:text-gray-100">Financial Report</h4>
+                        <p class="text-sm text-gray-500 mb-4 dark:text-gray-400">Sales: ₱<?php echo number_format($financial_data['total_sales'] ?? 0, 2); ?>, Expenses: ₱<?php echo number_format($financial_data['total_expenses'] ?? 0, 2); ?></p>
                     </div>
                     <button onclick="openExportModal('Financial')" class="w-full py-2 bg-poultrix-green text-white font-semibold rounded-lg hover:bg-green-700 transition-colors">Generate Report</button>
                 </div>
 
-                <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm flex flex-col justify-between">
+                <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm flex flex-col justify-between dark:bg-gray-900 dark:border-gray-700">
                     <div>
                         <div class="flex items-center justify-between mb-3">
-                            <div class="w-10 h-10 flex items-center justify-center bg-purple-100 rounded-full text-2xl">📈</div>
-                            <span class="text-xs text-gray-500">📅 <?php echo $health_data['last_health_date'] ? date("m-d-y", strtotime($health_data['last_health_date'])) : 'N/A'; ?></span>
+                            <div class="w-10 h-10 flex items-center justify-center bg-purple-100 rounded-full text-2xl dark:bg-purple-900/50 dark:text-purple-300">📈</div>
+                            <span class="text-xs text-gray-500 dark:text-gray-400">📅 <?php echo $health_data['last_health_date'] ? date("m-d-y", strtotime($health_data['last_health_date'])) : 'N/A'; ?></span>
                         </div>
-                        <h4 class="text-lg font-semibold text-gray-900 mb-2">Health Report</h4>
-                        <p class="text-sm text-gray-500 mb-4">Vaccinations: <?php echo $health_data['total_vaccinations'] ?? 0; ?>, Medications: <?php echo $health_data['total_medications'] ?? 0; ?></p>
+                        <h4 class="text-lg font-semibold text-gray-900 mb-2 dark:text-gray-100">Health Report</h4>
+                        <p class="text-sm text-gray-500 mb-4 dark:text-gray-400">Vaccinations: <?php echo $health_data['total_vaccinations'] ?? 0; ?>, Medications: <?php echo $health_data['total_medications'] ?? 0; ?></p>
                     </div>
                     <button onclick="openExportModal('Health')" class="w-full py-2 bg-poultrix-green text-white font-semibold rounded-lg hover:bg-green-700 transition-colors">Generate Report</button>
                 </div>
             </div>
 
             <div class="mt-10">
-                <div class="flex justify-between items-center border-b border-gray-200 pb-3 mb-4">
-                    <h3 class="text-xl font-semibold text-gray-800">Recent Reports</h3>
+                <div class="flex justify-between items-center border-b border-gray-200 pb-3 mb-4 dark:border-gray-700">
+                    <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100">Recent Reports</h3>
                 </div>
 
                 <div class="space-y-3">
                     <?php while($report = $recent_reports_result->fetch_assoc()): ?>
-                    <div class="flex justify-between items-center bg-white p-4 rounded-xl border border-gray-200 hover:shadow-md transition-shadow">
+                    <div class="flex justify-between items-center bg-white p-4 rounded-xl border border-gray-200 hover:shadow-md transition-shadow dark:bg-gray-900 dark:border-gray-700 dark:hover:bg-gray-800">
                         <div class="flex items-center gap-4 flex-1">
-                            <div class="text-2xl text-gray-600">📄</div>
+                            <div class="text-2xl text-gray-600 dark:text-gray-400">📄</div>
                             <div>
-                                <p class="font-medium text-gray-800"><?php echo htmlspecialchars($report['type']); ?> Report - <?php echo date("F j, Y", strtotime($report['date'])); ?></p>
-                                <p class="text-xs text-gray-500"><?php echo htmlspecialchars($report['description']); ?></p>
+                                <p class="font-medium text-gray-800 dark:text-gray-100"><?php echo htmlspecialchars($report['type']); ?> Report - <?php echo date("F j, Y", strtotime($report['date'])); ?></p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400"><?php echo htmlspecialchars($report['description']); ?></p>
                             </div>
                         </div>
                         <div class="flex items-center gap-3">
-                            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-green-100 text-poultrix-green">Ready</span>
-                            <button onclick="window.location.href='../reports/export.php?report=<?php echo urlencode($report['type']); ?>&format=pdf'" class="w-8 h-8 flex items-center justify-center rounded-full text-lg text-gray-500 hover:bg-gray-100" title="Download">⬇</button>
+                            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-green-100 text-poultrix-green dark:bg-green-900/50 dark:text-green-300">Ready</span>
+                            <button onclick="window.location.href='../reports/export.php?report=<?php echo urlencode($report['type']); ?>&format=pdf'" class="w-8 h-8 flex items-center justify-center rounded-full text-lg text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700" title="Download">⬇</button>
                             
-                            <button onclick="openDeleteModal(<?php echo $report['id']; ?>, '<?php echo $report['type']; ?>')" class="w-8 h-8 flex items-center justify-center rounded-full text-lg text-red-500 hover:bg-red-100" title="Archive">🗑️</button>
+                            <button onclick="openDeleteModal(<?php echo $report['id']; ?>, '<?php echo $report['type']; ?>')" class="w-8 h-8 flex items-center justify-center rounded-full text-lg text-red-500 hover:bg-red-100 dark:text-red-400 dark:hover:bg-red-900/50" title="Archive">🗑️</button>
                         </div>
                     </div>
                     <?php endwhile; ?>
                     <?php if ($recent_reports_result->num_rows === 0): ?>
-                        <div class="text-center text-gray-500 p-4 bg-white rounded-xl border border-gray-200">No recent reports found.</div>
+                        <div class="text-center text-gray-500 p-4 bg-white rounded-xl border border-gray-200 dark:bg-gray-900 dark:border-gray-700 dark:text-gray-400">No recent reports found.</div>
                     <?php endif; ?>
                 </div>
             </div>
@@ -208,13 +209,13 @@ $recent_reports_result = $conn->query($recent_reports_sql);
     </div>
 
     <div id="deleteModal" class="fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center z-50 hidden">
-        <div class="bg-white rounded-lg shadow-xl p-6 w-full max-w-md transform transition-all duration-300 ease-in-out scale-95">
-            <div class="flex justify-between items-center border-b pb-3">
-                <h3 class="text-xl font-semibold text-red-700">Confirm Archive</h3>
-                <button onclick="closeDeleteModal()" class="text-gray-500 hover:text-gray-800 text-2xl">&times;</button>
+        <div class="bg-white rounded-lg shadow-xl p-6 w-full max-w-md transform transition-all duration-300 ease-in-out scale-95 dark:bg-gray-800">
+            <div class="flex justify-between items-center border-b pb-3 dark:border-gray-700">
+                <h3 class="text-xl font-semibold text-red-700 dark:text-red-400">Confirm Archive</h3>
+                <button onclick="closeDeleteModal()" class="text-gray-500 hover:text-gray-800 text-2xl dark:text-gray-400 dark:hover:text-gray-200">&times;</button>
             </div>
             <div class="mt-4">
-                <p class="text-sm text-gray-600 mb-4">Are you sure you want to archive this report? It will be moved to the "Archived" tab and hidden from this view.</p>
+                <p class="text-sm text-gray-600 mb-4 dark:text-gray-300">Are you sure you want to archive this report? It will be moved to the "Archived" tab and hidden from this view.</p>
                 
                 <form id="deleteForm" action="reportsOverview.php" method="POST" class="m-0">
                     <input type="hidden" id="deleteRecordId" name="record_id" value="">
@@ -222,7 +223,7 @@ $recent_reports_result = $conn->query($recent_reports_sql);
                     <input type="hidden" name="delete_record" value="1">
                     
                     <div class="flex justify-end gap-3 mt-6">
-                        <button type="button" onclick="closeDeleteModal()" class="text-sm font-semibold text-gray-700 bg-gray-100 px-4 py-2 rounded-lg hover:bg-gray-200 transition-colors">
+                        <button type="button" onclick="closeDeleteModal()" class="text-sm font-semibold text-gray-700 bg-gray-100 px-4 py-2 rounded-lg hover:bg-gray-200 transition-colors dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500">
                             Cancel
                         </button>
                         <button type="submit" class="text-sm font-semibold text-white bg-red-600 px-4 py-2 rounded-lg hover:bg-red-700 transition-colors">
@@ -235,25 +236,25 @@ $recent_reports_result = $conn->query($recent_reports_sql);
     </div>
 
     <div id="exportModal" class="fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center z-50 hidden">
-        <div class="bg-white rounded-lg shadow-xl p-6 w-full max-w-md transform transition-all duration-300 ease-in-out scale-95">
-            <div class="flex justify-between items-center border-b pb-3">
-                <h3 class="text-xl font-semibold">Export Report</h3>
-                <button onclick="closeExportModal()" class="text-gray-500 hover:text-gray-800 text-2xl">&times;</button>
+        <div class="bg-white rounded-lg shadow-xl p-6 w-full max-w-md transform transition-all duration-300 ease-in-out scale-95 dark:bg-gray-800">
+            <div class="flex justify-between items-center border-b pb-3 dark:border-gray-700">
+                <h3 class="text-xl font-semibold dark:text-gray-100">Export Report</h3>
+                <button onclick="closeExportModal()" class="text-gray-500 hover:text-gray-800 text-2xl dark:text-gray-400 dark:hover:text-gray-200">&times;</button>
             </div>
             <div class="mt-4">
-                <p class="text-sm text-gray-600 mb-4">Select the format to export the <span id="reportType" class="font-semibold"></span> report.</p>
+                <p class="text-sm text-gray-600 mb-4 dark:text-gray-300">Select the format to export the <span id="reportType" class="font-semibold dark:text-gray-100"></span> report.</p>
                 <div class="flex justify-around">
-                    <button onclick="exportReport('csv')" class="flex flex-col items-center justify-center p-4 rounded-lg hover:bg-gray-100 transition-colors">
+                    <button onclick="exportReport('csv')" class="flex flex-col items-center justify-center p-4 rounded-lg hover:bg-gray-100 transition-colors dark:hover:bg-gray-700">
                         <img src="https://img.icons8.com/color/48/000000/csv.png" alt="CSV" class="w-12 h-12">
-                        <span class="mt-2 text-sm font-medium">CSV</span>
+                        <span class="mt-2 text-sm font-medium dark:text-gray-300">CSV</span>
                     </button>
-                    <button onclick="exportReport('excel')" class="flex flex-col items-center justify-center p-4 rounded-lg hover:bg-gray-100 transition-colors">
+                    <button onclick="exportReport('excel')" class="flex flex-col items-center justify-center p-4 rounded-lg hover:bg-gray-100 transition-colors dark:hover:bg-gray-700">
                         <img src="https://img.icons8.com/color/48/000000/ms-excel.png" alt="Excel" class="w-12 h-12">
-                        <span class="mt-2 text-sm font-medium">Excel</span>
+                        <span class="mt-2 text-sm font-medium dark:text-gray-300">Excel</span>
                     </button>
-                    <button onclick="exportReport('pdf')" class="flex flex-col items-center justify-center p-4 rounded-lg hover:bg-gray-100 transition-colors">
+                    <button onclick="exportReport('pdf')" class="flex flex-col items-center justify-center p-4 rounded-lg hover:bg-gray-100 transition-colors dark:hover:bg-gray-700">
                         <img src="httpsG://img.icons8.com/color/48/000000/pdf.png" alt="PDF" class="w-12 h-12">
-                        <span class="mt-2 text-sm font-medium">PDF</span>
+                        <span class="mt-2 text-sm font-medium dark:text-gray-300">PDF</span>
                     </button>
                 </div>
             </div>
