@@ -182,7 +182,7 @@ if (isset($stmt)) {
             <form action="dailyLogs.php" method="POST" class="space-y-4">
                 <div>
                     <label for="flock_id_form" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Flock</label>
-                    <select id="flock_id_form" name="flock_id" class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green dark:border-gray-600 dark:text-gray-200" required>
+                    <select id="flock_id_form" name="flock_id" class="mt-1 w-full border border-gray-300 rounded-lg p-2.5 focus:ring-poultrix-green focus:border-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200" required>
                         <option value="">Select a flock</option>
                         <?php foreach ($flocks as $f):
                             // Pre-select the flock if viewing a specific flock's logs
