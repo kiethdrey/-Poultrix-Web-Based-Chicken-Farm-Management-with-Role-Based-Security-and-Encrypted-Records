@@ -115,28 +115,28 @@ $system_alerts = 0; // Placeholder
       tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { 'sans': ['Inter', 'sans-serif'] }, colors: { 'poultrix-green': '#10B981', 'poultrix-sidebar': '#F0FDF4', 'poultrix-content-bg': '#F9FAFB' } } } }
     </script>
 </head>
-<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased">
+<body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased dark:bg-gray-800 dark:text-gray-200">
     <?php require_once __DIR__ . '/../../components_main/sidebar.php'; ?>
     
     <div id="main-content" class="flex-1 flex flex-col h-screen ml-64 transition-all duration-300 ease-in-out">
         <?php require_once __DIR__ . '/../../components_main/navbar.php'; ?>
         
         <main class="flex-1 p-6 overflow-y-auto">
-            <h1 class="text-3xl font-bold text-gray-900 mb-1">Audit Log</h1>
-            <p class="text-gray-500 text-sm mb-6">Monitor user activities and system events</p>
+            <h1 class="text-3xl font-bold text-gray-900 mb-1 dark:text-white">Audit Log</h1>
+            <p class="text-gray-500 text-sm mb-6 dark:text-gray-400">Monitor user activities and system events</p>
 
             <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-6">
-                <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-200 text-center"><p class="text-sm text-gray-500">Total Activities</p><h2 class="text-poultrix-green text-2xl font-bold"><?php echo $total_activities; ?></h2></div>
-                <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-200 text-center"><p class="text-sm text-gray-500">Today's Activities</p><h2 class="text-poultrix-green text-2xl font-bold"><?php echo $today_activities; ?></h2></div>
-                <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-200 text-center"><p class="text-sm text-gray-500">Failed Logins</p><h2 class="text-red-600 text-2xl font-bold"><?php echo $failed_logins; ?></h2></div>
-                <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-200 text-center"><p class="text-sm text-gray-500">System Alerts</p><h2 class="text-amber-600 text-2xl font-bold"><?php echo $system_alerts; ?></h2></div>
+                <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-200 text-center dark:bg-gray-900 dark:border-gray-700"><p class="text-sm text-gray-500 dark:text-gray-400">Total Activities</p><h2 class="text-poultrix-green text-2xl font-bold"><?php echo $total_activities; ?></h2></div>
+                <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-200 text-center dark:bg-gray-900 dark:border-gray-700"><p class="text-sm text-gray-500 dark:text-gray-400">Today's Activities</p><h2 class="text-poultrix-green text-2xl font-bold"><?php echo $today_activities; ?></h2></div>
+                <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-200 text-center dark:bg-gray-900 dark:border-gray-700"><p class="text-sm text-gray-500 dark:text-gray-400">Failed Logins</p><h2 class="text-red-600 text-2xl font-bold"><?php echo $failed_logins; ?></h2></div>
+                <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-200 text-center dark:bg-gray-900 dark:border-gray-700"><p class="text-sm text-gray-500 dark:text-gray-400">System Alerts</p><h2 class="text-amber-600 text-2xl font-bold"><?php echo $system_alerts; ?></h2></div>
             </div>
 
             <form method="GET" action="auditLog.php" id="filterForm" class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
-                 <input type="search" name="search" placeholder="Search action, user, role..." value="<?php echo htmlspecialchars($search_term); ?>" class="border border-gray-300 rounded-lg px-4 py-2 w-full md:max-w-md focus:outline-none focus:ring-1 focus:ring-poultrix-green" />
+                 <input type="search" name="search" placeholder="Search action, user, role..." value="<?php echo htmlspecialchars($search_term); ?>" class="border border-gray-300 rounded-lg px-4 py-2 w-full md:max-w-md focus:outline-none focus:ring-1 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" />
                 <div class="flex gap-3 w-full md:w-auto">
                     <label for="roleFilter" class="sr-only">Filter by Role</label>
-                    <select name="role" id="roleFilter" class="filter-select border border-gray-300 rounded-lg px-3 py-2 text-sm bg-gray-50 focus:outline-none focus:ring-1 focus:ring-poultrix-green w-full md:w-auto">
+                    <select name="role" id="roleFilter" class="filter-select border border-gray-300 rounded-lg px-3 py-2 text-sm bg-gray-50 focus:outline-none focus:ring-1 focus:ring-poultrix-green w-full md:w-auto dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200">
                         <option value="0">All Roles</option>
                         <?php foreach($roles as $role): ?>
                             <option value="<?php echo $role['RoleID']; ?>" <?php if($filter_role_id == $role['RoleID']) echo 'selected'; ?>>
@@ -150,16 +150,22 @@ $system_alerts = 0; // Placeholder
 
             <div class="space-y-3" id="audit-log-container">
                 <?php foreach ($logs as $log): ?>
-                <div class="bg-white border border-gray-200 rounded-xl p-4 flex justify-between items-start hover:shadow-md transition-shadow">
-                    <div class="flex gap-4"><span class="text-2xl text-blue-600"><?php if (stripos($log['Action'], 'login') !== false) echo '🔑'; elseif (stripos($log['Action'], 'create') !== false || stripos($log['Action'], 'add') !== false) echo '➕'; elseif (stripos($log['Action'], 'update') !== false || stripos($log['Action'], 'edit') !== false) echo '✏️'; elseif (stripos($log['Action'], 'delete') !== false || stripos($log['Action'], 'deactivate') !== false) echo '🚫'; elseif (stripos($log['Action'], 'activate') !== false) echo '✓'; else echo 'ℹ️'; ?></span><div><p class="font-semibold text-gray-800"><?php echo htmlspecialchars($log['Action']); ?></p><p class="text-xs text-gray-400 mt-1"><?php echo htmlspecialchars($log['UserName']); ?> (<?php echo htmlspecialchars($log['RoleName']); ?>) • <?php echo date('M d, Y h:i:s A', strtotime($log['Timestamp'])); ?></p></div></div>
+                <div class="bg-white border border-gray-200 rounded-xl p-4 flex justify-between items-start hover:shadow-md transition-shadow dark:bg-gray-900 dark:border-gray-700 dark:hover:bg-gray-800">
+                    <div class="flex gap-4">
+                        <span class="text-2xl text-blue-600 dark:text-blue-400"><?php if (stripos($log['Action'], 'login') !== false) echo '🔑'; elseif (stripos($log['Action'], 'create') !== false || stripos($log['Action'], 'add') !== false) echo '➕'; elseif (stripos($log['Action'], 'update') !== false || stripos($log['Action'], 'edit') !== false) echo '✏️'; elseif (stripos($log['Action'], 'delete') !== false || stripos($log['Action'], 'deactivate') !== false) echo '🚫'; elseif (stripos($log['Action'], 'activate') !== false) echo '✓'; else echo 'ℹ️'; ?></span>
+                        <div>
+                            <p class="font-semibold text-gray-800 dark:text-gray-100"><?php echo htmlspecialchars($log['Action']); ?></p>
+                            <p class="text-xs text-gray-400 mt-1 dark:text-gray-500"><?php echo htmlspecialchars($log['UserName']); ?> (<?php echo htmlspecialchars($log['RoleName']); ?>) • <?php echo date('M d, Y h:i:s A', strtotime($log['Timestamp'])); ?></p>
+                        </div>
+                     </div>
                 </div>
                 <?php endforeach; ?>
                 <?php if (empty($logs)): ?>
-                    <p class="text-center text-gray-500 py-6">No audit log entries found matching your criteria.</p>
+                    <p class="text-center text-gray-500 py-6 dark:text-gray-400">No audit log entries found matching your criteria.</p>
                 <?php endif; ?>
             </div>
 
-            <div class="flex justify-between items-center text-sm text-gray-500 mt-6">
+            <div class="flex justify-between items-center text-sm text-gray-500 mt-6 dark:text-gray-400">
                 <p>Showing <?php echo min($offset + 1, $total_activities); ?>–<?php echo min($offset + $limit, $total_activities); ?> of <?php echo $total_activities; ?> activities</p>
                 <div class="flex gap-1 flex-wrap justify-end">
                     <?php 
@@ -167,14 +173,14 @@ $system_alerts = 0; // Placeholder
                         $base_query_string = http_build_query($query_params);
                         if (!empty($base_query_string)) $base_query_string .= '&';
                     ?>
-                    <?php if ($page > 1): ?><a href="?<?php echo $base_query_string; ?>page=<?php echo $page - 1; ?>" class="px-3 py-1 rounded border border-gray-300 hover:bg-gray-100">&laquo; Prev</a><?php endif; ?>
+                    <?php if ($page > 1): ?><a href="?<?php echo $base_query_string; ?>page=<?php echo $page - 1; ?>" class="px-3 py-1 rounded border border-gray-300 hover:bg-gray-100 dark:border-gray-600 dark:hover:bg-gray-700 dark:text-gray-300">&laquo; Prev</a><?php endif; ?>
                     <?php 
                         $start_page = max(1, $page - 2); $end_page = min($total_pages, $page + 2);
-                        if ($start_page > 1) { echo '<a href="?'.$base_query_string.'page=1" class="px-3 py-1 rounded border border-gray-300 hover:bg-gray-100">1</a>'; if($start_page > 2) echo '<span class="px-3 py-1">...</span>'; }
-                        for ($i = $start_page; $i <= $end_page; $i++): ?><a href="?<?php echo $base_query_string; ?>page=<?php echo $i; ?>" class="px-3 py-1 rounded border <?php echo $i == $page ? 'bg-poultrix-green text-white border-poultrix-green font-semibold' : 'border-gray-300 hover:bg-gray-100'; ?>"><?php echo $i; ?></a><?php endfor; 
-                        if ($end_page < $total_pages) { if($end_page < $total_pages - 1) echo '<span class="px-3 py-1">...</span>'; echo '<a href="?'.$base_query_string.'page='.$total_pages.'" class="px-3 py-1 rounded border border-gray-300 hover:bg-gray-100">'.$total_pages.'</a>'; }
+                        if ($start_page > 1) { echo '<a href="?'.$base_query_string.'page=1" class="px-3 py-1 rounded border border-gray-300 hover:bg-gray-100 dark:border-gray-600 dark:hover:bg-gray-700 dark:text-gray-300">1</a>'; if($start_page > 2) echo '<span class="px-3 py-1 dark:text-gray-500">...</span>'; }
+                        for ($i = $start_page; $i <= $end_page; $i++): ?><a href="?<?php echo $base_query_string; ?>page=<?php echo $i; ?>" class="px-3 py-1 rounded border <?php echo $i == $page ? 'bg-poultrix-green text-white border-poultrix-green font-semibold dark:bg-poultrix-green dark:text-white' : 'border-gray-300 hover:bg-gray-100 dark:border-gray-600 dark:hover:bg-gray-700 dark:text-gray-300'; ?>"><?php echo $i; ?></a><?php endfor; 
+                        if ($end_page < $total_pages) { if($end_page < $total_pages - 1) echo '<span class="px-3 py-1 dark:text-gray-500">...</span>'; echo '<a href="?'.$base_query_string.'page='.$total_pages.'" class="px-3 py-1 rounded border border-gray-300 hover:bg-gray-100 dark:border-gray-600 dark:hover:bg-gray-700 dark:text-gray-300">'.$total_pages.'</a>'; }
                     ?>
-                     <?php if ($page < $total_pages): ?><a href="?<?php echo $base_query_string; ?>page=<?php echo $page + 1; ?>" class="px-3 py-1 rounded border border-gray-300 hover:bg-gray-100">Next &raquo;</a><?php endif; ?>
+                     <?php if ($page < $total_pages): ?><a href="?<?php echo $base_query_string; ?>page=<?php echo $page + 1; ?>" class="px-3 py-1 rounded border border-gray-300 hover:bg-gray-100 dark:border-gray-600 dark:hover:bg-gray-700 dark:text-gray-300">Next &raquo;</a><?php endif; ?>
                 </div>
             </div>
         </main>
@@ -207,6 +213,6 @@ $system_alerts = 0; // Placeholder
              }
         });
     </script>
-    <script src="/Poultrix/assets/main_js/app.js"></script>
+    <script src="<?php echo BASE_URL; ?>/assets/main_js/app.js"></script>
 </body>
 </html>
