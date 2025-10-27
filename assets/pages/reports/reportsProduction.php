@@ -224,20 +224,12 @@ while($row = $trends_result->fetch_assoc()) {
                 maintainAspectRatio: false,
                 scales: {
                     y: {
-                        beginAtZero: true,
-                        ticks: { color: tickColor },
-                        grid: { color: gridColor }
+                        beginAtZero: true
                     }
                 },
-                x: {
-                         ticks: { color: tickColor },
-                         grid: { display: false }
-                    }
-                }
                 plugins: {
                     legend: {
                         position: 'top',
-                        labels: { color: legendColor }
                     }
                 }
             }
