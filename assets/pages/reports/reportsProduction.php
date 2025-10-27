@@ -199,7 +199,7 @@ while($row = $trends_result->fetch_assoc()) {
         const gridColor = isDarkMode ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)';
         const legendColor = isDarkMode ? '#E5E7EB' : '#374151';
 
-        let productionChart = new Chart(ctx, {
+        new Chart(ctx, {
             type: 'line',
             data: {
                 labels: <?php echo json_encode($dates); ?>,
