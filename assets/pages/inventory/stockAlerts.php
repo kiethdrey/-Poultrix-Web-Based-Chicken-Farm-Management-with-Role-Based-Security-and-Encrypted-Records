@@ -199,8 +199,7 @@ foreach ($inventory_items as $item) {
                 <?php foreach ($alert_items as $item): ?>
                 <div class="bg-white p-4 rounded-xl border <?php echo $item['alert_type'] == 'Low' ? 'border-status-low' : 'border-status-critical'; ?> shadow-sm flex justify-between items-center dark:bg-gray-900 dark:border-gray-700 dark:<?php echo $item['alert_type'] == 'Low' ? 'border-yellow-600' : 'border-red-600'; ?>">
                     <div class="flex items-center gap-4">
-                        <span class="text-2xl p-2 <?php echo $item['alert_type'] == 'Low' ? 'bg-yellow-100 text-status-low dark:bg-yellow-900/50 dark:text-yellow-300' : 'bg-red-100 text-status-critical dark:bg-red-900/50 dark:text-red-300'; ?> rounded-lg">
-                            <?php echo $item['alert_type'] == 'Low' ? '⚠️' : '❗'; ?>
+                        <span class="text-2xl p-2 <?php echo $item['alert_type'] == 'Low' ? 'bg-yellow-100 text-status-low dark:bg-yellow-900/50 dark:text-yellow-300' : 'bg-red-100 text-status-critical dark:bg-red-900/50 dark:text-red-300'; ?> rounded-lg">                            <?php echo $item['alert_type'] == 'Low' ? '⚠️' : '❗'; ?>
                         </span>
                         <div>
                             <p class="font-semibold text-gray-800 dark:text-gray-100"><?php echo htmlspecialchars($item['ItemName']); ?> - <?php echo $item['alert_type']; ?> Stock</p>
