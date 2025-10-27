@@ -124,14 +124,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['update_profile'])) {
                     
                     <div class="bg-gray-100 p-1 rounded-lg w-full max-w-md">
                         <nav class="flex gap-1">
-                            <a href="myProfile.php" class="w-full text-center py-2 px-4 bg-white shadow rounded-md text-sm font-semibold text-gray-800 dark:bg-gray-600 dark:text-gray-100">Personal Info</a>
+                            <a href="myProfile.php" class="w-full text-center py-2 px-4 bg-white shadow rounded-md text-sm font-semibold text-gray-800 dark:bg-gray-600 dark:text-gray-100">Personal Info</a> 
                             <a href="securitySettings.php" class="w-full text-center py-2 px-4 rounded-md text-sm text-gray-500 hover:text-gray-700 transition-colors dark:text-gray-400 dark:hover:text-gray-200">Security</a>
                             <a href="notifSettings.php" class="w-full text-center py-2 px-4 rounded-md text-sm text-gray-500 hover:text-gray-700 transition-colors dark:text-gray-400 dark:hover:text-gray-200">Notifications</a>
                         </nav>
                     </div>
 
                     <div class="bg-white border border-gray-200 rounded-xl p-6 dark:bg-gray-900 dark:border-gray-700">
-                        <h3 class="text-lg font-semibold text-gray-800 mb-4 dark:text-gray-100">Personal Information</h3>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4 dark:bg-gray-600 dark:text-gray-100">Personal Information</h3>
 
                         <form method="POST" action="myProfile.php" class="space-y-4">
                             <input type="hidden" name="update_profile" value="1">
