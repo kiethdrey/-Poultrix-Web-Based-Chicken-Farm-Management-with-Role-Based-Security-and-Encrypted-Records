@@ -269,7 +269,7 @@ $sales_records_result = $conn->query("SELECT * FROM SALES WHERE IsDeleted = FALS
             <div class="text-center">
                 <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4">Confirm Deletion</h2>
                 <p class="text-gray-500 mt-2 dark:text-gray-400">Are you sure you want to delete this sales record?</p>
-                <p id="saleToDelete" class="font-semibold text-gray-800 mt-1"></p>
+                <p id="saleToDelete" class="font-semibold text-gray-400 mt-1"></p>
                 <form action="sales.php" method="POST" class="mt-6">
                     <input type="hidden" name="sale_id_to_delete" id="sale_id_to_delete">
                     <div class="flex justify-center gap-4">

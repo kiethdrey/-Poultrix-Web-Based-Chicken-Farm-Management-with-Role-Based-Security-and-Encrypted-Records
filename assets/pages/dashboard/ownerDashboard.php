@@ -78,46 +78,44 @@ if (empty($alert_details_text)) $alert_details_text = "No critical issues";
 
 // --- Production Trend ---
 $sql_14d = "
-    WITH RECURSIVE DateRange AS (
-        SELECT CURDATE() as date
-        UNION ALL
-        SELECT date - INTERVAL 1 DAY
-        FROM DateRange
-        WHERE date > CURDATE() - INTERVAL 13 DAY
-    )
     SELECT
-        DATE_FORMAT(dr.date, '%Y-%m-%d') as label,
+        DATE_FORMAT(date_list.date, '%Y-%m-%d') as label,
         COALESCE(SUM(pr.EggCount), 0) as value
-    FROM
-        DateRange dr
+    FROM (
+        SELECT (CURDATE() - INTERVAL n.num DAY) as date
+        FROM (
+            SELECT 0 as num UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3
+            UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7
+            UNION ALL SELECT 8 UNION ALL SELECT 9 UNION ALL SELECT 10 UNION ALL SELECT 11
+            UNION ALL SELECT 12 UNION ALL SELECT 13
+        ) n
+    ) date_list
     LEFT JOIN
-        PRODUCTION_RECORD pr ON dr.date = pr.Date
+        PRODUCTION_RECORD pr ON date_list.date = pr.Date
     GROUP BY
-        dr.date
+        date_list.date
     ORDER BY
-        dr.date ASC
+        date_list.date ASC
 ";
 $production_result_14d = $conn->query($sql_14d);
 
 $sql_7d = "
-    WITH RECURSIVE DateRange AS (
-        SELECT CURDATE() as date
-        UNION ALL
-        SELECT date - INTERVAL 1 DAY
-        FROM DateRange
-        WHERE date > CURDATE() - INTERVAL 6 DAY
-    )
     SELECT
-        DATE_FORMAT(dr.date, '%Y-%m-%d') as label,
+        DATE_FORMAT(date_list.date, '%Y-%m-%d') as label,
         COALESCE(SUM(pr.EggCount), 0) as value
-    FROM
-        DateRange dr
+    FROM (
+        SELECT (CURDATE() - INTERVAL n.num DAY) as date
+        FROM (
+            SELECT 0 as num UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3
+            UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6
+        ) n
+    ) date_list
     LEFT JOIN
-        PRODUCTION_RECORD pr ON pr.Date = dr.date
+        PRODUCTION_RECORD pr ON date_list.date = pr.Date
     GROUP BY
-        dr.date
+        date_list.date
     ORDER BY
-        dr.date ASC
+        date_list.date ASC
 ";
 $production_result_7d = $conn->query($sql_7d);
 
