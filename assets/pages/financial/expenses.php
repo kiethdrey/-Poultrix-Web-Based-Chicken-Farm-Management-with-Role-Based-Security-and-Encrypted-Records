@@ -137,7 +137,7 @@ $expense_records_result = $conn->query("SELECT * FROM EXPENSE WHERE IsDeleted = 
                                     <p class="text-xs text-gray-500 dark:text-gray-400"><?php echo htmlspecialchars($row["Category"]); ?></p>
                                 </div>
                                 <div class="flex ml-4">
-                                    <button class="edit-btn text-gray-500 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400">
+                                    <button class="edit-btn text-gray-500 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400"
                                         data-id="<?php echo $row['ExpenseID']; ?>"
                                         data-date="<?php echo $row['Date']; ?>"
                                         data-description="<?php echo htmlspecialchars($row['Description']); ?>"
