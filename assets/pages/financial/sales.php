@@ -143,18 +143,18 @@ $sales_records_result = $conn->query("SELECT * FROM SALES WHERE IsDeleted = FALS
                 <div class="space-y-3">
                     <?php if ($sales_records_result && $sales_records_result->num_rows > 0): ?>
                         <?php while($row = $sales_records_result->fetch_assoc()): ?>
-                            <div class="flex items-center p-3 rounded-lg border border-gray-200">
-                                <div class="text-lg p-2 bg-green-50 rounded-lg mr-4">📈</div>
+                            <div class="flex items-center p-3 rounded-lg border border-gray-200 dark:border-gray-700 dark:hover:bg-gray-800">
+                                <div class="text-lg p-2 bg-green-50 rounded-lg mr-4 dark:bg-green-900/50 dark:text-green-300">📈</div>
                                 <div class="flex-1">
-                                    <p class="font-semibold text-gray-800 dark:text-gray-400"><?php echo htmlspecialchars($row["CustomerName"]); ?></p>
+                                    <p class="font-semibold text-gray-800 dark:text-gray-100"><?php echo htmlspecialchars($row["CustomerName"]); ?></p>
                                     <p class="text-xs text-gray-500 dark:text-gray-400"><?php echo date('M d, Y', strtotime($row["SaleDate"])); ?> • <?php echo htmlspecialchars($row["PaymentMethod"]); ?></p>
                                 </div>
                                 <div class="text-right">
-                                    <p class="font-bold text-green-600 dark:text-gray-400">₱<?php echo number_format($row["Amount"], 2); ?></p>
+                                    <p class="font-bold text-green-600 dark:text-green-400">₱<?php echo number_format($row["Amount"], 2); ?></p>
                                     <p class="text-xs text-gray-500 dark:text-gray-400"><?php echo htmlspecialchars($row["ProductType"]); ?> • <?php echo htmlspecialchars($row["Quantity"]); ?></p>
                                 </div>
                                 <div class="ml-4">
-                                     <button class="delete-btn text-gray-500 hover:text-red-600"
+                                     <button class="delete-btn text-gray-500 hover:text-red-600 dark:text-gray-400 dark:hover:text-red-400">
                                         data-id="<?php echo $row["SaleID"]; ?>"
                                         data-customer="<?php echo htmlspecialchars($row['CustomerName']); ?>">
                                         🗑️

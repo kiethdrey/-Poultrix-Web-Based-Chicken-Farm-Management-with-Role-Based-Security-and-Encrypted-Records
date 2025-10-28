@@ -126,18 +126,18 @@ $expense_records_result = $conn->query("SELECT * FROM EXPENSE WHERE IsDeleted = 
                 <div class="space-y-3">
                     <?php if ($expense_records_result && $expense_records_result->num_rows > 0): ?>
                         <?php while($row = $expense_records_result->fetch_assoc()): ?>
-                            <div class="flex items-center p-3 rounded-lg border border-gray-200">
-                                <div class="text-lg p-2 bg-red-50 rounded-lg mr-4">💸</div>
+                            <div class="flex items-center p-3 rounded-lg border border-gray-200 dark:border-gray-700 dark:hover:bg-gray-800">
+                                <div class="text-lg p-2 bg-red-50 rounded-lg mr-4 dark:bg-red-900/50 dark:text-red-300">💸</div>
                                 <div class="flex-1">
-                                    <p class="font-semibold text-gray-800 dark:text-gray-400"><?php echo htmlspecialchars($row["Description"]); ?></p>
+                                    <p class="font-semibold text-gray-800 dark:text-gray-100"><?php echo htmlspecialchars($row["Description"]); ?></p>
                                     <p class="text-xs text-gray-500 dark:text-gray-400"><?php echo date('M d, Y', strtotime($row["Date"])); ?></p>
                                 </div>
                                 <div class="text-right">
-                                    <p class="font-bold text-red-600 dark:text-gray-400">₱<?php echo number_format($row["Amount"], 2); ?></p>
+                                    <p class="font-bold text-red-600 dark:text-red-400">₱<?php echo number_format($row["Amount"], 2); ?></p>
                                     <p class="text-xs text-gray-500 dark:text-gray-400"><?php echo htmlspecialchars($row["Category"]); ?></p>
                                 </div>
                                 <div class="flex ml-4">
-                                    <button class="edit-btn text-gray-500 hover:text-blue-600"
+                                    <button class="edit-btn text-gray-500 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400"
                                         data-id="<?php echo $row['ExpenseID']; ?>"
                                         data-date="<?php echo $row['Date']; ?>"
                                         data-description="<?php echo htmlspecialchars($row['Description']); ?>"
