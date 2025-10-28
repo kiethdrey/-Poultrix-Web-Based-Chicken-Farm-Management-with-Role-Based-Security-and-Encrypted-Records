@@ -162,6 +162,7 @@ $sales_records_result = $conn->query("SELECT * FROM SALES WHERE IsDeleted = FALS
                     <div class="p-3 bg-purple-100 rounded-full text-xl">📊</div>
                     <div>
                         <p class="text-sm text-gray-500 dark:text-gray-400">Profit Margin</p>
+                        <p class="text-2xl font-bold text-purple-600 dark:text-gray-100"><?php echo number_format($profit_margin, 1); ?>%</p>
                     </div>
                 </div>
             </div>
