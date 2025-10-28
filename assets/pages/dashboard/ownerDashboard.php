@@ -77,21 +77,49 @@ if (empty($alert_details_text)) $alert_details_text = "No critical issues";
 
 
 // --- Production Trend ---
-$production_result_14d = $conn->query("SELECT DATE_FORMAT(Date, '%Y-%m-%d') as label, SUM(EggCount) as value FROM PRODUCTION_RECORD WHERE Date >= CURDATE() - INTERVAL 14 DAY GROUP BY Date ORDER BY Date ASC");
-$production_data_14d = [];
-if ($production_result_14d) {
-    while($row = $production_result_14d->fetch_assoc()) {
-        $production_data_14d[] = $row;
-    }
-}
+$sql_14d = "
+    WITH RECURSIVE DateRange AS (
+        SELECT CURDATE() as date
+        UNION ALL
+        SELECT date - INTERVAL 1 DAY
+        FROM DateRange
+        WHERE date > CURDATE() - INTERVAL 13 DAY
+    )
+    SELECT
+        DATE_FORMAT(dr.date, '%Y-%m-%d') as label,
+        COALESCE(SUM(pr.EggCount), 0) as value
+    FROM
+        DateRange dr
+    LEFT JOIN
+        PRODUCTION_RECORD pr ON dr.date = pr.Date
+    GROUP BY
+        dr.date
+    ORDER BY
+        dr.date ASC
+";
+$production_result_14d = $conn->query($sql_14d);
 
-$production_result_7d = $conn->query("SELECT DATE_FORMAT(Date, '%Y-%m-%d') as label, SUM(EggCount) as value FROM PRODUCTION_RECORD WHERE Date >= CURDATE() - INTERVAL 7 DAY GROUP BY Date ORDER BY Date ASC");
-$production_data_7d = [];
-if ($production_result_7d) {
-    while($row = $production_result_7d->fetch_assoc()) {
-        $production_data_7d[] = $row;
-    }
-}
+$sql_7d = "
+    WITH RECURSIVE DateRange AS (
+        SELECT CURDATE() as date
+        UNION ALL
+        SELECT date - INTERVAL 1 DAY
+        FROM DateRange
+        WHERE date > CURDATE() - INTERVAL 6 DAY
+    )
+    SELECT
+        DATE_FORMAT(dr.date, '%Y-%m-%d') as label,
+        COALESCE(SUM(pr.EggCount), 0) as value
+    FROM
+        DateRange dr
+    LEFT JOIN
+        PRODUCTION_RECORD pr ON pr.Date = dr.date
+    GROUP BY
+        dr.date
+    ORDER BY
+        dr.date ASC
+";
+$production_result_7d = $conn->query($sql_7d);
 
 // --- Inventory & Finance Details ---
 $layer_feed_result = $conn->query("SELECT Quantity FROM INVENTORY WHERE ItemName LIKE '%Layer Feed%' LIMIT 1");
