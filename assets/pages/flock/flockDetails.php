@@ -1,5 +1,3 @@
-
-@@ -1,434 +1,434 @@
 <?php
 require_once __DIR__ . '/../../../includes/auth_check.php';
 check_permission([1, 2, 3]);
@@ -255,7 +253,7 @@ if ($result && $result->num_rows > 0) {
                 </div>
 
                 <div class="flex justify-end gap-2 pt-4">
-                    <button type="button" id="cancelModalBtn" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500">Cancel</button>
+                    <button type="button" id="cancelModalBtn" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500 dark:border-gray-600">Cancel</button>
                     <button type="submit" class="px-4 py-2 rounded-lg bg-poultrix-green text-white font-semibold hover:bg-green-700">Add Flock</button>
                 </div>
             </form>
