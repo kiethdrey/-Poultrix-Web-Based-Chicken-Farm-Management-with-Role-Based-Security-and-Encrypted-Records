@@ -27,18 +27,45 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
         $stmt->close();
     }
-
-    // Handle DELETING (soft delete) a sale
-    if (isset($_POST['delete_sale'])) {
-        $stmt = $conn->prepare("UPDATE SALES SET IsDeleted = TRUE WHERE SaleID = ?");
-        $stmt->bind_param("i", $_POST['sale_id_to_delete']);
-        $stmt->execute();
-        $stmt->close();
-        header("Location: sales.php?success=delete");
-        exit();
-    }
 }
 
+// Handle EDITING a sale
+    if (isset($_POST['edit_sale'])) {
+        $sale_id = $_POST['edit_sale_id'];
+        $customer_name = $_POST['edit_customer_name'];
+        $product_type = $_POST['edit_product_type'];
+        $quantity = $_POST['edit_quantity'];
+        $amount = $_POST['edit_amount'];
+        $payment_method = $_POST['edit_payment_method'];
+        $sale_date = $_POST['edit_sale_date'];
+
+        $stmt = $conn->prepare("UPDATE SALES SET CustomerName = ?, ProductType = ?, Quantity = ?, Amount = ?, PaymentMethod = ?, SaleDate = ? WHERE SaleID = ?");
+        $stmt->bind_param("ssssdsi", $customer_name, $product_type, $quantity, $amount, $payment_method, $sale_date, $sale_id);
+        
+        if ($stmt->execute()) {
+            header("Location: sales.php?success=edit");
+            exit();
+        } else {
+            die("Error updating sale: " . $stmt->error);
+        }
+        $stmt->close();
+    }
+
+    // Handle DELETING a sale (soft delete)
+    if (isset($_POST['delete_sale'])) {
+        $sale_id = $_POST['sale_id_to_delete'];
+
+        $stmt = $conn->prepare("UPDATE SALES SET IsDeleted = TRUE WHERE SaleID = ?");
+        $stmt->bind_param("i", $sale_id);
+        
+        if ($stmt->execute()) {
+            header("Location: sales.php?success=delete");
+            exit();
+        } else {
+            die("Error deleting sale: " . $stmt->error);
+        }
+        $stmt->close();
+    }
 
 // --- DATA FETCHING ---
 $total_sales = 0;
@@ -153,13 +180,23 @@ $sales_records_result = $conn->query("SELECT * FROM SALES WHERE IsDeleted = FALS
                                     <p class="font-bold text-green-600 dark:text-green-400">₱<?php echo number_format($row["Amount"], 2); ?></p>
                                     <p class="text-xs text-gray-500 dark:text-gray-400"><?php echo htmlspecialchars($row["ProductType"]); ?> • <?php echo htmlspecialchars($row["Quantity"]); ?></p>
                                 </div>
-                                <div class="ml-4">
-                                     <button class="delete-btn text-gray-500 hover:text-red-600 dark:text-gray-400 dark:hover:text-red-400"
-                                        data-id="<?php echo $row["SaleID"]; ?>"
-                                        data-customer="<?php echo htmlspecialchars($row['CustomerName']); ?>">
-                                        🗑️
-                                    </button>
-                                </div>
+                                <div class="flex ml-4">
+                                        <button class="edit-btn text-gray-500 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400"
+                                            data-id="<?php echo $row['SaleID']; ?>"
+                                            data-date="<?php echo $row['SaleDate']; ?>"
+                                            data-customer="<?php echo htmlspecialchars($row['CustomerName']); ?>"
+                                            data-product="<?php echo htmlspecialchars($row['ProductType']); ?>"
+                                            data-quantity="<?php echo htmlspecialchars($row['Quantity']); ?>"
+                                            data-amount="<?php echo $row['Amount']; ?>"
+                                            data-payment="<?php echo htmlspecialchars($row['PaymentMethod']); ?>">
+                                            ✏️
+                                        </button>
+                                        <button class="delete-btn ml-2 text-gray-500 hover:text-red-600 dark:text-gray-400 dark:hover:text-red-400"
+                                            data-id="<?php echo $row["SaleID"]; ?>"
+                                            data-customer="<?php echo htmlspecialchars($row['CustomerName']); ?>">
+                                            🗑️
+                                        </button>
+                                  </div>
                             </div>
                         <?php endwhile; ?>
                     <?php else: ?>
@@ -244,6 +281,63 @@ $sales_records_result = $conn->query("SELECT * FROM SALES WHERE IsDeleted = FALS
         </div>
     </div>
 
+    <!-- Edit Sale Modal -->
+     <div id="editSaleModal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center hidden z-50 opacity-0 transition-opacity duration-300 ease-in-out">
+        <div id="editSaleModalPanel" class="bg-white dark:bg-gray-900 dark:border-gray-700 p-8 rounded-2xl shadow-md w-full max-w-2xl mx-auto m-4 opacity-0 scale-95 transform transition-all duration-300 ease-in-out">
+             <div class="flex justify-between items-center mb-4">
+                 <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4">Edit Sale</h2>
+                 <button class="close-modal-btn text-gray-500 hover:text-gray-800 text-3xl leading-none">&times;</button>
+             </div>
+            <form id="editForm" action="sales.php" method="POST" class="space-y-4 text-sm mt-6">
+                <input type="hidden" name="edit_sale_id" id="edit_sale_id">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="font-medium text-gray-700">Sale Date</label>
+                        <input type="date" name="edit_sale_date" id="edit_sale_date" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200" required/>
+                    </div>
+                    <div>
+                        <label class="font-medium text-gray-700">Customer Name</label>
+                        <input type="text" name="edit_customer_name" id="edit_customer_name" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200" required/>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="font-medium text-gray-700">Product Type</label>
+                        <select name="edit_product_type" id="edit_product_type" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200" required>
+                            <option value="">Select product</option>
+                            <option>Eggs</option>
+                            <option>Broiler Chicken</option>
+                            <option>Layer Hens</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="font-medium text-gray-700">Quantity</label>
+                        <input type="text" name="edit_quantity" id="edit_quantity" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200" required/>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="font-medium text-gray-700">Amount (₱)</label>
+                        <input type="number" name="edit_amount" id="edit_amount" step="0.01" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200" required/>
+                    </div>
+                    <div>
+                        <label class="font-medium text-gray-700">Payment Method</label>
+                        <select name="edit_payment_method" id="edit_payment_method" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200" required>
+                            <option value="">Select method</option>
+                            <option>Cash</option>
+                            <option>Bank Transfer</option>
+                            <option>Check</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-3 pt-4">
+                     <button type="button" class="cancel-modal-btn px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700">Cancel</button>
+                     <button type="submit" name="edit_sale" class="px-6 py-2 rounded-lg bg-poultrix-green text-white font-semibold hover:bg-green-700">Update Sale</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- Export Report Modal -->
     <div id="exportModal" class="modal fixed inset-0 bg-gray-900/40 flex items-center justify-center z-50 hidden opacity-0">
         <div class="modal-content bg-white dark:bg-gray-900 dark:border-gray-700 rounded-2xl shadow-lg w-full max-w-sm p-6 relative transform scale-95">
@@ -311,6 +405,19 @@ $sales_records_result = $conn->query("SELECT * FROM SALES WHERE IsDeleted = FALS
         // --- Initialize All Modals ---
         handleModal('addSaleModal', '#addSaleBtn');
         
+        // Edit Sale Modal
+        handleModal('editSaleModal', '.edit-btn', {
+            onOpen: (triggerBtn) => {
+                document.getElementById('edit_sale_id').value = triggerBtn.dataset.id;
+                document.getElementById('edit_sale_date').value = triggerBtn.dataset.date;
+                document.getElementById('edit_customer_name').value = triggerBtn.dataset.customer;
+                document.getElementById('edit_product_type').value = triggerBtn.dataset.product;
+                document.getElementById('edit_quantity').value = triggerBtn.dataset.quantity;
+                document.getElementById('edit_amount').value = triggerBtn.dataset.amount;
+                document.getElementById('edit_payment_method').value = triggerBtn.dataset.payment;
+            }
+        });
+
         handleModal('deleteSaleModal', '.delete-btn', {
             onOpen: (triggerBtn) => {
                 document.getElementById('sale_id_to_delete').value = triggerBtn.dataset.id;
