@@ -17,7 +17,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $farm_id = 1; // Assuming a default farm_id for now
 
         $stmt = $conn->prepare("INSERT INTO SALES (CustomerName, ProductType, Quantity, Amount, PaymentMethod, SaleDate, FarmID) VALUES (?, ?, ?, ?, ?, ?, ?)");
-        $stmt->bind_param("ssssdsi", $customer_name, $product_type, $quantity, $amount, $payment_method, $sale_date, $farm_id);
+        // types: CustomerName(s), ProductType(s), Quantity(s), Amount(d), PaymentMethod(s), SaleDate(s), FarmID(i)
+        $stmt->bind_param("sssdssi", $customer_name, $product_type, $quantity, $amount, $payment_method, $sale_date, $farm_id);
         
         if ($stmt->execute()) {
             header("Location: sales.php?success=add");
@@ -29,7 +30,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 }
 
-// Handle EDITING a sale
     if (isset($_POST['edit_sale'])) {
         $sale_id = $_POST['edit_sale_id'];
         $customer_name = $_POST['edit_customer_name'];
@@ -39,9 +39,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $payment_method = $_POST['edit_payment_method'];
         $sale_date = $_POST['edit_sale_date'];
 
-        $stmt = $conn->prepare("UPDATE SALES SET CustomerName = ?, ProductType = ?, Quantity = ?, Amount = ?, PaymentMethod = ?, SaleDate = ? WHERE FarmID = ?");
-        $stmt->bind_param("ssssdsi", $customer_name, $product_type, $quantity, $amount, $payment_method, $sale_date, $farm_id);
-        
+        // Update the correct record by SaleID and ensure bind types match the parameters:
+        // CustomerName(s), ProductType(s), Quantity(s), Amount(d), PaymentMethod(s), SaleDate(s), SaleID(i)
+        $stmt = $conn->prepare("UPDATE SALES SET CustomerName = ?, ProductType = ?, Quantity = ?, Amount = ?, PaymentMethod = ?, SaleDate = ? WHERE SaleID = ?");
+        $stmt->bind_param("sssdssi", $customer_name, $product_type, $quantity, $amount, $payment_method, $sale_date, $sale_id);        
         if ($stmt->execute()) {
             header("Location: sales.php?success=edit");
             exit();
@@ -50,6 +51,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
         $stmt->close();
     }
+    
 
     // Handle DELETING a sale (soft delete)
     if (isset($_POST['delete_sale'])) {
