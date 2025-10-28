@@ -235,28 +235,28 @@ $recent_reports_result = $conn->query($recent_reports_sql);
         </div>
     </div>
 
-    <div id="exportModal" class="fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center z-50 hidden">
-        <div class="bg-white rounded-lg shadow-xl p-6 w-full max-w-md transform transition-all duration-300 ease-in-out scale-95 dark:bg-gray-800">
-            <div class="flex justify-between items-center border-b pb-3 dark:border-gray-700">
-                <h3 class="text-xl font-semibold dark:text-gray-100">Export Report</h3>
-                <button onclick="closeExportModal()" class="text-gray-500 hover:text-gray-800 text-2xl dark:text-gray-400 dark:hover:text-gray-200">&times;</button>
-            </div>
-            <div class="mt-4">
-                <p class="text-sm text-gray-600 mb-4 dark:text-gray-300">Select the format to export the <span id="reportType" class="font-semibold dark:text-gray-100"></span> report.</p>
-                <div class="flex justify-around">
-                    <button onclick="exportReport('csv')" class="flex flex-col items-center justify-center p-4 rounded-lg hover:bg-gray-100 transition-colors dark:hover:bg-gray-700">
-                        <img src="https://img.icons8.com/color/48/000000/csv.png" alt="CSV" class="w-12 h-12">
-                        <span class="mt-2 text-sm font-medium dark:text-gray-300">CSV</span>
-                    </button>
-                    <button onclick="exportReport('excel')" class="flex flex-col items-center justify-center p-4 rounded-lg hover:bg-gray-100 transition-colors dark:hover:bg-gray-700">
-                        <img src="https://img.icons8.com/color/48/000000/ms-excel.png" alt="Excel" class="w-12 h-12">
-                        <span class="mt-2 text-sm font-medium dark:text-gray-300">Excel</span>
-                    </button>
-                    <button onclick="exportReport('pdf')" class="flex flex-col items-center justify-center p-4 rounded-lg hover:bg-gray-100 transition-colors dark:hover:bg-gray-700">
-                        <img src="httpsG://img.icons8.com/color/48/000000/pdf.png" alt="PDF" class="w-12 h-12">
-                        <span class="mt-2 text-sm font-medium dark:text-gray-300">PDF</span>
-                    </button>
+    <div id="exportModal" class="modal fixed inset-0 bg-gray-900/40 flex items-center justify-center z-50 hidden opacity-0">
+        <div class="modal-content bg-white dark:bg-gray-900 dark:border-gray-700 rounded-2xl shadow-lg w-full max-w-sm p-6 relative transform scale-95">
+            <div class="flex justify-between items-start mb-4">
+                <div>
+                    <h2 class="text-xl font-semibold text-gray-800 dark:text-gray-400">Export Report</h2>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Select the format for your report.</p>
                 </div>
+                <button onclick="closeExportModal()" class="text-gray-400 hover:text-gray-600 text-xl font-bold">&times;</button>
+            </div>
+            <div class="flex justify-around mt-6">
+                <button onclick="exportReport('csv')" class="flex flex-col items-center gap-2 text-gray-700 hover:text-poultrix-green">
+                    <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path></svg>
+                    <span>CSV</span>
+                </button>
+                <button onclick="exportReport('pdf')" class="flex flex-col items-center gap-2 text-gray-700 hover:text-poultrix-green">
+                    <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    <span>PDF</span>
+                </button>
+                <button onclick="exportReport('excel')" class="flex flex-col items-center gap-2 text-gray-700 hover:text-poultrix-green">
+                    <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2h-2m-4-4h4a2 2 0 012 2v10m-6-2H7a2 2 0 01-2-2V7a2 2 0 012-2h2"></path></svg>
+                    <span>Excel</span>
+                </button>
             </div>
         </div>
     </div>
