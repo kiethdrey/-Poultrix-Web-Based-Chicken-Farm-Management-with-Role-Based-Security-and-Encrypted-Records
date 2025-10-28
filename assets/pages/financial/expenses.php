@@ -105,19 +105,19 @@ $expense_records_result = $conn->query("SELECT * FROM EXPENSE WHERE IsDeleted = 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
                 <div class="bg-white dark:bg-gray-900 dark:border-gray-700 p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
                     <div class="p-3 bg-green-100 rounded-full text-xl">📈</div>
-                    <div><p class="text-sm text-gray-500 dark:text-gray-100">Total Sales</p><p class="text-2xl font-bold text-green-600 dark:text-gray-400">₱<?php echo number_format($total_sales, 2); ?></p></div>
+                    <div><p class="text-sm text-gray-500 dark:text-gray-400">Total Sales</p><p class="text-2xl font-bold text-green-600 dark:text-gray-100">₱<?php echo number_format($total_sales, 2); ?></p></div>
                 </div>
                 <div class="bg-white dark:bg-gray-900 dark:border-gray-700 p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
                     <div class="p-3 bg-red-100 rounded-full text-xl">💸</div>
-                    <div><p class="text-sm text-gray-500 dark:text-gray-100">Total Expenses</p><p class="text-2xl font-bold text-red-600 dark:text-gray-400">₱<?php echo number_format($total_expenses, 2); ?></p></div>
+                    <div><p class="text-sm text-gray-500 dark:text-gray-400">Total Expenses</p><p class="text-2xl font-bold text-red-600 dark:text-gray-100">₱<?php echo number_format($total_expenses, 2); ?></p></div>
                 </div>
                 <div class="bg-white dark:bg-gray-900 dark:border-gray-700 p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
                     <div class="p-3 bg-blue-100 rounded-full text-xl">💰</div>
-                    <div><p class="text-sm text-gray-500 dark:text-gray-100">Net Profit</p><p class="text-2xl font-bold text-blue-600 dark:text-gray-400">₱<?php echo number_format($net_profit, 2); ?></p></div>
+                    <div><p class="text-sm text-gray-500 dark:text-gray-400">Net Profit</p><p class="text-2xl font-bold text-blue-600 dark:text-gray-100">₱<?php echo number_format($net_profit, 2); ?></p></div>
                 </div>
                 <div class="bg-white dark:bg-gray-900 dark:border-gray-700 p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
                     <div class="p-3 bg-purple-100 rounded-full text-xl">📊</div>
-                    <div><p class="text-sm text-gray-500 dark:text-gray-100">Profit Margin</p><p class="text-2xl font-bold text-purple-600 dark:text-gray-400"><?php echo number_format($profit_margin, 1); ?>%</p></div>
+                    <div><p class="text-sm text-gray-500 dark:text-gray-400">Profit Margin</p><p class="text-2xl font-bold text-purple-600 dark:text-gray-100"><?php echo number_format($profit_margin, 1); ?>%</p></div>
                 </div>
             </div>
 
