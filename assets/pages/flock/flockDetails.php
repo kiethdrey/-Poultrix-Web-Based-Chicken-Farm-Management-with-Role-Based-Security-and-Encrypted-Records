@@ -197,7 +197,6 @@ if ($result && $result->num_rows > 0) {
         <div id="addFlockModalPanel" class="bg-white p-8 rounded-2xl shadow-md w-full max-w-2xl mx-auto m-4 opacity-0 scale-95 transform transition-all duration-300 ease-in-out dark:bg-gray-800">
             <div class="flex justify-between items-center mb-4">
                 <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Add New Flock</h2>
-                <button type="button" id="cancelModalBtn" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-5">Cancel</button>            </div>
             <p class="text-gray-500 text-sm mb-6 dark:text-gray-400">Create a new flock for your poultry farm.</p>
 
             <?php if (!empty($errors)): ?>
@@ -252,7 +251,7 @@ if ($result && $result->num_rows > 0) {
                 </div>
 
                 <div class="flex justify-end gap-2 pt-4">
-                    <button type="button" id="cancelModalBtn" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500">Cancel</button>
+                    <button type="button" id="cancelModalBtn" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500 dark:border-gray-600">Cancel</button>
                     <button type="submit" class="px-4 py-2 rounded-lg bg-poultrix-green text-white font-semibold hover:bg-green-700">Add Flock</button>
                 </div>
             </form>
