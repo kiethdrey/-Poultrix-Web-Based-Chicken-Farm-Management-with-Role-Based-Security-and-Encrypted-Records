@@ -151,7 +151,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <textarea id="notes" name="notes" placeholder="Administered to all birds in the flock..." class="w-full border border-gray-300 rounded-lg p-2.5 bg-poultrix-gray focus:ring-poultrix-green focus:border-poultrix-green text-gray-700 h-24 resize-none dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400"><?php echo htmlspecialchars($notes); ?></textarea>
                 </div>
                 <div class="flex justify-end gap-3 mt-6">
-                    <button type="button" onclick="window.location.href = 'healthRecords.php'" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700">Cancel</button>
+                    <button type="button" onclick="window.location.href = 'healthRecords.php'" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-500 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500">Cancel</button>
                     <button type="submit" class="px-6 py-2 rounded-lg bg-poultrix-green text-white font-semibold hover:bg-green-700">Add Record</button>
                 </div>
             </form>

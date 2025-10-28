@@ -96,8 +96,8 @@ $expense_records_result = $conn->query("SELECT * FROM EXPENSE WHERE IsDeleted = 
                     </div>
                 </div>
                 <nav class="flex gap-6 border-b border-gray-200">
-                    <a href="financialOverview.php" class="pb-2 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Overview</a>
-                    <a href="sales.php" class="pb-2 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Sales Records</a>
+                    <a href="financialOverview.php" class="pb-2 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Overview</a>
+                    <a href="sales.php" class="pb-2 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Sales Records</a>
                     <a href="expenses.php" class="pb-2 px-1 border-b-2 border-poultrix-green text-poultrix-green font-semibold text-sm">Expense Records</a>
                 </nav>
             </div>
@@ -105,19 +105,19 @@ $expense_records_result = $conn->query("SELECT * FROM EXPENSE WHERE IsDeleted = 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
                 <div class="bg-white dark:bg-gray-900 dark:border-gray-700 p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
                     <div class="p-3 bg-green-100 rounded-full text-xl">📈</div>
-                    <div><p class="text-sm text-gray-500 dark:text-gray-400">Total Sales</p><p class="text-2xl font-bold text-green-600 dark:text-gray-400">₱<?php echo number_format($total_sales, 2); ?></p></div>
+                    <div><p class="text-sm text-gray-500 dark:text-gray-100">Total Sales</p><p class="text-2xl font-bold text-green-600 dark:text-gray-400">₱<?php echo number_format($total_sales, 2); ?></p></div>
                 </div>
                 <div class="bg-white dark:bg-gray-900 dark:border-gray-700 p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
                     <div class="p-3 bg-red-100 rounded-full text-xl">💸</div>
-                    <div><p class="text-sm text-gray-500 dark:text-gray-400">Total Expenses</p><p class="text-2xl font-bold text-red-600 dark:text-gray-400">₱<?php echo number_format($total_expenses, 2); ?></p></div>
+                    <div><p class="text-sm text-gray-500 dark:text-gray-100">Total Expenses</p><p class="text-2xl font-bold text-red-600 dark:text-gray-400">₱<?php echo number_format($total_expenses, 2); ?></p></div>
                 </div>
                 <div class="bg-white dark:bg-gray-900 dark:border-gray-700 p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
                     <div class="p-3 bg-blue-100 rounded-full text-xl">💰</div>
-                    <div><p class="text-sm text-gray-500 dark:text-gray-400">Net Profit</p><p class="text-2xl font-bold text-blue-600 dark:text-gray-400">₱<?php echo number_format($net_profit, 2); ?></p></div>
+                    <div><p class="text-sm text-gray-500 dark:text-gray-100">Net Profit</p><p class="text-2xl font-bold text-blue-600 dark:text-gray-400">₱<?php echo number_format($net_profit, 2); ?></p></div>
                 </div>
                 <div class="bg-white dark:bg-gray-900 dark:border-gray-700 p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
                     <div class="p-3 bg-purple-100 rounded-full text-xl">📊</div>
-                    <div><p class="text-sm text-gray-500 dark:text-gray-400">Profit Margin</p><p class="text-2xl font-bold text-purple-600 dark:text-gray-400"><?php echo number_format($profit_margin, 1); ?>%</p></div>
+                    <div><p class="text-sm text-gray-500 dark:text-gray-100">Profit Margin</p><p class="text-2xl font-bold text-purple-600 dark:text-gray-400"><?php echo number_format($profit_margin, 1); ?>%</p></div>
                 </div>
             </div>
 
@@ -171,7 +171,7 @@ $expense_records_result = $conn->query("SELECT * FROM EXPENSE WHERE IsDeleted = 
                 </div>
                 <div><label class="font-medium text-gray-700">Description</label><input type="text" name="description" placeholder="e.g., Purchase of 50kg layer feed" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" required/></div>
                 <div><label class="font-medium text-gray-700">Amount (₱)</label><input type="number" name="amount" placeholder="0.00" step="0.01" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" required/></div>
-                <div class="flex justify-end gap-3 pt-4"><button type="button" class="cancel-modal-btn px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50">Cancel</button><button type="submit" name="add_expense" class="px-6 py-2 rounded-lg bg-poultrix-red text-white font-semibold hover:bg-red-700">Record Expense</button></div>
+                <div class="flex justify-end gap-3 pt-4"><button type="button" class="cancel-modal-btn px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500">Cancel</button><button type="submit" name="add_expense" class="px-6 py-2 rounded-lg bg-poultrix-red text-white font-semibold hover:bg-red-700">Record Expense</button></div>
             </form>
         </div>
     </div>
@@ -187,7 +187,7 @@ $expense_records_result = $conn->query("SELECT * FROM EXPENSE WHERE IsDeleted = 
                 </div>
                 <div><label class="font-medium text-gray-700">Description</label><input type="text" name="description" id="edit_description" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" required/></div>
                 <div><label class="font-medium text-gray-700">Amount (₱)</label><input type="number" name="amount" id="edit_amount" step="0.01" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" required/></div>
-                <div class="flex justify-end gap-3 pt-4"><button type="button" class="cancel-modal-btn px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700">Cancel</button>
+                <div class="flex justify-end gap-3 pt-4"><button type="button" class="cancel-modal-btn px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500">Cancel</button>
                 <button type="submit" name="edit_expense" class="px-6 py-2 rounded-lg bg-poultrix-green text-white font-semibold hover:bg-green-700">Update Expense</button></div>
             </form>
         </div>
@@ -198,7 +198,7 @@ $expense_records_result = $conn->query("SELECT * FROM EXPENSE WHERE IsDeleted = 
             <div class="text-center"><h2 class="text-2xl font-bold text-gray-900 dark:text-gray-400">Confirm Deletion</h2><p class="text-gray-500 mt-2">Are you sure you want to delete this expense?</p><p id="expenseToDelete" class="font-semibold text-gray-500 mt-1"></p>
                 <form action="expenses.php" method="POST" class="mt-6">
                     <input type="hidden" name="expense_id" id="expense_id_to_delete">
-                    <div class="flex justify-center gap-4"><button type="button" class="cancel-modal-btn px-6 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700">Cancel</button>
+                    <div class="flex justify-center gap-4"><button type="button" class="cancel-modal-btn px-6 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-500 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500">Cancel</button>
                     <button type="submit" name="delete_expense" class="px-6 py-2 rounded-lg bg-poultrix-red text-white font-semibold hover:bg-red-700">Yes, Delete</button></div>
                 </form>
             </div>

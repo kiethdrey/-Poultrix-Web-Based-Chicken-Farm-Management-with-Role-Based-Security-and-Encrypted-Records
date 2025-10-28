@@ -119,14 +119,14 @@ if ($expense_chart_result = $conn->query($expense_query)) {
                         <p class="text-gray-500 mt-1 dark:text-gray-400">Track sales, expenses, and financial performance</p>
                     </div>
                     <div class="flex gap-2 flex-shrink-0">
-                        <button id="exportReportBtn" class="text-sm font-semibold text-gray-700 bg-white dark:bg-gray-900 dark:border-gray-700 border border-gray-300 px-4 py-2 rounded-lg hover:bg-gray-50">⬇ Export Report</button>
+                        <button id="exportReportBtn" class="text-sm font-semibold text-gray-700 bg-white dark:bg-gray-900 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-700 border border-gray-300 px-4 py-2 rounded-lg hover:bg-gray-50">⬇ Export Report</button>
                         <button id="addTransactionBtn" class="text-sm font-semibold text-white bg-poultrix-green px-4 py-2 rounded-lg hover:bg-green-700">+ Add Transaction</button>
                     </div>
                 </div>
                 <nav class="flex gap-6 border-b border-gray-200">
                     <a href="financialOverview.php" class="pb-2 px-1 border-b-2 border-poultrix-green text-poultrix-green font-semibold text-sm">Overview</a>
-                    <a href="sales.php" class="pb-2 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Sales Records</a>
-                    <a href="expenses.php" class="pb-2 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm">Expense Records</a>
+                    <a href="sales.php" class="pb-2 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Sales Records</a>
+                    <a href="expenses.php" class="pb-2 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Expense Records</a>
                 </nav>
             </div>
 
@@ -134,28 +134,28 @@ if ($expense_chart_result = $conn->query($expense_query)) {
                 <div class="bg-white dark:bg-gray-900 dark:border-gray-700 p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
                     <div class="p-3 bg-green-100 rounded-full text-xl">📈</div>
                     <div>
-                        <p class="text-sm text-gray-500 dark:text-gray-400">Total Sales</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-100">Total Sales</p>
                         <p class="text-2xl font-bold text-green-600 dark:text-gray-400">₱<?php echo number_format($total_sales, 2); ?></p>
                     </div>
                 </div>
                 <div class="bg-white dark:bg-gray-900 dark:border-gray-700 p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
                     <div class="p-3 bg-red-100 rounded-full text-xl">💸</div>
                     <div>
-                        <p class="text-sm text-gray-500 dark:text-gray-400">Total Expenses</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-100">Total Expenses</p>
                         <p class="text-2xl font-bold text-red-600 dark:text-gray-400">₱<?php echo number_format($total_expenses, 2); ?></p>
                     </div>
                 </div>
                 <div class="bg-white dark:bg-gray-900 dark:border-gray-700 p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
                     <div class="p-3 bg-blue-100 rounded-full text-xl">💰</div>
                     <div>
-                        <p class="text-sm text-gray-500 dark:text-gray-400">Net Profit</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-100">Net Profit</p>
                         <p class="text-2xl font-bold text-blue-600 dark:text-gray-400">₱<?php echo number_format($net_profit, 2); ?></p>
                     </div>
                 </div>
                 <div class="bg-white dark:bg-gray-900 dark:border-gray-700 p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
                     <div class="p-3 bg-purple-100 rounded-full text-xl">📊</div>
                     <div>
-                        <p class="text-sm text-gray-500 dark:text-gray-400">Profit Margin</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-100">Profit Margin</p>
                         <p class="text-2xl font-bold text-purple-600 dark:text-gray-400"><?php echo number_format($profit_margin, 1); ?>%</p>
                     </div>
                 </div>
@@ -237,7 +237,7 @@ if ($expense_chart_result = $conn->query($expense_query)) {
                         </div>
                     </div>
                     <div class="flex justify-end gap-3 pt-4">
-                         <button type="button" class="cancel-btn px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50">Cancel</button>
+                         <button type="button" class="cancel-btn px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-500 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500">Cancel</button>
                          <button type="submit" class="px-6 py-2 rounded-lg bg-poultrix-green text-white font-semibold hover:bg-green-700">Record Sale</button>
                     </div>
                 </form>
@@ -269,7 +269,7 @@ if ($expense_chart_result = $conn->query($expense_query)) {
                         </div>
                     </div>
                     <div class="flex justify-end gap-3 pt-4">
-                         <button type="button" class="cancel-btn px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50">Cancel</button>
+                         <button type="button" class="cancel-btn px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500">Cancel</button>
                          <button type="submit" class="px-6 py-2 rounded-lg bg-poultrix-red text-white font-semibold hover:bg-red-700">Record Expense</button>
                     </div>
                 </form>
@@ -282,7 +282,7 @@ if ($expense_chart_result = $conn->query($expense_query)) {
         <div class="modal-content bg-white dark:bg-gray-900 dark:border-gray-700 rounded-2xl shadow-lg w-full max-w-sm p-6 relative transform scale-95">
             <div class="flex justify-between items-start mb-4">
                 <div>
-                    <h2 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-4">Export Report</h2>
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4 dark:text-gray-100">Export Report</h2>
                     <p class="text-sm text-gray-500 dark:text-gray-400">Select the type of report to export.</p>
                 </div>
                 <button onclick="closeExportReportTypeModal()" class="text-gray-400 hover:text-gray-600 text-xl font-bold">&times;</button>
