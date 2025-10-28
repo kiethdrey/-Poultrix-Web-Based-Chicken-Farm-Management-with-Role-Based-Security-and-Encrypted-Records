@@ -183,7 +183,7 @@ $sales_records_result = $conn->query("SELECT * FROM SALES WHERE IsDeleted = FALS
                                 <div class="flex ml-4">
                                         <button class="edit-btn text-gray-500 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400"
                                             data-id="<?php echo $row['SaleID']; ?>"
-                                            data-date="<?php echo $row['SaleDate']; ?>"
+                                            data-date="<?php echo date('Y-m-d', strtotime($row['SaleDate'])); ?>"
                                             data-customer="<?php echo htmlspecialchars($row['CustomerName']); ?>"
                                             data-product="<?php echo htmlspecialchars($row['ProductType']); ?>"
                                             data-quantity="<?php echo htmlspecialchars($row['Quantity']); ?>"
@@ -343,7 +343,7 @@ $sales_records_result = $conn->query("SELECT * FROM SALES WHERE IsDeleted = FALS
         <div class="modal-content bg-white dark:bg-gray-900 dark:border-gray-700 rounded-2xl shadow-lg w-full max-w-sm p-6 relative transform scale-95">
             <div class="flex justify-between items-start mb-4">
                 <div>
-                    <h2 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-4">Export Report</h2>
+                    <h2 class="text-sm font-semibold text-gray-700 bg-white dark:bg-gray-900 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-700 border border-gray-300 px-4 py-2 rounded-lg hover:bg-gray-50">Export Report</h2>
                     <p class="text-sm text-gray-500 dark:text-gray-400">Select the format for your report.</p>
                 </div>
                 <button onclick="closeExportModal()" class="text-gray-400 hover:text-gray-600 text-xl font-bold">&times;</button>
