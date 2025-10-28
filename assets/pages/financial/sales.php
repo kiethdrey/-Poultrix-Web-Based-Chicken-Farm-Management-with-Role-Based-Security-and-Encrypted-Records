@@ -123,7 +123,7 @@ $sales_records_result = $conn->query("SELECT * FROM SALES WHERE IsDeleted = FALS
                         <p class="text-gray-500 mt-1 dark:text-gray-400">Track sales, expenses, and financial performance</p>
                     </div>
                     <div class="flex gap-2">
-                        <button id="exportReportBtn" class="text-sm font-semibold text-gray-700 bg-white dark:bg-gray-900 dark:border-gray-700 border border-gray-300 px-4 py-2 rounded-lg hover:bg-gray-50">⬇ Export Report</button>
+                        <button id="exportReportBtn" class="text-sm font-semibold text-gray-700 bg-white dark:bg-gray-900 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-700 border border-gray-300 px-4 py-2 rounded-lg hover:bg-gray-50">⬇ Export Report</button>
                         <button id="addSaleBtn" class="text-sm font-semibold text-white bg-poultrix-green px-4 py-2 rounded-lg hover:bg-green-700">+ Add Sale</button>
                     </div>
                 </div>
@@ -343,7 +343,7 @@ $sales_records_result = $conn->query("SELECT * FROM SALES WHERE IsDeleted = FALS
         <div class="modal-content bg-white dark:bg-gray-900 dark:border-gray-700 rounded-2xl shadow-lg w-full max-w-sm p-6 relative transform scale-95">
             <div class="flex justify-between items-start mb-4">
                 <div>
-                    <h2 class="text-sm font-semibold text-gray-700 bg-white dark:bg-gray-900 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-700 border border-gray-300 px-4 py-2 rounded-lg hover:bg-gray-50">Export Report</h2>
+                    <h2 class="text-xl font-semibold text-gray-800 dark:text-gray-400">Export Report</h2>
                     <p class="text-sm text-gray-500 dark:text-gray-400">Select the format for your report.</p>
                 </div>
                 <button onclick="closeExportModal()" class="text-gray-400 hover:text-gray-600 text-xl font-bold">&times;</button>
