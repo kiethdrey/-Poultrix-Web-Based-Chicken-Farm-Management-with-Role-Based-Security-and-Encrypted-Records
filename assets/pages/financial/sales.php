@@ -40,7 +40,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $sale_date = $_POST['edit_sale_date'];
 
         $stmt = $conn->prepare("UPDATE SALES SET CustomerName = ?, ProductType = ?, Quantity = ?, Amount = ?, PaymentMethod = ?, SaleDate = ? WHERE SaleID = ?");
-        $stmt->bind_param("sssds si", $customer_name, $product_type, $quantity, $amount, $payment_method, $sale_date, $sale_id);
+        $stmt->bind_param("ssssdsi", $customer_name, $product_type, $quantity, $amount, $payment_method, $sale_date, $sale_id);
         
         if ($stmt->execute()) {
             header("Location: sales.php?success=edit");
