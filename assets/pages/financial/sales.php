@@ -212,27 +212,22 @@ $sales_records_result = $conn->query("SELECT * FROM SALES WHERE IsDeleted = FALS
 <div id="addSaleModal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center hidden z-50 opacity-0 transition-opacity duration-300 ease-in-out">
     <div id="addSaleModalPanel" class="bg-white dark:bg-gray-900 dark:border-gray-700 p-8 rounded-2xl shadow-md w-full max-w-2xl mx-auto m-4 opacity-0 scale-95 transform transition-all duration-300 ease-in-out">
         <div class="flex justify-between items-center mb-4">
-            {/* Added dark:text-gray-100 to heading for dark mode consistency */}
             <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Record New Sale</h2>
-            {/* Added dark mode styles to close button */}
             <button class="close-modal-btn text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-300 text-3xl leading-none">&times;</button>
         </div>
         <form action="sales.php" method="POST" class="space-y-4 text-sm mt-6">
             <div class="grid grid-cols-2 gap-4">
                 <div>
-                    {/* Added dark:text-gray-300 to label */}
                     <label class="font-medium text-gray-700 dark:text-gray-300">Sale Date</label>
                     <input type="date" name="sale_date" value="<?php echo date('Y-m-d'); ?>" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200" required/>
                 </div>
                 <div>
-                    {/* Added dark:text-gray-300 to label */}
                     <label class="font-medium text-gray-700 dark:text-gray-300">Customer Name</label>
                     <input type="text" name="customer_name" placeholder="e.g., John Doe" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" required/>
                 </div>
             </div>
             <div class="grid grid-cols-2 gap-4">
                 <div>
-                    {/* Added dark:text-gray-300 to label */}
                     <label class="font-medium text-gray-700 dark:text-gray-300">Product Type</label>
                     <select name="product_type" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200" required>
                         <option value="">Select product</option>
@@ -242,19 +237,16 @@ $sales_records_result = $conn->query("SELECT * FROM SALES WHERE IsDeleted = FALS
                     </select>
                 </div>
                 <div>
-                    {/* Added dark:text-gray-300 to label */}
                     <label class="font-medium text-gray-700 dark:text-gray-300">Quantity</label>
                     <input type="text" name="quantity" placeholder="e.g., 1000 pieces" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" required/>
                 </div>
             </div>
             <div class="grid grid-cols-2 gap-4">
                 <div>
-                    {/* Added dark:text-gray-300 to label */}
                     <label class="font-medium text-gray-700 dark:text-gray-300">Amount (₱)</label>
                     <input type="number" name="amount" placeholder="0.00" step="0.01" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" required/>
                 </div>
                 <div>
-                    {/* Added dark:text-gray-300 to label */}
                     <label class="font-medium text-gray-700 dark:text-gray-300">Payment Method</label>
                     <select name="payment_method" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200" required>
                         <option value="">Select method</option>
