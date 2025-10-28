@@ -187,7 +187,7 @@ $expense_records_result = $conn->query("SELECT * FROM EXPENSE WHERE IsDeleted = 
                 </div>
                 <div><label class="font-medium text-gray-700">Description</label><input type="text" name="description" id="edit_description" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" required/></div>
                 <div><label class="font-medium text-gray-700">Amount (₱)</label><input type="number" name="amount" id="edit_amount" step="0.01" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" required/></div>
-                <div class="flex justify-end gap-3 pt-4"><button type="button" class="cancel-modal-btn px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500">Cancel</button>
+                <div class="flex justify-end gap-3 pt-4"><button type="button" class="cancel-modal-btn px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500">Cancel</button>
                 <button type="submit" name="edit_expense" class="px-6 py-2 rounded-lg bg-poultrix-green text-white font-semibold hover:bg-green-700">Update Expense</button></div>
             </form>
         </div>
