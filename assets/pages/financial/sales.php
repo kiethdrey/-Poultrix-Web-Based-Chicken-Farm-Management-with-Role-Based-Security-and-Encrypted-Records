@@ -258,7 +258,7 @@ $sales_records_result = $conn->query("SELECT * FROM SALES WHERE IsDeleted = FALS
                 </div>
             </div>
             <div class="flex justify-end gap-3 pt-4">
-                 <button type="button" class="cancel-modal-btn px-4 py-2 rounded-lg border text-gray-700 font-medium hover:bg-gray-50 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500">Cancel</button>
+                 <button type="button" class="cancel-btn px-4 py-2 rounded-lg border text-gray-700 font-medium hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500">Cancel</button>
                  <button type="submit" name="add_sale" class="px-6 py-2 rounded-lg bg-poultrix-green text-white font-semibold hover:bg-green-700">Record Sale</button>
             </div>
         </form>
@@ -275,7 +275,7 @@ $sales_records_result = $conn->query("SELECT * FROM SALES WHERE IsDeleted = FALS
                 <form action="sales.php" method="POST" class="mt-6">
                     <input type="hidden" name="sale_id_to_delete" id="sale_id_to_delete">
                     <div class="flex justify-center gap-4">
-                        <button type="button" class="cancel-modal-btn px-6 py-2 rounded-lg border text-gray-700 font-medium hover:bg-gray-50 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500">Cancel</button>
+                        <button type="button" class="cancel-btn px-4 py-2 rounded-lg border text-gray-700 font-medium hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500">Cancel</button>
                         <button type="submit" name="delete_sale" class="px-6 py-2 rounded-lg bg-poultrix-red text-white font-semibold hover:bg-red-700">Yes, Delete</button>
                     </div>
                 </form>
@@ -333,7 +333,7 @@ $sales_records_result = $conn->query("SELECT * FROM SALES WHERE IsDeleted = FALS
                     </div>
                 </div>
                 <div class="flex justify-end gap-3 pt-4">
-                     <button type="button" class="cancel-modal-btn px-4 py-2 rounded-lg border text-gray-700 font-medium hover:bg-gray-50 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500">Cancel</button>
+                     <button type="button" class="cancel-btn px-4 py-2 rounded-lg border text-gray-700 font-medium hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500">Cancel</button>
                      <button type="submit" name="edit_sale" class="px-6 py-2 rounded-lg bg-poultrix-green text-white font-semibold hover:bg-green-700">Update Sale</button>
                 </div>
             </form>
