@@ -137,7 +137,7 @@ $expense_records_result = $conn->query("SELECT * FROM EXPENSE WHERE IsDeleted = 
                                     <p class="text-xs text-gray-500 dark:text-gray-400"><?php echo htmlspecialchars($row["Category"]); ?></p>
                                 </div>
                                 <div class="flex ml-4">
-                                    <button class="edit-btn text-gray-500 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400"
+                                    <button class="edit-btn text-gray-500 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400">
                                         data-id="<?php echo $row['ExpenseID']; ?>"
                                         data-date="<?php echo $row['Date']; ?>"
                                         data-description="<?php echo htmlspecialchars($row['Description']); ?>"
@@ -166,11 +166,11 @@ $expense_records_result = $conn->query("SELECT * FROM EXPENSE WHERE IsDeleted = 
             <div class="flex justify-between items-center mb-4"><h2 class="text-2xl font-bold text-gray-900 dark:text-gray-400">Record New Expense</h2><button class="close-modal-btn text-gray-500 hover:text-gray-800 text-3xl leading-none">&times;</button></div>
              <form action="expenses.php" method="POST" class="space-y-4 text-sm mt-6">
                 <input type="hidden" name="farm_id" value="1"> <div class="grid grid-cols-2 gap-4">
-                        <div><label class="font-medium text-gray-700">Date</label><input type="date" name="expense_date" value="<?php echo date('Y-m-d'); ?>" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" required/></div>
-                        <div><label class="font-medium text-gray-700">Category</label><select name="category" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" required><option value="">Select category</option><option>Feed</option><option>Medicine</option><option>Utilities</option><option>Labor</option><option>Maintenance</option><option>Other</option></select></div>
+                        <div><label class="font-medium text-gray-700">Date</label><input type="date" name="expense_date" value="<?php echo date('Y-m-d'); ?>" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" required/></div>
+                        <div><label class="font-medium text-gray-700">Category</label><select name="category" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200" required><option value="">Select category</option><option>Feed</option><option>Medicine</option><option>Utilities</option><option>Labor</option><option>Maintenance</option><option>Other</option></select></div>
                 </div>
-                <div><label class="font-medium text-gray-700">Description</label><input type="text" name="description" placeholder="e.g., Purchase of 50kg layer feed" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" required/></div>
-                <div><label class="font-medium text-gray-700">Amount (₱)</label><input type="number" name="amount" placeholder="0.00" step="0.01" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" required/></div>
+                <div><label class="font-medium text-gray-700">Description</label><input type="text" name="description" placeholder="e.g., Purchase of 50kg layer feed" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" required/></div>
+                <div><label class="font-medium text-gray-700">Amount (₱)</label><input type="number" name="amount" placeholder="0.00" step="0.01" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" required/></div>
                 <div class="flex justify-end gap-3 pt-4"><button type="button" class="cancel-modal-btn px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50">Cancel</button><button type="submit" name="add_expense" class="px-6 py-2 rounded-lg bg-poultrix-red text-white font-semibold hover:bg-red-700">Record Expense</button></div>
             </form>
         </div>
@@ -182,12 +182,13 @@ $expense_records_result = $conn->query("SELECT * FROM EXPENSE WHERE IsDeleted = 
             <form id="editForm" action="expenses.php" method="POST" class="space-y-4 text-sm mt-6">
                 <input type="hidden" name="expense_id" id="edit_expense_id">
                 <div class="grid grid-cols-2 gap-4">
-                    <div><label class="font-medium text-gray-700">Date</label><input type="date" name="date" id="edit_date" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" required/></div>
-                    <div><label class="font-medium text-gray-700">Category</label><select name="category" id="edit_category" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" required><option value="">Select category</option><option>Feed</option><option>Medicine</option><option>Utilities</option><option>Labor</option><option>Maintenance</option><option>Other</option></select></div>
+                    <div><label class="font-medium text-gray-700">Date</label><input type="date" name="date" id="edit_date" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" required/></div>
+                    <div><label class="font-medium text-gray-700">Category</label><select name="category" id="edit_category" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-greendark:bg-gray-700 dark:border-gray-600 dark:text-gray-200" required><option value="">Select category</option><option>Feed</option><option>Medicine</option><option>Utilities</option><option>Labor</option><option>Maintenance</option><option>Other</option></select></div>
                 </div>
-                <div><label class="font-medium text-gray-700">Description</label><input type="text" name="description" id="edit_description" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" required/></div>
-                <div><label class="font-medium text-gray-700">Amount (₱)</label><input type="number" name="amount" id="edit_amount" step="0.01" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" required/></div>
-                <div class="flex justify-end gap-3 pt-4"><button type="button" class="cancel-modal-btn px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50">Cancel</button><button type="submit" name="edit_expense" class="px-6 py-2 rounded-lg bg-poultrix-green text-white font-semibold hover:bg-green-700">Update Expense</button></div>
+                <div><label class="font-medium text-gray-700">Description</label><input type="text" name="description" id="edit_description" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" required/></div>
+                <div><label class="font-medium text-gray-700">Amount (₱)</label><input type="number" name="amount" id="edit_amount" step="0.01" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" required/></div>
+                <div class="flex justify-end gap-3 pt-4"><button type="button" class="cancel-modal-btn px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700">Cancel</button>
+                <button type="submit" name="edit_expense" class="px-6 py-2 rounded-lg bg-poultrix-green text-white font-semibold hover:bg-green-700">Update Expense</button></div>
             </form>
         </div>
     </div>
@@ -197,7 +198,8 @@ $expense_records_result = $conn->query("SELECT * FROM EXPENSE WHERE IsDeleted = 
             <div class="text-center"><h2 class="text-2xl font-bold text-gray-900 dark:text-gray-400">Confirm Deletion</h2><p class="text-gray-500 mt-2">Are you sure you want to delete this expense?</p><p id="expenseToDelete" class="font-semibold text-gray-800 mt-1"></p>
                 <form action="expenses.php" method="POST" class="mt-6">
                     <input type="hidden" name="expense_id" id="expense_id_to_delete">
-                    <div class="flex justify-center gap-4"><button type="button" class="cancel-modal-btn px-6 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50">Cancel</button><button type="submit" name="delete_expense" class="px-6 py-2 rounded-lg bg-poultrix-red text-white font-semibold hover:bg-red-700">Yes, Delete</button></div>
+                    <div class="flex justify-center gap-4"><button type="button" class="cancel-modal-btn px-6 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700">Cancel</button>
+                    <button type="submit" name="delete_expense" class="px-6 py-2 rounded-lg bg-poultrix-red text-white font-semibold hover:bg-red-700">Yes, Delete</button></div>
                 </form>
             </div>
         </div>
