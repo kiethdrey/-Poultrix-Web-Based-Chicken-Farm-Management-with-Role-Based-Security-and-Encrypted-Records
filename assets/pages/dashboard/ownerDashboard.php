@@ -76,6 +76,7 @@ if ($recent_mortality > 5) $alert_details_text .= "High mortality rate.";
 if (empty($alert_details_text)) $alert_details_text = "No critical issues";
 
 
+/// --- Production Trend ---
 // --- Production Trend ---
 $sql_14d = "
     SELECT
@@ -99,6 +100,13 @@ $sql_14d = "
 ";
 $production_result_14d = $conn->query($sql_14d);
 
+$production_data_14d = [];
+if ($production_result_14d) {
+    while ($row = $production_result_14d->fetch_assoc()) {
+        $production_data_14d[] = $row;
+    }
+}
+
 $sql_7d = "
     SELECT
         DATE_FORMAT(date_list.date, '%Y-%m-%d') as label,
@@ -118,6 +126,14 @@ $sql_7d = "
         date_list.date ASC
 ";
 $production_result_7d = $conn->query($sql_7d);
+
+// This is the block that was missing/corrupted
+$production_data_7d = [];
+if ($production_result_7d) {
+    while($row = $production_result_7d->fetch_assoc()) {
+        $production_data_7d[] = $row;
+    }
+}
 
 // --- Inventory & Finance Details ---
 $layer_feed_result = $conn->query("SELECT Quantity FROM INVENTORY WHERE ItemName LIKE '%Layer Feed%' LIMIT 1");
