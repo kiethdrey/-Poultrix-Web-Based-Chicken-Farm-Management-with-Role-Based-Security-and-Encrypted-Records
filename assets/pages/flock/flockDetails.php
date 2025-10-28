@@ -293,7 +293,7 @@ if ($result && $result->num_rows > 0) {
                 </div>
             </div>
             <div class="flex justify-end mt-6">
-                <button onclick="closeFlockDetailsModal()" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500">Close</button>
+                <button onclick="closeFlockDetailsModal()" class="cancel-btn px-4 py-2 rounded-lg border text-gray-700 font-medium hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500">Close</button>
             </div>
         </div>
     </div>
