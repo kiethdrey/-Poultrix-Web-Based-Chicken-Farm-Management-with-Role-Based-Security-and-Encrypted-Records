@@ -96,8 +96,8 @@ $expense_records_result = $conn->query("SELECT * FROM EXPENSE WHERE IsDeleted = 
                     </div>
                 </div>
                 <nav class="flex gap-6 border-b border-gray-200">
-                    <a href="financialOverview.php" class="pb-2 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Overview</a>
-                    <a href="sales.php" class="pb-2 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Sales Records</a>
+                    <a href="financialOverview.php" class="pb-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Overview</a>
+                    <a href="sales.php" class="pb-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 text-sm dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500">Sales Records</a>
                     <a href="expenses.php" class="pb-2 px-1 border-b-2 border-poultrix-green text-poultrix-green font-semibold text-sm">Expense Records</a>
                 </nav>
             </div>
