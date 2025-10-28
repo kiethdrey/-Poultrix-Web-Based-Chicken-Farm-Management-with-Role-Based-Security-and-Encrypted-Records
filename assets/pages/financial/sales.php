@@ -154,7 +154,7 @@ $sales_records_result = $conn->query("SELECT * FROM SALES WHERE IsDeleted = FALS
                                     <p class="text-xs text-gray-500 dark:text-gray-400"><?php echo htmlspecialchars($row["ProductType"]); ?> • <?php echo htmlspecialchars($row["Quantity"]); ?></p>
                                 </div>
                                 <div class="ml-4">
-                                     <button class="delete-btn text-gray-500 hover:text-red-600 dark:text-gray-400 dark:hover:text-red-400">
+                                     <button class="delete-btn text-gray-500 hover:text-red-600 dark:text-gray-400 dark:hover:text-red-400"
                                         data-id="<?php echo $row["SaleID"]; ?>"
                                         data-customer="<?php echo htmlspecialchars($row['CustomerName']); ?>">
                                         🗑️

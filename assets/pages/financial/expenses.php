@@ -195,7 +195,7 @@ $expense_records_result = $conn->query("SELECT * FROM EXPENSE WHERE IsDeleted = 
 
     <div id="deleteExpenseModal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center hidden z-50 opacity-0 transition-opacity duration-300 ease-in-out">
         <div id="deleteExpenseModalPanel" class="bg-white dark:bg-gray-900 dark:border-gray-700 p-8 rounded-2xl shadow-md w-full max-w-lg mx-auto m-4 opacity-0 scale-95 transform transition-all duration-300 ease-in-out">
-            <div class="text-center"><h2 class="text-2xl font-bold text-gray-900 dark:text-gray-400">Confirm Deletion</h2><p class="text-gray-500 mt-2">Are you sure you want to delete this expense?</p><p id="expenseToDelete" class="font-semibold text-gray-800 mt-1"></p>
+            <div class="text-center"><h2 class="text-2xl font-bold text-gray-900 dark:text-gray-400">Confirm Deletion</h2><p class="text-gray-500 mt-2">Are you sure you want to delete this expense?</p><p id="expenseToDelete" class="font-semibold text-gray-500 mt-1"></p>
                 <form action="expenses.php" method="POST" class="mt-6">
                     <input type="hidden" name="expense_id" id="expense_id_to_delete">
                     <div class="flex justify-center gap-4"><button type="button" class="cancel-modal-btn px-6 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700">Cancel</button>
