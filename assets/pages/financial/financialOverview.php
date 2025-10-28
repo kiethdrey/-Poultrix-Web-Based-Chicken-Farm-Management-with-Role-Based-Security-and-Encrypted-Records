@@ -179,104 +179,116 @@ if ($expense_chart_result = $conn->query($expense_query)) {
             </main>
     </div>
     
-    <div id="transactionModal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center hidden z-50 opacity-0 transition-opacity duration-300 ease-in-out">
-        <div id="transactionModalPanel" class="bg-white dark:bg-gray-900 dark:border-gray-700 p-8 rounded-2xl shadow-md w-full max-w-2xl mx-auto m-4 opacity-0 scale-95 transform transition-all duration-300 ease-in-out">
-            <div class="flex justify-between items-center mb-4">
-                <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4">Add Transaction</h2>
-                <button id="closeModalBtn" class="text-gray-500 hover:text-gray-800 text-3xl leading-none">&times;</button>
-            </div>
-            
-            <div class="border-b border-gray-200">
-                <nav class="flex -mb-px">
-                    <button id="saleTab" class="py-3 px-4 border-b-2 border-poultrix-green text-poultrix-green font-semibold text-sm">Record Sale</button>
-                    <button id="expenseTab" class="py-3 px-4 border-b-2 border-transparent text-gray-500 hover:text-gray-700 text-sm">Record Expense</button>
-                </nav>
-            </div>
+   <div id="transactionModal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center hidden z-50 opacity-0 transition-opacity duration-300 ease-in-out">
+    <div id="transactionModalPanel" class="bg-white dark:bg-gray-900 dark:border-gray-700 p-8 rounded-2xl shadow-md w-full max-w-2xl mx-auto m-4 opacity-0 scale-95 transform transition-all duration-300 ease-in-out">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Add Transaction</h2> {/* Updated Heading */}
+            <button id="closeModalBtn" class="text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-300 text-3xl leading-none">&times;</button> {/* Updated Close Button */}
+        </div>
 
-            <div id="saleForm" class="mt-6">
-                <form action="financialOverview.php" method="POST" class="space-y-4 text-sm">
-                    <input type="hidden" name="action" value="add_sale">
-                    
-                    <div>
-                        <label class="font-medium text-gray-700">Sale Date</label>
-                        <input type="date" name="sale_date" value="<?php echo date('Y-m-d'); ?>" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" required/>
-                    </div>
+        <div class="border-b border-gray-200 dark:border-gray-700"> {/* Added dark border */}
+            <nav class="flex -mb-px">
+               
+                <button id="saleTab" class="py-3 px-4 border-b-2 border-poultrix-green text-poultrix-green font-semibold text-sm">Record Sale</button>
+                <button id="expenseTab" class="py-3 px-4 border-b-2 border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300 dark:hover:border-gray-500 text-sm">Record Expense</button>
+            </nav>
+        </div>
 
-                    <div>
-                        <label class="font-medium text-gray-700">Customer Name</label>
-                        <input type="text" name="customer_name" placeholder="e.g., John Doe" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" required/>
-                    </div>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label class="font-medium text-gray-700">Product Type</label>
-                            <select name="product_type" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" required>
-                                <option value="">Select product</option>
-                                <option>Eggs</option>
-                                <option>Broiler Chicken</option>
-                                <option>Layer Hens</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="font-medium text-gray-700">Quantity</label>
-                            <input type="text" name="quantity" placeholder="e.g., 1000 pieces" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" required/>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label class="font-medium text-gray-700">Amount (₱)</label>
-                            <input type="number" name="amount" placeholder="0.00" step="0.01" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" required/>
-                        </div>
-                        <div>
-                            <label class="font-medium text-gray-700">Payment Method</label>
-                            <select name="payment_method" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" required>
-                                <option value="">Select method</option>
-                                <option>Cash</option>
-                                <option>Bank Transfer</option>
-                                <option>Check</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="flex justify-end gap-3 pt-4">
-                         <button type="button" class="cancel-btn px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-500 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500">Cancel</button>
-                         <button type="submit" class="px-6 py-2 rounded-lg bg-poultrix-green text-white font-semibold hover:bg-green-700">Record Sale</button>
-                    </div>
-                </form>
-            </div>
+        
+        <div id="saleForm" class="mt-6">
+            <form action="financialOverview.php" method="POST" class="space-y-4 text-sm">
+                <input type="hidden" name="action" value="add_sale">
 
-            <div id="expenseForm" class="hidden mt-6">
-                <form action="financialOverview.php" method="POST" class="space-y-4 text-sm">
-                    <input type="hidden" name="action" value="add_expense">
+                <div>
+                    <label class="font-medium text-gray-700 dark:text-gray-300">Sale Date</label>
+                    <input type="date" name="sale_date" value="<?php echo date('Y-m-d'); ?>" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" required/>
+                </div>
+
+                <div>
+                    <label class="font-medium text-gray-700 dark:text-gray-300">Customer Name</label>
+                    <input type="text" name="customer_name" placeholder="e.g., John Doe" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" required/>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
                     <div>
-                        <label class="font-medium text-gray-700">Description</label>
-                        <input type="text" name="description" placeholder="e.g., Purchase of 50kg layer feed" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" required/>
+                        <label class="font-medium text-gray-700 dark:text-gray-300">Product Type</label>
+                        <select name="product_type" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200" required>
+                            <option value="">Select product</option>
+                            <option>Eggs</option>
+                            <option>Broiler Chicken</option>
+                            <option>Layer Hens</option>
+                        </select>
                     </div>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label class="font-medium text-gray-700">Category</label>
-                            <select name="category" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" required>
-                                <option value="">Select category</option>
-                                <option>Feed</option>
-                                <option>Medicine</option>
-                                <option>Utilities</option>
-                                <option>Labor</option>
-                                <option>Maintenance</option>
-                                <option>Other</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="font-medium text-gray-700">Amount (₱)</label>
-                            <input type="number" name="amount" placeholder="0.00" step="0.01" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green" required/>
-                        </div>
+                    <div>
+                        <label class="font-medium text-gray-700 dark:text-gray-300">Quantity</label>
+                        <input type="text" name="quantity" placeholder="e.g., 1000 pieces" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" required/>
                     </div>
-                    <div class="flex justify-end gap-3 pt-4">
-                         <button type="button" class="cancel-btn px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500">Cancel</button>
-                         <button type="submit" class="px-6 py-2 rounded-lg bg-poultrix-red text-white font-semibold hover:bg-red-700">Record Expense</button>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="font-medium text-gray-700 dark:text-gray-300">Amount (₱)</label>
+                        <input type="number" name="amount" placeholder="0.00" step="0.01" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" required/>
                     </div>
-                </form>
-            </div>
+                    <div>
+                        <label class="font-medium text-gray-700 dark:text-gray-300">Payment Method</label>
+                        <select name="payment_method" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200" required>
+                            <option value="">Select method</option>
+                            <option>Cash</option>
+                            <option>Bank Transfer</option>
+                            <option>Check</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-3 pt-4">
+                     
+                     <button type="button" class="cancel-btn px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500">Cancel</button>
+                     <button type="submit" class="px-6 py-2 rounded-lg bg-poultrix-green text-white font-semibold hover:bg-green-700">Record Sale</button>
+                </div>
+            </form>
+        </div>
+
+       
+        <div id="expenseForm" class="hidden mt-6">
+            <form action="financialOverview.php" method="POST" class="space-y-4 text-sm">
+                <input type="hidden" name="action" value="add_expense">
+                 <div>
+                   
+                    <label class="font-medium text-gray-700 dark:text-gray-300">Expense Date</label> {/* Assuming you might add this later? Added styling anyway */}
+                    <input type="date" name="expense_date" value="<?php echo date('Y-m-d'); ?>" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" required/>
+                </div>
+                <div>
+                   
+                    <label class="font-medium text-gray-700 dark:text-gray-300">Description</label>
+                    <input type="text" name="description" placeholder="e.g., Purchase of 50kg layer feed" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" required/>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                       
+                        <label class="font-medium text-gray-700 dark:text-gray-300">Category</label>
+                        <select name="category" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200" required>
+                            <option value="">Select category</option>
+                            <option>Feed</option>
+                            <option>Medicine</option>
+                            <option>Utilities</option>
+                            <option>Labor</option>
+                            <option>Maintenance</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div>
+                       
+                        <label class="font-medium text-gray-700 dark:text-gray-300">Amount (₱)</label>
+                        <input type="number" name="amount" placeholder="0.00" step="0.01" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" required/>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-3 pt-4">
+                     
+                     <button type="button" class="cancel-btn px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500">Cancel</button>
+                     <button type="submit" class="px-6 py-2 rounded-lg bg-poultrix-red text-white font-semibold hover:bg-red-700">Record Expense</button>
+                </div>
+            </form>
         </div>
     </div>
-
+</div>
     <!-- Export Report Type Modal -->
     <div id="exportReportTypeModal" class="modal fixed inset-0 bg-gray-900/40 flex items-center justify-center z-50 hidden opacity-0">
         <div class="modal-content bg-white dark:bg-gray-900 dark:border-gray-700 rounded-2xl shadow-lg w-full max-w-sm p-6 relative transform scale-95">
