@@ -182,11 +182,11 @@ if ($expense_chart_result = $conn->query($expense_query)) {
    <div id="transactionModal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center hidden z-50 opacity-0 transition-opacity duration-300 ease-in-out">
     <div id="transactionModalPanel" class="bg-white dark:bg-gray-900 dark:border-gray-700 p-8 rounded-2xl shadow-md w-full max-w-2xl mx-auto m-4 opacity-0 scale-95 transform transition-all duration-300 ease-in-out">
         <div class="flex justify-between items-center mb-4">
-            <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Add Transaction</h2> {/* Updated Heading */}
-            <button id="closeModalBtn" class="text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-300 text-3xl leading-none">&times;</button> {/* Updated Close Button */}
+            <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Add Transaction</h2>
+            <button id="closeModalBtn" class="text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-300 text-3xl leading-none">&times;</button> 
         </div>
 
-        <div class="border-b border-gray-200 dark:border-gray-700"> {/* Added dark border */}
+        <div class="border-b border-gray-200 dark:border-gray-700"> 
             <nav class="flex -mb-px">
                
                 <button id="saleTab" class="py-3 px-4 border-b-2 border-poultrix-green text-poultrix-green font-semibold text-sm">Record Sale</button>
@@ -252,7 +252,7 @@ if ($expense_chart_result = $conn->query($expense_query)) {
                 <input type="hidden" name="action" value="add_expense">
                  <div>
                    
-                    <label class="font-medium text-gray-700 dark:text-gray-300">Expense Date</label> {/* Assuming you might add this later? Added styling anyway */}
+                    <label class="font-medium text-gray-700 dark:text-gray-300">Expense Date</label> 
                     <input type="date" name="expense_date" value="<?php echo date('Y-m-d'); ?>" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 focus:outline-none focus:ring-2 focus:ring-poultrix-green dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 dark:placeholder-gray-400" required/>
                 </div>
                 <div>
