@@ -1,3 +1,5 @@
+
+@@ -1,434 +1,434 @@
 <?php
 require_once __DIR__ . '/../../../includes/auth_check.php';
 check_permission([1, 2, 3]);
@@ -182,7 +184,7 @@ if ($result && $result->num_rows > 0) {
                                 </div>
                             </div>
                             <div class="border-t border-gray-200 mt-4 pt-4 flex gap-6 text-sm font-medium text-gray-600 dark:border-gray-700 dark:text-gray-400">
-                                <button type="button" onclick='openFlockDetailsModal(<?php echo json_encode($flock); ?>)' class="flex items-center gap-2 hover:text-poultrix-green">👁️ View Details</button>
+                                <button onclick='openFlockDetailsModal(<?php echo json_encode($flock); ?>)' class="flex items-center gap-2 hover:text-poultrix-green">👁️ View Details</button>
                                 <a href="dailyLogs.php?flock_id=<?php echo htmlspecialchars($flock['FlockID']); ?>" class="flex items-center gap-2 hover:text-poultrix-green">➕ Add Log Entry</a>
                                 <a href="healthRecords.php?flock_id=<?php echo htmlspecialchars($flock['FlockID']); ?>" class="flex items-center gap-2 hover:text-poultrix-green">❤️ Health Record</a>
                             </div>
@@ -197,6 +199,8 @@ if ($result && $result->num_rows > 0) {
         <div id="addFlockModalPanel" class="bg-white p-8 rounded-2xl shadow-md w-full max-w-2xl mx-auto m-4 opacity-0 scale-95 transform transition-all duration-300 ease-in-out dark:bg-gray-800">
             <div class="flex justify-between items-center mb-4">
                 <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Add New Flock</h2>
+                <button id="closeModalBtn" class="text-gray-500 hover:text-gray-800 text-3xl leading-none dark:text-gray-500 dark:hover:text-gray-300">&times;</button>
+            </div>
             <p class="text-gray-500 text-sm mb-6 dark:text-gray-400">Create a new flock for your poultry farm.</p>
 
             <?php if (!empty($errors)): ?>
@@ -251,7 +255,7 @@ if ($result && $result->num_rows > 0) {
                 </div>
 
                 <div class="flex justify-end gap-2 pt-4">
-                    <button type="button" id="cancelModalBtn" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500 dark:border-gray-600">Cancel</button>
+                    <button type="button" id="cancelModalBtn" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500">Cancel</button>
                     <button type="submit" class="px-4 py-2 rounded-lg bg-poultrix-green text-white font-semibold hover:bg-green-700">Add Flock</button>
                 </div>
             </form>
@@ -262,7 +266,8 @@ if ($result && $result->num_rows > 0) {
         <div id="flockDetailsModalPanel" class="bg-white p-8 rounded-2xl shadow-md w-full max-w-lg mx-auto m-4 opacity-0 scale-95 transform transition-all duration-300 ease-in-out dark:bg-gray-800">
             <div class="flex justify-between items-center mb-4">
                 <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100" id="detailsFlockName">Flock Details</h2>
-                <button onclick="closeFlockDetailsModal()" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500">Close</button>            </div>
+                <button onclick="closeFlockDetailsModal()" class="text-gray-500 hover:text-gray-800 text-3xl leading-none dark:text-gray-500 dark:hover:text-gray-300">&times;</button>
+            </div>
             <div class="grid grid-cols-2 gap-4 text-sm mb-4">
                 <div>
                     <p class="text-gray-500 font-medium dark:text-gray-400">Breed</p>
@@ -290,6 +295,7 @@ if ($result && $result->num_rows > 0) {
                 </div>
             </div>
             <div class="flex justify-end mt-6">
+                <button onclick="closeFlockDetailsModal()" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500">Close</button>
                 <button onclick="closeFlockDetailsModal()" class="px-4 py-2 rounded-lg border text-gray-700 font-medium hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500">Close</button>
             </div>
         </div>
