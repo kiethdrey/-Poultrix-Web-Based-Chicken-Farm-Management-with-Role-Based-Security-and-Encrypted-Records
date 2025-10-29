@@ -1,6 +1,7 @@
 <?php
 //session_start();
 require_once __DIR__ . '/../../../includes/auth_check.php';
+require_once __DIR__ . '/../../../includes/audit_service.php';
 check_permission([1, 2]);
 require_once __DIR__ . '/../../../config.php';
 
@@ -51,6 +52,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         // Commit transaction
         $conn->commit();
+        log_audit($_SESSION['user_id'], "Updated stock for item ID {$item_id}: {$operation} {$quantity}. Notes: {$notes}");
 
         header("Location: stockOverview.php");
         exit();

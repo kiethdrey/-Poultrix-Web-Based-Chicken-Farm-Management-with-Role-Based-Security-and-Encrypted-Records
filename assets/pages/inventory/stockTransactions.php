@@ -1,6 +1,7 @@
 <?php
 //session_start();
 require_once __DIR__ . '/../../../includes/auth_check.php';
+require_once __DIR__ . '/../../../includes/audit_service.php';
 check_permission([1, 2]);
 require_once __DIR__ . '/../../../config.php';
 
@@ -19,6 +20,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['add_item'])) {
     $stmt->bind_param("ssdidiss", $item_name, $category, $unit, $quantity, $min_stock, $max_stock, $supplier, $status);
 
     if ($stmt->execute()) {
+        log_audit($_SESSION['user_id'], "Added new inventory item: {$item_name} with initial quantity of {$quantity}");
         header("Location: stockTransactions.php");
         exit();
     } else {

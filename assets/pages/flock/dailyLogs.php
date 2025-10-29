@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../../../includes/auth_check.php';
+require_once __DIR__ . '/../../../includes/audit_service.php';
 check_permission([1, 2, 3]);
 
 // Initialize variables
@@ -29,7 +30,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_log'])) {
         // Insert into PRODUCTION_RECORD
         $stmt_prod = $conn->prepare("INSERT INTO PRODUCTION_RECORD (FlockID, Date, EggCount, MortalityCount) VALUES (?, ?, ?, ?)");
         $stmt_prod->bind_param('isii', $log_flock_id, $log_date, $egg_count, $mortality_count);
-        $stmt_prod->execute();
+        if($stmt_prod->execute()){
+            log_audit($_SESSION['user_id'], "Added a daily log for flock ID {$log_flock_id}: {$egg_count} eggs, {$mortality_count} mortalities.");
+        }
         $stmt_prod->close();
 
         // Insert notes into FLOCK_RECORD if provided

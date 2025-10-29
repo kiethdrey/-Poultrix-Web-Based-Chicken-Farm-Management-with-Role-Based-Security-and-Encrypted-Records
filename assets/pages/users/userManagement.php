@@ -1,6 +1,7 @@
 <?php
 ////session_start();
 require_once __DIR__ . '/../../../includes/auth_check.php';
+require_once __DIR__ . '/../../../includes/audit_service.php';
 check_permission([1]);
 require_once __DIR__ . '/../../../config.php';
 
@@ -13,7 +14,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $password_hash = password_hash($_POST['password'], PASSWORD_DEFAULT);
             $stmt = $conn->prepare("INSERT INTO USER (Name, Email, PasswordHash, RoleID) VALUES (?, ?, ?, ?)");
             $stmt->bind_param("sssi", $_POST['name'], $_POST['email'], $password_hash, $_POST['role_id']);
-            if ($stmt->execute()) { header("Location: userManagement.php?success=add"); exit(); }
+            if ($stmt->execute()) { 
+                log_audit($_SESSION['user_id'], "Added a new user: {$_POST['name']} with email {$_POST['email']} and role ID {$_POST['role_id']}");
+                header("Location: userManagement.php?success=add"); 
+                exit(); 
+            }
             else { $add_error = "Error: " . $stmt->error; }
             $stmt->close();
         } else { $add_error = "All fields are required."; }
@@ -26,7 +31,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             if (!empty($_POST['password'])) { $sql .= ", PasswordHash = ?"; $params[] = password_hash($_POST['password'], PASSWORD_DEFAULT); $types .= "s"; }
             $sql .= " WHERE UserID = ?"; $params[] = $_POST['user_id']; $types .= "i";
             $stmt = $conn->prepare($sql); $stmt->bind_param($types, ...$params);
-            if ($stmt->execute()) { header("Location: userManagement.php?success=edit"); exit(); }
+            if ($stmt->execute()) { 
+                log_audit($_SESSION['user_id'], "Edited user ID {$_POST['user_id']}: name to {$_POST['name']}, email to {$_POST['email']}, role ID to {$_POST['role_id']}");
+                header("Location: userManagement.php?success=edit"); 
+                exit(); 
+            }
             else { $edit_error = "Error: " . $stmt->error; }
             $stmt->close();
         } else { $edit_error = "Required fields missing."; }
@@ -47,7 +56,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         $stmt = $conn->prepare("UPDATE USER SET IsDeleted = ? WHERE UserID = ?");
         $stmt->bind_param("ii", $new_status, $user_id_to_toggle);
-        $stmt->execute();
+        if($stmt->execute()){
+            log_audit($_SESSION['user_id'], "Toggled status for user ID {$user_id_to_toggle} to {$new_status}");
+        }
         $stmt->close();
         header("Location: userManagement.php?success=status_change");
         exit();

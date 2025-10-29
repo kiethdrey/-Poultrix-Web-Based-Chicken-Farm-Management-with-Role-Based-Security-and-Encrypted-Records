@@ -1,6 +1,7 @@
 <?php
 //session_start();
 require_once __DIR__ . '/../../../includes/auth_check.php';
+require_once __DIR__ . '/../../../includes/audit_service.php';
 check_permission([1, 2, 3]);
 
 require_once __DIR__ . '/../../../config.php';
@@ -68,6 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // --- End Updated SQL ---
 
         if ($stmt->execute()) {
+            log_audit($_SESSION['user_id'], "Added a new health record for flock ID {$form_flock_id}: {$record_type} - {$medication}");
             // Redirect to health records page on success
             header('Location: healthRecords.php?flock_id=' . ($flock_id_filter ?: $form_flock_id) . '&success=1'); // Stay on current filter or go to new record's flock
             exit;

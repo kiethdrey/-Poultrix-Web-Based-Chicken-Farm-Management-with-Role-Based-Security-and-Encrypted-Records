@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../../../includes/auth_check.php';
+require_once __DIR__ . '/../../../includes/audit_service.php';
 check_permission([1, 2, 3]);
 
 // Initialize variables for the "Add Flock" form
@@ -43,6 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->bind_param('sssiis', $flockName, $breed, $startDate, $birdCount, $farmId, $healthStatus);
 
         if ($stmt->execute()) {
+            log_audit($_SESSION['user_id'], "Added a new flock: {$flockName} with {$birdCount} birds of breed {$breed}");
             // Redirect to the same page to show the updated list and prevent form resubmission
             header('Location: flockDetails.php?success=1');
             exit;
