@@ -59,22 +59,46 @@ switch ($reportType) {
         break;
     case 'Production':
         $sheet->setTitle('Production Report');
-        $sheet->fromArray(['Date', 'Eggs Laid', 'Mortality'], NULL, 'A1');
-        $result = $conn->query("SELECT log_date, eggs_laid, mortality_count FROM daily_logs ORDER BY log_date DESC LIMIT 30");
+        $sheet->fromArray(['Date', 'Flock ID', 'Eggs Laid', 'Mortality'], NULL, 'A1');
+        $result = $conn->query("SELECT Date, FlockID, EggCount, MortalityCount FROM PRODUCTION_RECORD ORDER BY Date DESC LIMIT 30");
         $row = 2;
         while($data = $result->fetch_assoc()){
-            $sheet->fromArray([$data['log_date'], $data['eggs_laid'], $data['mortality_count']], NULL, 'A' . $row++);
+            $sheet->fromArray([
+                $data['Date'], 
+                $data['FlockID'], 
+                $data['EggCount'], 
+                $data['MortalityCount']
+            ], NULL, 'A' . $row++);
         }
-        break;
+    break;
     case 'Health':
         $sheet->setTitle('Health Report');
         $sheet->fromArray(['Date', 'Flock', 'Health Issue', 'Treatment'], NULL, 'A1');
-        $result = $conn->query("SELECT hr.record_date, f.flock_name, hr.health_issue, hr.treatment FROM health_records hr JOIN flocks f ON hr.flock_id = f.flock_id ORDER BY hr.record_date DESC LIMIT 30");
+        $result = $conn->query("SELECT 
+                                    fr.Date, 
+                                    f.FlockName, 
+                                    fr.Condition, 
+                                    fr.Medication 
+                                FROM 
+                                    FLOCK_RECORD fr 
+                                JOIN 
+                                    FLOCK f ON fr.FlockID = f.FlockID 
+                                WHERE 
+                                    fr.RecordType = 'Health' 
+                                ORDER BY 
+                                    fr.Date DESC 
+                                LIMIT 30");
+        
         $row = 2;
         while($data = $result->fetch_assoc()){
-            $sheet->fromArray([$data['record_date'], $data['flock_name'], $data['health_issue'], $data['treatment']], NULL, 'A' . $row++);
+            $sheet->fromArray([
+                $data['Date'], 
+                $data['FlockName'], 
+                $data['Condition'], 
+                $data['Medication']
+            ], NULL, 'A' . $row++);
         }
-        break;
+    break;
     default:
         $sheet->setTitle('General Report');
         $sheet->setCellValue('A1', 'This is a general report.');
