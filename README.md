@@ -51,41 +51,35 @@ Poultrix is a web-based **Poultry Farm Management System** designed to streamlin
    git clone https://github.com/yourusername/poultrix.git
    cd poultrix
 Install Composer dependencies:
-
-bash
-Copy code
+```bash
 composer install
+```
+
 Setup environment file:
-Duplicate .env.example to .env or configure database credentials directly in config.php.
+Configure database credentials directly in config.php.
 
 Import Database:
 Create a new MySQL database and import the SQL file:
+```mysql -u root -p poultrix < database/poultrix.sql```
 
-sql
-Copy code
-mysql -u root -p poultrix < database/poultrix.sql
 Serve the App:
 Point your Apache/Nginx server to the /public folder or use PHP's built-in server:
-
-bash
-Copy code
-php -S localhost:8000 -t public
+```php -S localhost:8000 -t public```
 Access App:
 http://localhost:8000
 
 📧 Email Setup (PHPMailer)
 Configure SMTP settings in forgot-password.php:
-$mail->Host = 'smtp.example.com';
+```$mail->Host = 'smtp.example.com';
 $mail->Username = 'you@example.com';
 $mail->Password = 'yourpassword';
 $mail->SMTPSecure = 'tls';
 $mail->Port = 587;
+```
 
 📄 PDF & Spreadsheet Exports
 PDF Export: Powered by TCPDF
-
 Excel/CSV Export: Powered by PhpSpreadsheet
-
 Examples are located in the exports/ folder.
 
 👥 Contributing
