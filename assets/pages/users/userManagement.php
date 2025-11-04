@@ -71,7 +71,7 @@ if ($roles_result = $conn->query("SELECT RoleID, RoleName FROM ROLE ORDER BY Rol
 
 $users = [];
 // Fetch ALL users now, including inactive ones, to calculate stats correctly
-$sql = "SELECT u.UserID, u.Name, u.Email, u.IsDeleted, r.RoleID, r.RoleName, u.CreatedAt FROM user u JOIN role r ON u.RoleID = r.RoleID ORDER BY u.Name";
+$sql = "SELECT u.UserID, u.Name, u.Email, u.IsDeleted, r.RoleID, r.RoleName, u.CreatedAt FROM USER u JOIN ROLE r ON u.RoleID = r.RoleID ORDER BY u.Name";
 if ($result = $conn->query($sql)) { while($row = $result->fetch_assoc()) { $users[] = $row; } }
 
 // Calculate summary stats
@@ -86,6 +86,7 @@ $admin_count = count(array_filter($users, fn($user) => $user['RoleName'] == 'Adm
     <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Poultrix - User Management</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="tailwind-responsive.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
       tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { 'sans': ['Inter', 'sans-serif'] }, colors: { 'poultrix-green': '#10B981', 'poultrix-sidebar': '#F0FDF4', 'poultrix-content-bg': '#F9FAFB', 'poultrix-red': '#EF4444' } } } }

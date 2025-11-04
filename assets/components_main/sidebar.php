@@ -65,7 +65,11 @@ $medicine_units = ($medicine_result && $medicine_result->num_rows > 0) ? $medici
                 <span class="font-bold text-blue-600 bg-blue-100 px-2 py-0.5 rounded-md dark:bg-blue-200 dark:text-blue-900"><?php echo number_format($medicine_units, 0); ?> u</span>
             </div>
         </div>
-        <a href="<?php echo BASE_URL; ?>/assets/pages/auth/logout.php" id="logout-btn-sidebar" class="w-full mt-4 flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-red-600 bg-red-50 rounded-lg hover:bg-red-100 transition-colors dark:text-red-400 dark:bg-gray-800 dark:hover:bg-gray-700"><span class_live_edit="text-base">[➜</span> Logout</a>
+        <a href="<?php echo BASE_URL; ?>/assets/pages/auth/logout.php" 
+        id="logout-btn-sidebar" 
+        class="w-full mt-4 flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-red-600 bg-red-50 rounded-lg hover:bg-red-100 transition-colors dark:text-red-400 dark:bg-gray-800 dark:hover:bg-gray-700">
+        <span class="text-base">[➜</span> Logout
+        </a>
     </div>
 </div>
 <script src="<?php echo BASE_URL; ?>/assets/js/components/sessionTimeout.js"></script>

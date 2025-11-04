@@ -124,6 +124,7 @@ foreach ($inventory_items as $item) {
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="tailwind-responsive.css" rel="stylesheet">
     
     <script>
       tailwind.config = {

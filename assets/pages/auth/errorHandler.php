@@ -11,6 +11,7 @@ require_once __DIR__ . '/../../../config.php';
     
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="tailwind-responsive.css" rel="stylesheet">
     
     <!-- Custom brand colors -->
     <script>

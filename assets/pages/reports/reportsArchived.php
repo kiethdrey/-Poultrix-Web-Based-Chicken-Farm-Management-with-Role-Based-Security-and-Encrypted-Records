@@ -12,15 +12,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['restore_record'])) {
 
     switch ($record_type) {
         case 'Sale':
-            $table_name = 'sales';
+            $table_name = 'SALES';
             $id_column = 'SaleID';
             break;
         case 'Expense':
-            $table_name = 'expense';
+            $table_name = 'EXPENSE';
             $id_column = 'ExpenseID';
             break;
         case 'Production':
-            $table_name = 'production_record';
+            $table_name = 'PRODUCTION_RECORD';
             $id_column = 'ProductionID';
             break;
     }
@@ -38,11 +38,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['restore_record'])) {
 
 // Archived Data
 $archived_sql = "
-    (SELECT 'Sale' as type, SaleID as id, SaleDate as date, CONCAT('Sale to ', CustomerName) as description, Amount FROM sales WHERE IsDeleted = 1)
+    (SELECT 'Sale' as type, SaleID as id, SaleDate as date, CONCAT('Sale to ', CustomerName) as description, Amount FROM SALES WHERE IsDeleted = 1)
     UNION ALL
-    (SELECT 'Expense' as type, ExpenseID as id, `Date` as date, Description as description, Amount FROM expense WHERE IsDeleted = 1)
+    (SELECT 'Expense' as type, ExpenseID as id, `Date` as date, Description as description, Amount FROM EXPENSE WHERE IsDeleted = 1)
     UNION ALL
-    (SELECT 'Production' as type, ProductionID as id, `Date` as date, CONCAT(EggCount, ' eggs, ', MortalityCount, ' mortality') as description, NULL as Amount FROM production_record WHERE IsDeleted = 1)
+    (SELECT 'Production' as type, ProductionID as id, `Date` as date, CONCAT(EggCount, ' eggs, ', MortalityCount, ' mortality') as description, NULL as Amount FROM PRODUCTION_RECORD WHERE IsDeleted = 1)
     ORDER BY date DESC";
 
 $archived_result = $conn->query($archived_sql);
@@ -57,6 +57,7 @@ $archived_count = $archived_result->num_rows;
     <title>Poultrix - Reports & Analytics</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="tailwind-responsive.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <script>
@@ -170,7 +171,7 @@ $archived_count = $archived_result->num_rows;
                         <span class="mt-2 text-sm font-medium dark:text-gray-300">Excel</span>
                     </button>
                     <button onclick="exportReport('pdf')" class="flex flex-col items-center justify-center p-4 rounded-lg hover:bg-gray-100 transition-colors dark:hover:bg-gray-700">
-                        <img src="httpsG://img.icons8.com/color/48/000000/pdf.png" alt="PDF" class="w-12 h-12">
+                        <img src="https://img.icons8.com/color/48/000000/pdf.png" alt="PDF" class="w-12 h-12">
                         <span class="mt-2 text-sm font-medium dark:text-gray-300">PDF</span>
                     </button>
                 </div>

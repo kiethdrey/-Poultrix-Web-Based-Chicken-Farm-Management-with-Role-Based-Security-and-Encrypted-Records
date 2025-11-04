@@ -59,46 +59,51 @@ switch ($reportType) {
         break;
     case 'Production':
         $sheet->setTitle('Production Report');
-        $sheet->fromArray(['Date', 'Flock ID', 'Eggs Laid', 'Mortality'], NULL, 'A1');
-        $result = $conn->query("SELECT Date, FlockID, EggCount, MortalityCount FROM PRODUCTION_RECORD ORDER BY Date DESC LIMIT 30");
+        $sheet->fromArray(['Date', 'Eggs Laid', 'Mortality'], NULL, 'A1');
+
+        // Query from production_record table
+        $result = $conn->query("
+            SELECT CreatedAt, EggCount, MortalityCount
+            FROM PRODUCTION_RECORD
+            ORDER BY CreatedAt DESC
+            LIMIT 30
+        ");
+
         $row = 2;
-        while($data = $result->fetch_assoc()){
+        while ($data = $result->fetch_assoc()) {
             $sheet->fromArray([
-                $data['Date'], 
-                $data['FlockID'], 
-                $data['EggCount'], 
+                date('Y-m-d', strtotime($data['CreatedAt'])),
+                $data['EggCount'],
                 $data['MortalityCount']
             ], NULL, 'A' . $row++);
-        }
-    break;
+    }
+        break;
     case 'Health':
         $sheet->setTitle('Health Report');
-        $sheet->fromArray(['Date', 'Flock', 'Health Issue', 'Treatment'], NULL, 'A1');
-        $result = $conn->query("SELECT 
-                                    fr.Date, 
-                                    f.FlockName, 
-                                    fr.Condition, 
-                                    fr.Medication 
-                                FROM 
-                                    FLOCK_RECORD fr 
-                                JOIN 
-                                    FLOCK f ON fr.FlockID = f.FlockID 
-                                WHERE 
-                                    fr.RecordType = 'Health' 
-                                ORDER BY 
-                                    fr.Date DESC 
-                                LIMIT 30");
-        
+        $sheet->fromArray(['Created At', 'Flock Name', 'Health Issue (Condition)', 'Treatment (Medication)', 'Notes'], NULL, 'A1');
+
+        // Query all flock records with health-related info, joined with flock table
+        $result = $conn->query("
+            SELECT fr.CreatedAt, f.FlockName, fr.Condition, fr.Medication, fr.Notes
+            FROM FLOCK_RECORD fr
+            JOIN FLOCK f ON fr.FlockID = f.FlockID
+            WHERE (fr.Condition IS NOT NULL OR fr.Medication IS NOT NULL)
+            AND fr.IsDeleted = 0
+            ORDER BY fr.CreatedAt DESC
+            LIMIT 30
+        ");
+
         $row = 2;
-        while($data = $result->fetch_assoc()){
+        while ($data = $result->fetch_assoc()) {
             $sheet->fromArray([
-                $data['Date'], 
-                $data['FlockName'], 
-                $data['Condition'], 
-                $data['Medication']
+                date('Y-m-d H:i:s', strtotime($data['CreatedAt'])),
+                $data['FlockName'],
+                $data['Condition'] ?? 'N/A',
+                $data['Medication'] ?? 'N/A',
+                $data['Notes'] ?? 'N/A'
             ], NULL, 'A' . $row++);
         }
-    break;
+        break;
     default:
         $sheet->setTitle('General Report');
         $sheet->setCellValue('A1', 'This is a general report.');

@@ -8,7 +8,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = $_POST['email'];
     $password = $_POST['password'];
 
-    $sql = "SELECT UserID, Name, PasswordHash, RoleID, IsDeleted FROM user WHERE Email = ?";
+    $sql = "SELECT UserID, Name, PasswordHash, RoleID, IsDeleted FROM USER WHERE Email = ?";
     $stmt = $conn->prepare($sql);
     $stmt->bind_param("s", $email);
     $stmt->execute();
@@ -44,6 +44,7 @@ $conn->close();
     <title>Poultrix - Login</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="tailwind-responsive.css" rel="stylesheet">
     
     <script>
       tailwind.config = {

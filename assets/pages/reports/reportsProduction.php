@@ -9,7 +9,7 @@ $prod_sql = "SELECT
     SUM(EggCount) as total_eggs, 
     AVG(EggCount) as daily_avg, 
     SUM(MortalityCount) as total_mortality 
-    FROM production_record WHERE IsDeleted = 0 AND Date >= CURDATE() - INTERVAL 30 DAY";
+    FROM PRODUCTION_RECORD WHERE IsDeleted = 0 AND Date >= CURDATE() - INTERVAL 30 DAY";
 $prod_result = $conn->query($prod_sql);
 $production_data = $prod_result->fetch_assoc();
 
@@ -19,7 +19,7 @@ $production_rate = 89.2; // Placeholder
 $feed_conversion = 2.1; // Placeholder
 
 // Production Trends Data (last 30 days)
-$trends_sql = "SELECT Date, SUM(EggCount) as eggs, SUM(MortalityCount) as mortality FROM production_record WHERE IsDeleted = 0 AND Date >= CURDATE() - INTERVAL 30 DAY GROUP BY Date ORDER BY Date ASC";
+$trends_sql = "SELECT Date, SUM(EggCount) as eggs, SUM(MortalityCount) as mortality FROM PRODUCTION_RECORD WHERE IsDeleted = 0 AND Date >= CURDATE() - INTERVAL 30 DAY GROUP BY Date ORDER BY Date ASC";
 $trends_result = $conn->query($trends_sql);
 $dates = [];
 $egg_counts = [];
@@ -40,6 +40,7 @@ while($row = $trends_result->fetch_assoc()) {
     
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="tailwind-responsive.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <script>
@@ -151,7 +152,7 @@ while($row = $trends_result->fetch_assoc()) {
                         <span class="mt-2 text-sm font-medium dark:text-gray-300">Excel</span>
                     </button>
                     <button onclick="exportReport('pdf')" class="flex flex-col items-center justify-center p-4 rounded-lg hover:bg-gray-100 transition-colors dark:hover:bg-gray-700">
-                        <img src="httpsG://img.icons8.com/color/48/000000/pdf.png" alt="PDF" class="w-12 h-12">
+                        <img src="https://img.icons8.com/color/48/000000/pdf.png" alt="PDF" class="w-12 h-12">
                         <span class="mt-2 text-sm font-medium dark:text-gray-300">PDF</span>
                     </button>
                 </div>

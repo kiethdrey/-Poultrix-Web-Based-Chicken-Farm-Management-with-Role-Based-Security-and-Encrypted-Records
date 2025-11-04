@@ -70,6 +70,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   <title>Update Stock</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
+  <link href="tailwind-responsive.css" rel="stylesheet">
   <script>
       tailwind.config = {
           darkMode: 'class'

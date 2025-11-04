@@ -12,12 +12,12 @@ require_once __DIR__ . '/../../../config.php';
 
 // --- Health Data SQL (Corrected for Total Treatments) ---
 $health_sql = "SELECT
-    (SELECT COUNT(*) FROM flock WHERE HealthStatus = 'Good' AND IsDeleted = 0) as healthy_flocks,
-    (SELECT COUNT(*) FROM flock WHERE IsDeleted = 0) as total_flocks,
-    (SELECT COUNT(*) FROM flock_record WHERE RecordType = 'Medication' AND IsDeleted = 0) as total_treatments,
-    (SELECT COUNT(*) FROM flock_record WHERE RecordType = 'Vaccination' AND IsDeleted = 0) as total_vaccinations,
-    (SELECT SUM(MortalityCount) FROM production_record WHERE IsDeleted = 0 AND Date >= CURDATE() - INTERVAL 30 DAY) as total_mortality,
-    (SELECT SUM(Quantity) FROM flock WHERE IsDeleted = 0) as total_birds
+    (SELECT COUNT(*) FROM FLOCK WHERE HealthStatus = 'Good' AND IsDeleted = 0) as healthy_flocks,
+    (SELECT COUNT(*) FROM FLOCK WHERE IsDeleted = 0) as total_flocks,
+    (SELECT COUNT(*) FROM FLOCK_RECORD WHERE RecordType = 'Medication' AND IsDeleted = 0) as total_treatments,
+    (SELECT COUNT(*) FROM FLOCK_RECORD WHERE RecordType = 'Vaccination' AND IsDeleted = 0) as total_vaccinations,
+    (SELECT SUM(MortalityCount) FROM PRODUCTION_RECORD WHERE IsDeleted = 0 AND Date >= CURDATE() - INTERVAL 30 DAY) as total_mortality,
+    (SELECT SUM(Quantity) FROM FLOCK WHERE IsDeleted = 0) as total_birds
     ";
 $health_result = $conn->query($health_sql);
 $health_data = $health_result->fetch_assoc();
@@ -28,7 +28,7 @@ $mortality_rate = ($health_data['total_birds'] > 0) ? (($health_data['total_mort
 $trends_sql = "SELECT Date,
     SUM(CASE WHEN RecordType = 'Vaccination' THEN 1 ELSE 0 END) as vaccinations,
     SUM(CASE WHEN RecordType = 'Medication' THEN 1 ELSE 0 END) as medications
-    FROM flock_record
+    FROM FLOCK_RECORD
     WHERE IsDeleted = 0 AND Date >= CURDATE() - INTERVAL 1 YEAR -- Changed from 30 DAY
     GROUP BY Date ORDER BY Date ASC";
 $trends_result = $conn->query($trends_sql);
@@ -53,6 +53,7 @@ if ($trends_result) {
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="tailwind-responsive.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <script>
@@ -158,7 +159,7 @@ if ($trends_result) {
                         <span class="mt-2 text-sm font-medium dark:text-gray-300">Excel</span>
                     </button>
                     <button onclick="exportReport('pdf')" class="flex flex-col items-center justify-center p-4 rounded-lg hover:bg-gray-100 transition-colors dark:hover:bg-gray-700">
-                        <img src="httpsG://img.icons8.com/color/48/000000/pdf.png" alt="PDF" class="w-12 h-12">
+                        <img src="https://img.icons8.com/color/48/000000/pdf.png" alt="PDF" class="w-12 h-12">
                         <span class="mt-2 text-sm font-medium dark:text-gray-300">PDF</span>
                     </button>
                 </div>

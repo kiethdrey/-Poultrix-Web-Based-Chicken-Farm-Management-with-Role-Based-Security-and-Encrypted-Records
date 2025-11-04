@@ -5,9 +5,10 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Updated paths for PHP components
     const componentPaths = {
-        sidebar: '/Poultrix/assets/components_main/sidebar.php',
-        navbar: '/Poultrix/assets/components_main/header.php', // renamed for clarity
+        sidebar: '/assets/components_main/sidebar.php',
+        navbar: '/assets/components_main/header.php',
     };
+
 
     async function loadComponent(url, placeholder) {
         try {
@@ -91,21 +92,19 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function handleLogout() {
-        // Using event delegation on the document ensures buttons are found even if loaded late
-        document.body.addEventListener('click', (event) => {
-            // Find if the clicked element or its parent is a logout button
-            const logoutButton = event.target.closest('#logout-btn-sidebar, #logout-btn-navbar');
-            
-            if (logoutButton) {
-                event.preventDefault(); // Stop the link from navigating immediately
-                console.log("Logging out...");
-                sessionStorage.clear();
-                localStorage.clear();
-                // Redirect to the actual logout script
-                window.location.href = "/Poultrix/assets/pages/auth/logout.php";
-            }
-        });
-    }
+    document.body.addEventListener('click', (event) => {
+        const logoutButton = event.target.closest('#logout-btn-sidebar, #logout-btn-navbar');
+        
+        if (logoutButton) {
+            event.preventDefault();
+            console.log("Logging out...");
+            sessionStorage.clear();
+            localStorage.clear();
+            window.location.href = "/assets/pages/auth/logout.php";
+        }
+    });
+}
+
 
 function handleThemeToggle() {
         const themeToggleBtn = document.getElementById('theme-toggle-btn');

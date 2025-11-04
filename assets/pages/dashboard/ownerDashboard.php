@@ -1,4 +1,10 @@
 <?php
+
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
+
 //session_start();
 require_once __DIR__ . '/../../../includes/auth_check.php';
 check_permission([1, 2, 3, 4]);
@@ -27,12 +33,12 @@ $low_stock_alert_text = $low_stock_items > 0 ? "<span class='text-red-500'>{$low
 
 // --- Financial Overview & Inventory & Finance ---
 // Calculate current month's revenue
-$monthly_revenue_result = $conn->query("SELECT SUM(Amount) as total_revenue FROM sales WHERE IsDeleted = 0 AND MONTH(SaleDate) = MONTH(CURRENT_DATE()) AND YEAR(SaleDate) = YEAR(CURRENT_DATE())");
+$monthly_revenue_result = $conn->query("SELECT SUM(Amount) as total_revenue FROM SALES WHERE IsDeleted = 0 AND MONTH(SaleDate) = MONTH(CURRENT_DATE()) AND YEAR(SaleDate) = YEAR(CURRENT_DATE())");
 $monthly_revenue = ($monthly_revenue_result && $monthly_revenue_result->num_rows > 0) ? $monthly_revenue_result->fetch_assoc()['total_revenue'] : 0;
 $monthly_revenue = $monthly_revenue ?: 0;
 
 // Calculate previous month's revenue
-$prev_month_revenue_result = $conn->query("SELECT SUM(Amount) as total_revenue FROM sales WHERE IsDeleted = 0 AND MONTH(SaleDate) = MONTH(CURRENT_DATE() - INTERVAL 1 MONTH) AND YEAR(SaleDate) = YEAR(CURRENT_DATE() - INTERVAL 1 MONTH)");
+$prev_month_revenue_result = $conn->query("SELECT SUM(Amount) as total_revenue FROM SALES WHERE IsDeleted = 0 AND MONTH(SaleDate) = MONTH(CURRENT_DATE() - INTERVAL 1 MONTH) AND YEAR(SaleDate) = YEAR(CURRENT_DATE() - INTERVAL 1 MONTH)");
 $prev_month_revenue = ($prev_month_revenue_result && $prev_month_revenue_result->num_rows > 0) ? $prev_month_revenue_result->fetch_assoc()['total_revenue'] : 0;
 $prev_month_revenue = $prev_month_revenue ?: 0;
 
@@ -152,6 +158,7 @@ $medicine_units = ($medicine_result && $medicine_result->num_rows > 0) ? $medici
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="tailwind-responsive.css" rel="stylesheet">
 
     <script>
       tailwind.config = {

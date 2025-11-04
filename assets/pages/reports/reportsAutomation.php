@@ -9,9 +9,10 @@ require_once __DIR__ . '/../../../config.php';
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Poultrix - Reports & Analytics (Automation)</title>
+    <title>Poultrix - Reports & Analytics</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="tailwind-responsive.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <script>
@@ -37,7 +38,7 @@ require_once __DIR__ . '/../../../config.php';
 <body class="bg-poultrix-content-bg text-gray-800 font-sans flex antialiased dark:bg-gray-800 dark:text-gray-200">
     <?php require_once __DIR__ . '/../../components_main/sidebar.php'; ?>
     
-    <div id="main-content" class="flex-1 flex flex-col h-screen">
+    <div id="main-content" class="flex-1 flex flex-col h-screen ml-64 transition-all duration-300 ease-in-out">
         <?php require_once __DIR__ . '/../../components_main/navbar.php'; ?>
         
         <main class="flex-1 p-6 overflow-y-auto">
@@ -219,6 +220,6 @@ require_once __DIR__ . '/../../../config.php';
             </div>
         </main>
     </div>
-    <script src="/Poultrix/assets/main_js/app.js"></script>
+    <script src="/assets/main_js/app.js"></script>
 </body>
 </html>

@@ -12,7 +12,7 @@ $error_message = null;
 $success_message = isset($_GET['message']) ? $_GET['message'] : null; // Get success message if redirected
 
 // Fetch user data
-$sql = "SELECT u.Name, u.Email, u.Gender, u.Address, r.RoleName, u.CreatedAt FROM user u JOIN role r ON u.RoleID = r.RoleID WHERE u.UserID = ?";
+$sql = "SELECT u.Name, u.Email, u.Gender, u.Address, r.RoleName, u.CreatedAt FROM USER u JOIN ROLE r ON u.RoleID = r.RoleID WHERE u.UserID = ?";
 $stmt = $conn->prepare($sql);
 if ($stmt) {
     $stmt->bind_param("i", $user_id);
@@ -35,7 +35,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['update_profile'])) {
     if (empty($name)) {
         $error_message = "Full Name cannot be empty.";
     } else {
-        $update_sql = "UPDATE user SET Name = ?, Address = ?, Gender = ? WHERE UserID = ?";
+        $update_sql = "UPDATE USER SET Name = ?, Address = ?, Gender = ? WHERE UserID = ?";
         $update_stmt = $conn->prepare($update_sql);
         if ($update_stmt) {
             $update_stmt->bind_param("sssi", $name, $address, $gender, $user_id);
@@ -66,6 +66,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['update_profile'])) {
     <title>Poultrix - My Profile</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="tailwind-responsive.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <script>

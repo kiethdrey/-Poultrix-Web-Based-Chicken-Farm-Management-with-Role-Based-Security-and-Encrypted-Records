@@ -15,15 +15,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['delete_record'])) {
     // Determine table and ID column from the 'type'
     switch ($record_type) {
         case 'Production':
-            $table_name = 'production_record';
+            $table_name = 'PRODUCTION_RECORD';
             $id_column = 'ProductionID';
             break;
         case 'Financial':
-            $table_name = 'sales';
+            $table_name = 'SALES';
             $id_column = 'SaleID';
             break;
         case 'Health':
-            $table_name = 'flock_record';
+            $table_name = 'FLOCK_RECORD';
             $id_column = 'RecordID';
             break;
     }
@@ -45,35 +45,35 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['delete_record'])) {
 
 // --- Production Data ---
 $prod_sql = "SELECT 
-    (SELECT SUM(EggCount) FROM production_record WHERE IsDeleted = 0) as total_eggs, 
-    (SELECT SUM(MortalityCount) FROM production_record WHERE IsDeleted = 0) as total_mortality, 
-    (SELECT MAX(Date) FROM production_record WHERE IsDeleted = 0) as last_production_date";
+    (SELECT SUM(EggCount) FROM PRODUCTION_RECORD WHERE IsDeleted = 0) as total_eggs, 
+    (SELECT SUM(MortalityCount) FROM PRODUCTION_RECORD WHERE IsDeleted = 0) as total_mortality, 
+    (SELECT MAX(Date) FROM PRODUCTION_RECORD WHERE IsDeleted = 0) as last_production_date";
 $prod_result = $conn->query($prod_sql);
 $production_data = $prod_result->fetch_assoc();
 
 // --- Financial Data ---
 $fin_sql = "SELECT 
-    (SELECT SUM(Amount) FROM sales WHERE IsDeleted = 0) as total_sales, 
-    (SELECT SUM(Amount) FROM expense WHERE IsDeleted = 0) as total_expenses,
-    (SELECT MAX(SaleDate) FROM sales WHERE IsDeleted = 0) as last_financial_date";
+    (SELECT SUM(Amount) FROM SALES WHERE IsDeleted = 0) as total_sales, 
+    (SELECT SUM(Amount) FROM EXPENSE WHERE IsDeleted = 0) as total_expenses,
+    (SELECT MAX(SaleDate) FROM SALES WHERE IsDeleted = 0) as last_financial_date";
 $fin_result = $conn->query($fin_sql);
 $financial_data = $fin_result->fetch_assoc();
 
 // --- Health Data ---
 $health_sql = "SELECT 
-    (SELECT COUNT(*) FROM flock_record WHERE RecordType = 'Vaccination' AND IsDeleted = 0) as total_vaccinations, 
-    (SELECT COUNT(*) FROM flock_record WHERE RecordType = 'Medication' AND IsDeleted = 0) as total_medications,
-    (SELECT MAX(Date) FROM flock_record WHERE RecordType IN ('Vaccination', 'Medication') AND IsDeleted = 0) as last_health_date";
+    (SELECT COUNT(*) FROM FLOCK_RECORD WHERE RecordType = 'Vaccination' AND IsDeleted = 0) as total_vaccinations, 
+    (SELECT COUNT(*) FROM FLOCK_RECORD WHERE RecordType = 'Medication' AND IsDeleted = 0) as total_medications,
+    (SELECT MAX(Date) FROM FLOCK_RECORD WHERE RecordType IN ('Vaccination', 'Medication') AND IsDeleted = 0) as last_health_date";
 $health_result = $conn->query($health_sql);
 $health_data = $health_result->fetch_assoc();
 
 // --- Recent Reports Data (MODIFIED SQL to include ID) ---
 $recent_reports_sql = "
-    (SELECT 'Production' as type, ProductionID as id, `Date` as date, CONCAT(EggCount, ' eggs laid') as description FROM production_record WHERE IsDeleted = 0 ORDER BY `Date` DESC LIMIT 2)
+    (SELECT 'Production' as type, ProductionID as id, `Date` as date, CONCAT(EggCount, ' eggs laid') as description FROM PRODUCTION_RECORD WHERE IsDeleted = 0 ORDER BY `Date` DESC LIMIT 2)
     UNION ALL
-    (SELECT 'Financial' as type, SaleID as id, SaleDate as date, CONCAT('Sale to ', CustomerName) as description FROM sales WHERE IsDeleted = 0 ORDER BY SaleDate DESC LIMIT 2)
+    (SELECT 'Financial' as type, SaleID as id, SaleDate as date, CONCAT('Sale to ', CustomerName) as description FROM SALES WHERE IsDeleted = 0 ORDER BY SaleDate DESC LIMIT 2)
     UNION ALL
-    (SELECT 'Health' as type, RecordID as id, `Date` as date, CONCAT(RecordType, ': ', Medication) as description FROM flock_record WHERE RecordType IN ('Vaccination', 'Medication') AND IsDeleted = 0 ORDER BY `Date` DESC LIMIT 2)
+    (SELECT 'Health' as type, RecordID as id, `Date` as date, CONCAT(RecordType, ': ', Medication) as description FROM FLOCK_RECORD WHERE RecordType IN ('Vaccination', 'Medication') AND IsDeleted = 0 ORDER BY `Date` DESC LIMIT 2)
     ORDER BY date DESC LIMIT 5";
 $recent_reports_result = $conn->query($recent_reports_sql);
 
@@ -86,6 +86,7 @@ $recent_reports_result = $conn->query($recent_reports_sql);
     <title>Poultrix - Reports & Analytics</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="tailwind-responsive.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <script>
@@ -253,7 +254,7 @@ $recent_reports_result = $conn->query($recent_reports_sql);
                         <span class="mt-2 text-sm font-medium dark:text-gray-300">Excel</span>
                     </button>
                     <button onclick="exportReport('pdf')" class="flex flex-col items-center justify-center p-4 rounded-lg hover:bg-gray-100 transition-colors dark:hover:bg-gray-700">
-                        <img src="httpsG://img.icons8.com/color/48/000000/pdf.png" alt="PDF" class="w-12 h-12">
+                        <img src="https://img.icons8.com/color/48/000000/pdf.png" alt="PDF" class="w-12 h-12">
                         <span class="mt-2 text-sm font-medium dark:text-gray-300">PDF</span>
                     </button>
                 </div>

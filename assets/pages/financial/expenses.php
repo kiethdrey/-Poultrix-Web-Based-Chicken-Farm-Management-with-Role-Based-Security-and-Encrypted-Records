@@ -65,6 +65,7 @@ $expense_records_result = $conn->query("SELECT * FROM EXPENSE WHERE IsDeleted = 
     <title>Poultrix - Expense Records</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="tailwind-responsive.css" rel="stylesheet">
     <script>
       tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { 'sans': ['Inter', 'sans-serif'] }, colors: { 'poultrix-green': '#10B981', 'poultrix-red': '#EF4444', 'poultrix-sidebar': '#F0FDF4', 'poultrix-content-bg': '#F9FAFB' } } } }
     </script>
@@ -241,7 +242,7 @@ $expense_records_result = $conn->query("SELECT * FROM EXPENSE WHERE IsDeleted = 
             const modal = document.getElementById(modalId);
             if (!modal) return;
             const modalPanel = modal.querySelector('div[id$="Panel"], .modal-content');
-            const closeBtns = modal.querySelectorAll('.close-modal-btn, .cancel-modal-btn');
+            const closeBtns = modal.querySelectorAll('.close-modal-btn, .cancel-modal-btn, .cancel-btn');
 
             const open = (triggerBtn) => {
                 if (modalId === 'deleteExpenseModal') {

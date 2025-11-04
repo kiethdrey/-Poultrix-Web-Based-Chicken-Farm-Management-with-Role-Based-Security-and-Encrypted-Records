@@ -44,6 +44,7 @@ if ($item['Quantity'] <= $item['MinStock'] * 0.5) {
 
 
   <script src="https://cdn.tailwindcss.com"></script>
+  <link href="tailwind-responsive.css" rel="stylesheet">
   <script>
       tailwind.config = {
           darkMode: 'class'

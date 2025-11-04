@@ -33,6 +33,7 @@ $email = $_GET['email'] ?? $_SESSION['reset_email'];
     <meta charset="utf-8" />
     <title>Poultrix - Email Verification</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="tailwind-responsive.css" rel="stylesheet">
     <script>
       tailwind.config = {
         theme: {

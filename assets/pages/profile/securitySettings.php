@@ -12,7 +12,7 @@ $error_message = '';
 $success_message = '';
 
 // Fetch user data for the profile card
-$sql = "SELECT u.Name, u.Email, r.RoleName, u.CreatedAt FROM user u JOIN role r ON u.RoleID = r.RoleID WHERE u.UserID = ?";
+$sql = "SELECT u.Name, u.Email, r.RoleName, u.CreatedAt FROM USER u JOIN ROLE r ON u.RoleID = r.RoleID WHERE u.UserID = ?";
 $stmt = $conn->prepare($sql);
 if ($stmt) {
     $stmt->bind_param("i", $user_id);
@@ -31,7 +31,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['update_password'])) {
     $confirm_password = $_POST['confirm_password'];
 
     // Fetch current password hash
-    $sql_pass = "SELECT PasswordHash FROM user WHERE UserID = ?";
+    $sql_pass = "SELECT PasswordHash FROM USER WHERE UserID = ?";
     $stmt_pass = $conn->prepare($sql_pass);
     if ($stmt_pass) {
         $stmt_pass->bind_param("i", $user_id);
@@ -45,7 +45,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['update_password'])) {
                  $error_message = "New password must be at least 8 characters long.";
             } elseif ($new_password == $confirm_password) {
                 $new_password_hash = password_hash($new_password, PASSWORD_DEFAULT);
-                $update_sql = "UPDATE user SET PasswordHash = ? WHERE UserID = ?";
+                $update_sql = "UPDATE USER SET PasswordHash = ? WHERE UserID = ?";
                 $update_stmt = $conn->prepare($update_sql);
                  if ($update_stmt) {
                     $update_stmt->bind_param("si", $new_password_hash, $user_id);
@@ -79,6 +79,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['update_password'])) {
     <title>Poultrix - Security Settings</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="tailwind-responsive.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <script>

@@ -6,8 +6,8 @@ require_once __DIR__ . '/../../../config.php';
 
 // Financial Data
 $fin_sql = "SELECT 
-    (SELECT SUM(Amount) FROM sales WHERE IsDeleted = 0) as total_sales, 
-    (SELECT SUM(Amount) FROM expense WHERE IsDeleted = 0) as total_expenses";
+    (SELECT SUM(Amount) FROM SALES WHERE IsDeleted = 0) as total_sales, 
+    (SELECT SUM(Amount) FROM EXPENSE WHERE IsDeleted = 0) as total_expenses";
 $fin_result = $conn->query($fin_sql);
 $financial_data = $fin_result->fetch_assoc();
 
@@ -17,7 +17,7 @@ $net_profit = $total_sales - $total_expenses;
 $profit_margin = ($total_sales > 0) ? ($net_profit / $total_sales) * 100 : 0;
 
 // Revenue Breakdown Data
-$revenue_sql = "SELECT ProductType, SUM(Amount) as total FROM sales WHERE IsDeleted = 0 GROUP BY ProductType";
+$revenue_sql = "SELECT ProductType, SUM(Amount) as total FROM SALES WHERE IsDeleted = 0 GROUP BY ProductType";
 $revenue_result = $conn->query($revenue_sql);
 $revenue_labels = [];
 $revenue_data = [];
@@ -27,7 +27,7 @@ while($row = $revenue_result->fetch_assoc()) {
 }
 
 // Expense Categories Data
-$expense_sql = "SELECT Category, SUM(Amount) as total FROM expense WHERE IsDeleted = 0 GROUP BY Category";
+$expense_sql = "SELECT Category, SUM(Amount) as total FROM EXPENSE WHERE IsDeleted = 0 GROUP BY Category";
 $expense_result = $conn->query($expense_sql);
 $expense_labels = [];
 $expense_data = [];
@@ -45,6 +45,7 @@ while($row = $expense_result->fetch_assoc()) {
     <title>Poultrix - Reports & Analytics</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="tailwind-responsive.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     
@@ -161,7 +162,7 @@ while($row = $expense_result->fetch_assoc()) {
                         <span class="mt-2 text-sm font-medium dark:text-gray-300">Excel</span>
                     </button>
                     <button onclick="exportReport('pdf')" class="flex flex-col items-center justify-center p-4 rounded-lg hover:bg-gray-100 transition-colors dark:hover:bg-gray-700">
-                        <img src="httpsG://img.icons8.com/color/48/000000/pdf.png" alt="PDF" class="w-12 h-12">
+                        <img src="https://img.icons8.com/color/48/000000/pdf.png" alt="PDF" class="w-12 h-12">
                         <span class="mt-2 text-sm font-medium dark:text-gray-300">PDF</span>
                     </button>
                 </div>

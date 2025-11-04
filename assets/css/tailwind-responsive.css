@@ -1,0 +1,94 @@
+/* Import Tailwind base, components, and utilities */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --- Fully Automatic Responsive Enhancements --- */
+@layer utilities {
+  /* Modals responsive */
+  [class*="ModalPanel"],
+  .modal-content {
+    max-width: 95%;
+    max-height: 90vh;
+    margin: 0.5rem auto;
+    padding: 1.5rem;
+    overflow-y: auto;
+  }
+
+  /* Buttons mobile-friendly */
+  button, input[type="submit"], input[type="button"] {
+    min-width: 100px;
+    text-align: center;
+    word-break: break-word;
+  }
+
+  /* Auto-responsive grids for small screens */
+  .grid {
+    gap: 1rem;
+  }
+  @media (max-width: 1024px) {
+    .grid-cols-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+  }
+  @media (max-width: 768px) {
+    .grid-cols-4, .grid-cols-2 {
+      grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+    }
+  }
+
+  /* Flex-based records stack on mobile */
+  .flex {
+    flex-wrap: wrap;
+  }
+  .flex > div, .flex > p {
+    flex: 1 1 100%;
+  }
+
+  /* Text and heading adjustments */
+  h1, h2, h3, h4, h5, h6 {
+    word-break: break-word;
+  }
+  @media (max-width: 640px) {
+    h1 { font-size: 1.5rem !important; }
+    h2 { font-size: 1.25rem !important; }
+    h3 { font-size: 1.125rem !important; }
+    p, span, label, input, select, button { font-size: 0.875rem !important; }
+  }
+
+  /* Forms responsive */
+  form > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  form > div > div {
+    flex: 1 1 100%;
+  }
+
+  /* Modal close button cursor fix */
+  .close-modal-btn {
+    cursor: pointer;
+  }
+
+  /* Tables scrollable horizontally on mobile */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th, td {
+    padding: 0.5rem;
+    border: 1px solid #e5e7eb;
+    text-align: left;
+    white-space: nowrap; /* Prevent wrapping */
+  }
+  .table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  @media (max-width: 768px) {
+    table {
+      min-width: 600px; /* Keep table layout */
+    }
+  }
+}

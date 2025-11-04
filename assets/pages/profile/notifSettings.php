@@ -11,7 +11,7 @@ $user_id = $_SESSION['user_id'];
 $success_message = ''; // Initialize success message
 
 // Fetch user data for the profile card
-$sql = "SELECT u.Name, u.Email, r.RoleName, u.CreatedAt FROM user u JOIN role r ON u.RoleID = r.RoleID WHERE u.UserID = ?";
+$sql = "SELECT u.Name, u.Email, r.RoleName, u.CreatedAt FROM USER u JOIN ROLE r ON u.RoleID = r.RoleID WHERE u.UserID = ?";
 $stmt = $conn->prepare($sql);
 if ($stmt) {
     $stmt->bind_param("i", $user_id);
@@ -52,6 +52,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['update_notifications']
     <title>Poultrix - Notification Settings</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="tailwind-responsive.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <script>

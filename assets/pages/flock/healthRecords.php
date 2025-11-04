@@ -125,6 +125,7 @@ if (isset($stmt)) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Poultrix - Health Records</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="tailwind-responsive.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
       tailwind.config = {

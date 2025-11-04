@@ -58,7 +58,7 @@ foreach ($inventory_items as $item) {
 }
 
 // Fetch transaction data
-$transactions_query = "SELECT it.*, i.ItemName, i.Unit FROM inventory_transactions it JOIN INVENTORY i ON it.item_id = i.InventoryID ORDER BY it.transaction_date DESC";
+$transactions_query = "SELECT it.*, i.ItemName, i.Unit FROM INVENTORY_TRANSACTIONS it JOIN INVENTORY i ON it.item_id = i.InventoryID ORDER BY it.transaction_date DESC";
 $transactions_result = $conn->query($transactions_query);
 
 $transactions = [];
@@ -77,6 +77,7 @@ if ($transactions_result && $transactions_result->num_rows > 0) {
     <title>Poultrix - Stock Transactions</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="tailwind-responsive.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <script>

@@ -23,13 +23,13 @@ if($roles_result = $conn->query($roles_sql)) {
 
 // --- Build SQL query with filters ---
 $sql_base = "SELECT a.Action, a.Timestamp, u.Name as UserName, r.RoleName
-             FROM audit_log a
-             JOIN user u ON a.UserID = u.UserID
-             JOIN role r ON u.RoleID = r.RoleID";
+             FROM AUDIT_LOG a
+             JOIN USER u ON a.UserID = u.UserID
+             JOIN ROLE r ON u.RoleID = r.RoleID";
 $count_sql_base = "SELECT COUNT(*) as total
-                   FROM audit_log a
-                   JOIN user u ON a.UserID = u.UserID
-                   JOIN role r ON u.RoleID = r.RoleID"; // Join role here for search
+                   FROM AUDIT_LOG a
+                   JOIN USER u ON a.UserID = u.UserID
+                   JOIN ROLE r ON u.RoleID = r.RoleID"; // Join role here for search
 
 $where_clauses = [];
 $params = [];
@@ -96,7 +96,7 @@ if ($result && $result->num_rows > 0) {
 $stmt->close();
 
 // --- Fetch Summary Data (Unaffected by filters) ---
-$today_activities_sql = "SELECT COUNT(*) as total FROM audit_log WHERE DATE(Timestamp) = CURDATE()";
+$today_activities_sql = "SELECT COUNT(*) as total FROM AUDIT_LOG WHERE DATE(Timestamp) = CURDATE()";
 $today_result = $conn->query($today_activities_sql);
 $today_row = $today_result->fetch_assoc();
 $today_activities = $today_row['total'] ?? 0;
@@ -111,6 +111,7 @@ $system_alerts = 0; // Placeholder
     <title>Poultrix - Audit Log</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="tailwind-responsive.css" rel="stylesheet">
     <script>
       tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { 'sans': ['Inter', 'sans-serif'] }, colors: { 'poultrix-green': '#10B981', 'poultrix-sidebar': '#F0FDF4', 'poultrix-content-bg': '#F9FAFB' } } } }
     </script>
