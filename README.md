@@ -1,47 +1,101 @@
-# Poultrix - Web-Based Chicken Farm Management (PHP + MySQL)
+# 🐔 Poultrix - Poultry Farm Management System
 
-This project includes a static frontend and a lightweight PHP REST API connected to MySQL.
+Poultrix is a web-based **Poultry Farm Management System** designed to streamline and automate farm operations such as flock tracking, inventory management, sales reporting, and financial monitoring. The system is built using **PHP**, **HTML**, and **Tailwind CSS**, with a **MySQL** backend for data storage.
 
-## Backend (PHP + MySQL)
+## 🚀 Features
 
-- API root: `/api`
-- Database: `poultrix_db`
-- Schema and sample data: `database/schema.sql`
+- 🐣 **Flock Management**  
+  Add, view, and manage flock details including breed, age, and health status.
 
-### Setup
+- 🛒 **Inventory Tracking**  
+  Monitor feed, medicine, and other poultry supplies in real-time.
 
-1. Install PHP 8.1+ and MySQL 8+
-2. Import schema and seed data:
-   - Use your MySQL client to run `database/schema.sql`
-3. Configure DB credentials (if needed):
-   - Edit `api/db.php` constructor to set host/user/password
-4. Serve the project with PHP's built-in server or a web server:
+- 💰 **Sales & Financial Reports**  
+  Generate and export financial reports using built-in PDF and spreadsheet functionalities.
 
-```bash
-php -S localhost:8000 -t .
-```
+- 📄 **Export Functionality**  
+  Export data to PDF using TCPDF and to Excel/CSV using PhpSpreadsheet.
 
-Open `http://localhost:8000/api/health` to verify the backend is running.
+- 🔔 **Email Notifications**  
+  Send automated email alerts using PHPMailer (e.g., low inventory warnings).
 
-### Endpoints
+- 🔐 **Role-Based Access Control (RBAC)**  
+  Ensure secure access based on user roles like Admin, Manager, and Staff.
 
-- `GET /api/health` – health check
-- CRUD collections:
-  - `/api/users`
-  - `/api/farms`
-  - `/api/flocks`
-  - `/api/inventory`
-  - `/api/expenses`
-  - `/api/production`
-  - `/api/audit`
+## 🛠️ Technologies Used
 
-Methods supported: `GET` (list or by id), `POST` (create), `PUT/PATCH` (update by id), `DELETE` (delete by id). All inputs/outputs are JSON.
+| Component         | Technology                        |
+|-------------------|-----------------------------------|
+| Backend           | PHP                               |
+| Frontend          | HTML + Tailwind CSS               |
+| Database          | MySQL                             |
+| Package Manager   | Composer                          |
+| Libraries         | PHPMailer, TCPDF, PhpSpreadsheet  |
 
-### Notes
+---
 
-- Default DB user/pass in `api/db.php` are `root`/empty for local dev.
-- User creation hashes passwords using `password_hash` (bcrypt).
+## 📦 Installation Guide
 
-## Frontend
+### 🖥️ Prerequisites
 
-Static assets remain under `assets/` and existing HTML pages under `assets/pages/`.
+- PHP >= 7.4  
+- MySQL / MariaDB  
+- Composer  
+- Web Server (Apache / Nginx)  
+- Node.js & NPM (optional, for Tailwind builds)
+
+### 🔧 Setup Steps
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/yourusername/poultrix.git
+   cd poultrix
+Install Composer dependencies:
+
+bash
+Copy code
+composer install
+Setup environment file:
+Duplicate .env.example to .env or configure database credentials directly in config.php.
+
+Import Database:
+Create a new MySQL database and import the SQL file:
+
+sql
+Copy code
+mysql -u root -p poultrix < database/poultrix.sql
+Serve the App:
+Point your Apache/Nginx server to the /public folder or use PHP's built-in server:
+
+bash
+Copy code
+php -S localhost:8000 -t public
+Access App:
+http://localhost:8000
+
+📧 Email Setup (PHPMailer)
+Configure SMTP settings in forgot-password.php:
+$mail->Host = 'smtp.example.com';
+$mail->Username = 'you@example.com';
+$mail->Password = 'yourpassword';
+$mail->SMTPSecure = 'tls';
+$mail->Port = 587;
+
+📄 PDF & Spreadsheet Exports
+PDF Export: Powered by TCPDF
+
+Excel/CSV Export: Powered by PhpSpreadsheet
+
+Examples are located in the exports/ folder.
+
+👥 Contributing
+Contributions are welcome! Feel free to submit issues or pull requests to enhance the system.
+
+📝 License
+This project is licensed under the MIT License.
+
+🙌 Acknowledgements
+PHPMailer
+TCPDF
+PhpSpreadsheet
+Tailwind CSS
